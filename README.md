@@ -13,6 +13,9 @@ Bench work on guitar electronics, driven from the command line over the LAN.
   - `scan.py` — sweeps the subnet for anything answering `*IDN?` on port 5025.
 - `data/` — raw results as JSON (`sweep.json`, `headroom.json`, `zout_open.json`).
 - `plots/` — figures referenced by the report.
+- `cabinet.svg` — cut file for a speaker cabinet: finger-jointed baffle, back frame, sides, top,
+  bottom and amp panel laid out on a 1219.2 by 609.6 mm (4 by 2 ft) sheet, with an
+  8 inch speaker cutout and mounting holes. Red strokes are cuts, blue text is labels.
 
 ## Instruments
 
