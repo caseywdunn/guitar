@@ -1,6 +1,8 @@
 # guitar
 
-Bench work on guitar electronics, driven from the command line over the LAN.
+A guitar amplifier build around a Celestion Eight 15 speaker (8 inch, 15 W). This repo
+collects the pieces as they come together: the cabinet cut file, a Tillman FET preamp
+build and its test report, and the bench tooling used to measure things over the LAN.
 
 ## Contents
 
