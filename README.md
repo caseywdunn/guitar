@@ -6,6 +6,7 @@ build and its test report, and the bench tooling used to measure things over the
 
 ## Contents
 
+- `PLAN.md` — design plan for the full amplifier, with review notes.
 - `REPORT.md` — test report for a build of the
   [Tillman discrete FET guitar preamp](https://till.com/articles/GuitarPreamp/index.html)
   (J201 common-source buffer, 9 V). Measured 15 December 2026.
