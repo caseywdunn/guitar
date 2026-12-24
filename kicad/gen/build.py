@@ -340,6 +340,14 @@ for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('+12V', 75), ('GND',
     s.wire((px, py), (x, py))
     s.power(rail, (x, py))
 s.text('Supply: 36 V in, 24 V and 12 V regulators', (12, 84), 1.8)
+# a ground pin beside each insert point, for the add-on circuit's ground
+for n, (ref, x) in enumerate((('J12', 24), ('J13', 34))):
+    j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', x, 30)
+    j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 1.6, None)
+    px, py = j.pin(1)
+    s.wire((px, py), (px - 2, py), (px - 2, py + 2))
+    s.power('GND', (px - 2, py + 2))
+s.text('Insert grounds: J12 is beside JP4 (insert A), J13 beside JP3 (insert B)', (12, 26))
 
 # surface-mount alternates for the JFETs, on the bottom of the board and
 # joined to the through-hole positions by net labels: fit one or the other
@@ -659,7 +667,7 @@ SEMIS = {
     'MMBFJ201': ('Package_TO_SOT_SMD:SOT-23_Handsoldering',
                  'N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; alternate for the TO-92 J201, '
                  'fit one or the other', 'onsemi', 'MMBFJ201'),
-    'J201': (TO92, 'N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA', '', 'J201'),
+    'J201': (TO92, 'N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA; fit in a 3-way machine-pin socket strip', '', 'J201'),
     '2N3904': (TO92, 'NPN 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3904BU'),
     '2N3906': (TO92, 'PNP 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3906BU'),
     'BD139': (TO126, 'NPN 80 V 1.5 A, TO-126, -16 gain group', 'onsemi', 'BD13916STU'),
@@ -704,6 +712,10 @@ OTHER = {
             'ground (normal)', '', ''),
     'JP6': (HDR2, 'Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker '
             'return (current feedback); move the shunt here from JP5', '', ''),
+    'J12': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert A', '', ''),
+    'J13': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert B', '', ''),
     'J10': ('Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
             'Pin header, 4 way, 2.54 mm: 36 V, 24 V, 12 V, ground for add-on circuits', '', ''),
     'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',
@@ -747,10 +759,10 @@ def annotate(p):
     elif lib == R:
         if '2W' in v:
             fp = 'Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal'
-            spec = '0.33 ohm, 3 W, 5 %, metal oxide or wirewound, axial'
+            spec = '0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less'
         elif '1W' in v:
             fp = 'Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal'
-            spec = '10 ohm, 2 W, 5 %, metal oxide, axial'
+            spec = '10 ohm, 1 W, 5 %, metal oxide, axial, body 10 x 3.6 mm or less'
         else:
             fp = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
             spec = 'Metal film, 1 %, 0.25 W, axial'
@@ -758,6 +770,8 @@ def annotate(p):
         if v.endswith('p'):
             fp = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
             spec = 'C0G/NP0 ceramic, 5 %, 50 V or more, 5 mm pitch'
+            if v == '250p':
+                spec += '; 250 pF is a silver-mica value, in C0G use 240 or 270 pF'
         elif v == '1u':
             fp = FILM % '5.5'
             spec = 'Polyester film, 63 V, 5 %, 5 mm pitch; check body width against the part'

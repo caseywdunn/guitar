@@ -355,6 +355,135 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x01"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x01"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x01_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -4983,6 +5112,50 @@
 	)
 	(wire
 		(pts
+			(xy 55.88 106.68)
+			(xy 50.8 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53bf0b60-8cbb-5c12-961b-bc8d3f6a85ba")
+	)
+	(wire
+		(pts
+			(xy 50.8 106.68)
+			(xy 50.8 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a27bff44-8fe8-5a61-95e0-dd7b04c7a117")
+	)
+	(wire
+		(pts
+			(xy 81.28 106.68)
+			(xy 76.2 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "529fa6c0-bc40-5db9-b73f-e49482b23bb5")
+	)
+	(wire
+		(pts
+			(xy 76.2 106.68)
+			(xy 76.2 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0872945-5e45-5456-93b3-45f0a4f599b7")
+	)
+	(wire
+		(pts
 			(xy 236.22 254)
 			(xy 236.22 248.92)
 		)
@@ -4990,7 +5163,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afb2eee4-e50c-50b4-b201-fbfbe7770970")
+		(uuid "c65f3505-16db-5255-b861-8987a12a7e16")
 	)
 	(wire
 		(pts
@@ -5001,7 +5174,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f2f94f0-9432-57d4-bc1f-d5f1aebea0f0")
+		(uuid "0a48aaae-883b-5345-a25d-1d78288161ce")
 	)
 	(wire
 		(pts
@@ -5012,7 +5185,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c37fd05d-3e0c-5bab-81aa-1e6a998587ec")
+		(uuid "1e58962c-c6f8-5280-a547-58ed63d76a52")
 	)
 	(wire
 		(pts
@@ -5023,7 +5196,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc3ddd05-407d-551a-809b-0552d63bc198")
+		(uuid "2bb534a2-d1fe-56b2-b853-5dbaad7625f0")
 	)
 	(wire
 		(pts
@@ -5034,7 +5207,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d16f2c3-e651-54d0-a178-f3d083e1558f")
+		(uuid "445f9e6d-7f46-5ef7-818a-8a6e69543d1a")
 	)
 	(wire
 		(pts
@@ -5045,7 +5218,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d769b7b-ebca-55f1-9455-101dc1724bf8")
+		(uuid "57bd69de-b4c7-5ff9-8c85-e306b21c63aa")
 	)
 	(wire
 		(pts
@@ -5056,7 +5229,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "18894036-e0d7-500a-8a25-6e80b5169c93")
+		(uuid "5d273aca-42f0-5cd7-a164-b73f436365d2")
 	)
 	(wire
 		(pts
@@ -5067,7 +5240,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eae89297-5c6f-5328-9ef6-04fe58aff453")
+		(uuid "7da44486-f043-5aae-b76a-f2ee86b960e5")
 	)
 	(wire
 		(pts
@@ -5078,7 +5251,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ff6c264c-5638-57d4-97ea-f0566de24215")
+		(uuid "1b6839f5-7fae-5e7d-946f-75a0d4573f9b")
 	)
 	(wire
 		(pts
@@ -5089,7 +5262,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6d0db19f-3fb0-5d34-9d29-7eae72fd684b")
+		(uuid "1c261190-8263-59e7-9059-a68903d6a1b0")
 	)
 	(wire
 		(pts
@@ -5100,7 +5273,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f387aa1-ee4c-5087-8690-9532743dfff1")
+		(uuid "5e99a1df-c863-51b2-a74a-f99ebc6bb0f5")
 	)
 	(wire
 		(pts
@@ -5111,7 +5284,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fdf2421f-363b-5dd3-9ef5-1f27c7d92e44")
+		(uuid "c0ac3337-97b1-53d7-8744-008c76afe73b")
 	)
 	(wire
 		(pts
@@ -5122,7 +5295,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3d5a18a5-2507-5b9f-9284-4070bb3e9664")
+		(uuid "d1a645d4-8b79-5170-88b1-b3ff7b41a97c")
 	)
 	(wire
 		(pts
@@ -5133,7 +5306,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9c968571-fed9-5d0c-ab84-4196a1d0005e")
+		(uuid "89e30c1c-275c-56bb-ba5a-8510fdc05b03")
 	)
 	(text "GAIN"
 		(exclude_from_sim no)
@@ -5343,6 +5516,17 @@
 			(justify left bottom)
 		)
 		(uuid "c5463a10-a371-5cd6-aa35-9fb540440cb2")
+	)
+	(text "Insert grounds: J12 is beside JP4 (insert A), J13 beside JP3 (insert B)"
+		(exclude_from_sim no)
+		(at 30.48 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e345661-daae-574a-ab7d-5bfc9ec56c24")
 	)
 	(text "SMD alternates for Q1 and Q2"
 		(exclude_from_sim no)
@@ -6081,7 +6265,7 @@
 				)
 			)
 		)
-		(property "Spec" "N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA"
+		(property "Spec" "N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA; fit in a 3-way machine-pin socket strip"
 			(at 83.82 157.48 0)
 			(hide yes)
 			(effects
@@ -6997,7 +7181,7 @@
 				)
 			)
 		)
-		(property "Spec" "N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA"
+		(property "Spec" "N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA; fit in a 3-way machine-pin socket strip"
 			(at 180.34 157.48 0)
 			(hide yes)
 			(effects
@@ -7673,7 +7857,7 @@
 				)
 			)
 		)
-		(property "Spec" "C0G/NP0 ceramic, 5 %, 50 V or more, 5 mm pitch"
+		(property "Spec" "C0G/NP0 ceramic, 5 %, 50 V or more, 5 mm pitch; 250 pF is a silver-mica value, in C0G use 240 or 270 pF"
 			(at 226.06 132.08 0)
 			(hide yes)
 			(effects
@@ -13769,6 +13953,282 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 60.96 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8e024d0c-1998-516a-a50a-6e12b0cc8676")
+		(property "Reference" "J12"
+			(at 61.976 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 61.976 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 60.96 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert A"
+			(at 60.96 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 60.96 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 60.96 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "66bdd484-03d1-59ba-9a40-9a342e66c75d")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "038d3873-1e76-5477-9ae4-b9613a2c8027")
+		(property "Reference" "#PWRPR37"
+			(at 50.8 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 50.8 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 50.8 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5d4a2820-9f66-5327-9c63-9ecd49d80bf3")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 86.36 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a855e571-61e5-5d45-bb96-c23085e61678")
+		(property "Reference" "J13"
+			(at 87.376 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.376 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 86.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert B"
+			(at 86.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 86.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 86.36 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b9fe94e-1917-5a56-b3d1-0bb57271927b")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b84d02b-df44-5ad0-baa6-18fb435bfbe9")
+		(property "Reference" "#PWRPR38"
+			(at 76.2 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 76.2 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "98142736-0265-5780-9ec7-62c90ce8bf69")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Q_NJFET_DSG")
 		(at 233.68 259.08 0)
 		(unit 1)
@@ -14128,8 +14588,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "038d3873-1e76-5477-9ae4-b9613a2c8027")
-		(property "Reference" "#PWRPR37"
+		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
+		(property "Reference" "#PWRPR39"
 			(at 35.56 199.39 0)
 			(hide yes)
 			(effects
@@ -14165,12 +14625,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d4a2820-9f66-5327-9c63-9ecd49d80bf3")
+			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR37")
+					(reference "#PWRPR39")
 					(unit 1)
 				)
 			)
@@ -14269,8 +14729,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3b84d02b-df44-5ad0-baa6-18fb435bfbe9")
-		(property "Reference" "#PWRPR38"
+		(uuid "c5ed1824-6ed3-5e96-b38f-ab14e80a7a59")
+		(property "Reference" "#PWRPR40"
 			(at 58.42 195.58 0)
 			(hide yes)
 			(effects
@@ -14306,12 +14766,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "98142736-0265-5780-9ec7-62c90ce8bf69")
+			(uuid "efdd400e-c907-5a28-b3cf-6bacd8c47cc3")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR38")
+					(reference "#PWRPR40")
 					(unit 1)
 				)
 			)
@@ -14497,8 +14957,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
-		(property "Reference" "#PWRPR39"
+		(uuid "e32d77cc-89fa-5ca8-a3b6-5962287d3b15")
+		(property "Reference" "#PWRPR41"
 			(at 401.32 143.51 0)
 			(hide yes)
 			(effects
@@ -14534,12 +14994,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
+			(uuid "1a1a5653-c581-577e-a0e4-1f3605db9893")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR39")
+					(reference "#PWRPR41")
 					(unit 1)
 				)
 			)

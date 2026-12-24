@@ -817,10 +817,8 @@ AdvancedPCB and Sunstone are the domestic alternatives to quote for boards
 this size. Supplier details are from memory and need checking before
 ordering.
 
-**State.** The power amp board is routed (next section). The preamp board
-has the same board features but is placed only; it is routed after the
-preamp has been breadboarded. Sockets and the extra insert pads are still to
-be added to the preamp schematic.
+**State.** Both boards are routed (sections below). The preamp may still
+change after breadboarding; rerun `route.py preamp` when it does.
 
 **Breadboarding.** The preamp suits a solderless breadboard. The power amp
 does not: breadboard contacts are rated at about 1 A and the stray
@@ -878,3 +876,68 @@ not been assessed from the layout. Open the board in KiCad and look it over
 before ordering. The heatsink and its mounting are still not designed, and
 the board has not been checked against the real parts' dimensions (R37 and
 C26 especially).
+
+## Preamp board, routed (24 December 2026)
+
+`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 70 mm, same board
+rules as the power amp. 35 nets, 1244 mm of trace on the bottom, 184 mm on
+top, 16 vias, patch area of 12 x 4 holes. The input jack and stage 1 are at
+one end and the output pads at the other. Design rule check with zones
+refilled and schematic parity: no unconnected items and no clearance,
+short, hole or edge errors. Accepted: four single-spoke ground pads (R3,
+R9, C14, TP14, all milliamps), enlarged pads differing from the library,
+the jack outline and one label at the board edge on the silkscreen.
+
+Added for rework: a ground pin beside each insert point (J12 by JP4, J13
+by JP3), and socket strips called out for Q1 and Q2. The router now handles
+the surface-mount J201 alternates, which have pads on the bottom only.
+
+The layout is machine-made like the power amp's. This board has far more
+gain, so look at the stage 1 gate trace (55 mm, high impedance) and the
+tone-stack trace (81 mm) in KiCad before ordering.
+
+## Parts review before breadboarding (24 December 2026)
+
+Checked from the schematics, BOM and footprints. Stock and prices were not
+checked.
+
+**Fixed in the BOM.**
+
+- R31, R32 (0.33 ohm): the BOM asked for 3 W in a footprint that takes a
+  2 W body. They dissipate about 0.3 W; now 2 W.
+- R34 (10 ohm Zobel): asked for 2 W in a 1 W footprint; now 1 W.
+- C5 (250 pF): not a standard ceramic value. Use 250 pF silver mica, or
+  240 or 270 pF C0G.
+
+**To decide or check.**
+
+- **J201 in TO-92 is discontinued by onsemi.** Needed for the breadboard.
+  Sources are InterFET or old stock; otherwise solder MMBFJ201 (SOT-23) to
+  SIP adapter boards. Buy ten or so and sort by Idss.
+- **Bourns PTD901 pots in 500 k and 200 k audio taper** are often not
+  stocked. Check before committing; the footprint is specific to them.
+- **C3, C10, C12, C17 (1 uF film, 5 mm pitch):** body widths vary from
+  5.5 to 8.5 mm. The footprint is 7.2 x 5.5 mm.
+- **C26 (4700 uF 50 V):** 18 mm diameter exists but 22 mm is more common.
+- **Regulators:** the 78L24 sees about 33 V (40 V maximum) and dissipates
+  under 0.1 W. Fine. The data sheet's 100 nF ceramic capacitors are not
+  fitted; the 100 uF and 10 uF electrolytics beside them normally suffice.
+  The patch area can take them if a regulator oscillates.
+- **R2 (68 k in series with the input)** adds hiss comparable to the
+  guitar's own. It is the Fender value; halve it if the amp is noisy.
+
+**Confirmed.** R37 (10 ohm, 10 W sag resistor): the sag simulation drops
+6 V across it in hard overdrive, which is 0.6 A, smoothed by C26, so about
+4 W. Within rating; it still runs hot, so stand it off the board.
+Transistor and regulator pin orders against the footprints
+(J201 D-S-G, MMBFJ201 1 D 2 S 3 G, 2N3904 and 2N3906 E-B-C, BD139 and BD140
+E-C-B, TIP41C and TIP42C B-C-E, 78L pin 1 output, 2 ground, 3 input), as
+KiCad's symbols and footprints number them, not against data sheets;
+capacitor voltage ratings against their rails; all resistor values are
+E24; TO-92 parts use the 2.54 mm splayed footprint, which also suits the
+socket strips.
+
+**Breadboard notes.** The 3296W trimmers, TO-92 and TO-126 parts plug into
+a breadboard; the PTD901 pots should, on their three pins, but that is not
+checked. Splay the TO-92 leads. Keep the two
+bright-switch wires and the input lead short: both are high-impedance.

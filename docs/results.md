@@ -222,7 +222,7 @@ the speaker, which lifts the bass resonance and the treble by 1 to 2 dB.
   matches the simulation netlists (27 nets on the preamp, 19 on the power
   amp), with jumpers treated as fitted.
 - KiCad's electrical rules check reports no violations on either schematic.
-- Both placements fit their boards. The power amp board is routed and passes the design rule check (see PLAN.md); the preamp board is not routed.
+- Both boards are routed and pass the design rule check (see PLAN.md).
 
 ## Not shown by simulation
 

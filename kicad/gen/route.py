@@ -101,8 +101,8 @@ class Grid:
         return g
 
 
-def astar(grid, nid, cls, sources, target, allow_top):
-    """Cheapest path from any source cell (l, j, i) to the target (j, i) on either layer."""
+def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1)):
+    """Cheapest path from any source cell (l, j, i) to the target (j, i) on a layer in tl."""
     nx, ny = grid.nx, grid.ny
     ok = [((a == 0) | (a == nid)).tobytes() for a in grid.occ[cls]]
     via = (((grid.occ['pwr'][B] == 0) | (grid.occ['pwr'][B] == nid)) &
@@ -129,7 +129,7 @@ def astar(grid, nid, cls, sources, target, allow_top):
         came[k] = prev
         l, rem = divmod(k, size)
         j, i = divmod(rem, nx)
-        if j == tj and i == ti:
+        if j == tj and i == ti and l in tl:
             path = []
             while k != -1:
                 l, rem = divmod(k, size)
@@ -160,22 +160,22 @@ def astar(grid, nid, cls, sources, target, allow_top):
     return None
 
 
-def route_all(grid0, nets, order, allow_top):
+def route_all(grid0, nets, order, allow_top, on):
     """Returns (failures, edges, vias, top length) for one net order."""
     grid = grid0.copy()
     edges, vias, failed, top = {}, [], [], 0
     for name in order:
         nid, cls, pads = nets[name]
         tw = WIDTH[cls]
-        tree = [(l, j, i) for (j, i) in pads[:1] for l in (B, F)]
+        tree = [(l, j, i) for (j, i) in pads[:1] for l in on[(name, (j, i))]]
         todo = list(pads[1:])
         while todo:
             t = min(todo, key=lambda p: min((p[0] - s[1]) ** 2 + (p[1] - s[2]) ** 2 for s in tree))
             todo.remove(t)
-            path = astar(grid, nid, cls, tree, t, allow_top)
+            path = astar(grid, nid, cls, tree, t, allow_top, on[(name, t)])
             if not path:
                 failed.append((name, t))
-                tree += [(l, t[0], t[1]) for l in (B, F)]
+                tree += [(l, t[0], t[1]) for l in on[(name, t)]]
                 continue
             for a, b in zip(path, path[1:]):
                 if a[0] != b[0]:
@@ -187,7 +187,7 @@ def route_all(grid0, nets, order, allow_top):
                     top += a[0] == F
             for l, j, i in path:
                 grid.disc((l,), i * G, j * G, tw / 2, nid)
-            tree += path + [(1 - path[-1][0], t[0], t[1])]      # the pad is on both layers
+            tree += path + [(l, t[0], t[1]) for l in on[(name, t)]]      # a through-hole pad is on both layers
     return failed, edges, vias, top, grid
 
 
@@ -241,7 +241,7 @@ def main(name):
     w, h = round(to_mm(box.GetWidth()), 1), round(to_mm(box.GetHeight()), 1)
     grid = Grid(w, h)
 
-    ids, pads_of, centre = {}, {}, {}
+    ids, pads_of, centre, on = {}, {}, {}, {}
     court = []
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):   # fixed order: same result every run
         fp.BuildCourtyardCaches()
@@ -253,16 +253,20 @@ def main(name):
             n = pad.GetNetname()
             p = pad.GetPosition()
             x, y = to_mm(p.x) - OX, to_mm(p.y) - OY
-            grid.hole(x, y, to_mm(max(pad.GetDrillSize().x, pad.GetDrillSize().y)))
+            drill = to_mm(max(pad.GetDrillSize().x, pad.GetDrillSize().y))
+            if drill > 0:
+                grid.hole(x, y, drill)
+            layers = tuple(l for l in (B, F) if pad.IsOnLayer(LAYER[l]))
             if not n:                              # mounting holes and unused pads
                 grid.disc((B, F), x, y, max(SCREW_R, to_mm(pad.GetBoundingBox().GetWidth()) / 2), -1)
                 continue
             nid = ids.setdefault(n, len(ids) + 1)
             bb = pad.GetBoundingBox()
-            grid.rect((B, F), to_mm(bb.GetLeft()) - OX, to_mm(bb.GetTop()) - OY,
+            grid.rect(layers, to_mm(bb.GetLeft()) - OX, to_mm(bb.GetTop()) - OY,
                       to_mm(bb.GetRight()) - OX, to_mm(bb.GetBottom()) - OY, nid)
             cell = (int(round(y / G)), int(round(x / G)))
             pads_of.setdefault(n, []).append(cell)
+            on[(n, cell)] = layers
             centre[(n, cell)] = (x, y)
 
     nets = {n: (ids[n], 'pwr' if n in POWER else 'sig', pads_of[n])
@@ -281,7 +285,7 @@ def main(name):
         orders.append(o)
     best = None
     for k, order in enumerate(orders):
-        res = route_all(grid, nets, order, True)
+        res = route_all(grid, nets, order, True, on)
         total = sum(len(e) for e in res[1].values())
         score = (len(res[0]), total + 40 * len(res[2]) + res[3])
         print('order %d: %d unrouted, %d vias, %.0f mm in all, %.0f mm on top' % (
@@ -314,7 +318,7 @@ def main(name):
             length[l] += math.hypot(a[0] - b[0], a[1] - b[1]) * G
         cells = {c for e in es for c in e}
         for cell in nets[n][2]:                    # stub from the grid to the true pad centre
-            if cell in cells:
+            if cell in cells and l in on[(n, cell)]:
                 x, y = centre[(n, cell)]
                 track(n, l, pt(*cell), pcbnew.VECTOR2I(mm(OX + x), mm(OY + y)), wd)
     for n, j, i in vias:
@@ -397,7 +401,7 @@ def main(name):
             for cls in ('pwr', 'sig'):
                 route = None
                 for tgt in good[:6]:
-                    route = astar(grid, gid, cls, [(B,) + cell, (F,) + cell], tgt, True)
+                    route = astar(grid, gid, cls, [(l,) + cell for l in on[('GND', cell)]], tgt, True, on[('GND', tgt)])
                     if route:
                         break
                 if route:

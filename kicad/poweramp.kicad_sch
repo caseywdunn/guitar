@@ -9761,7 +9761,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.33 ohm, 3 W, 5 %, metal oxide or wirewound, axial"
+		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less"
 			(at 220.98 135.89 0)
 			(hide yes)
 			(effects
@@ -9857,7 +9857,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.33 ohm, 3 W, 5 %, metal oxide or wirewound, axial"
+		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less"
 			(at 220.98 158.75 0)
 			(hide yes)
 			(effects
@@ -10047,7 +10047,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 ohm, 2 W, 5 %, metal oxide, axial"
+		(property "Spec" "10 ohm, 1 W, 5 %, metal oxide, axial, body 10 x 3.6 mm or less"
 			(at 256.54 157.48 0)
 			(hide yes)
 			(effects

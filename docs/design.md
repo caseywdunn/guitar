@@ -211,10 +211,10 @@ More angles are linked from the [README](../README.md).
 
 ![Wiring between the boards, panel, attenuator and speaker](wiring.svg)
 
-The power amp board is routed ([top](../kicad/render/poweramp_top.png),
-[bottom](../kicad/render/poweramp_bottom.png)); the preamp board is placed
-only and will be routed after the preamp has been breadboarded. The boards
-will be ordered, not etched; the board specification is in
+Both boards are routed ([preamp bottom](../kicad/render/preamp_bottom.png),
+[power amp bottom](../kicad/render/poweramp_bottom.png)) by the repo's own
+router and pass the design rule check. The boards will be ordered, not etched;
+the board specification is in
 [PLAN.md](../PLAN.md) under "Ordered boards". Open items are listed at the end of
 [results.md](results.md).
 

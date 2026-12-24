@@ -55,10 +55,10 @@ PREAMP = {
     # A tuple is (part, rotation, True for the bottom side).
     'groups': [
         # recovery stage and master volume
-        (2, 10, 40, ['J4', 'JP1', 'R36', 'TP8', 'TP14', 'JP3', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
+        (2, 10, 40, ['J4', 'JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
                      'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
         # tone stack
-        (46, 10, 32, ['JP4', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13']),
+        (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13']),
         # bright switch pads and capacitor, then stage 2
         (82, 10, 40, ['SW1', 'C2', 'C1', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'TP4', 'C3', 'C4']),
         # stage 1, behind the input jack

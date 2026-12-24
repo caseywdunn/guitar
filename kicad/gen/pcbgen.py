@@ -179,7 +179,8 @@ def bottom_silk(board):
                 t.SetTextAngleDegrees(90 if abs(a.y - b.y) > abs(a.x - b.x) else 0)
                 continue
         l, top, r, btm = bbox(fp)
-        put(label, pcbnew.VECTOR2I(mm((l + r) / 2), mm(top - 0.2)), 0.8)
+        y = top - 0.2 if top - OY > 2.0 else btm + 1.0      # keep clear of the board edge
+        put(label, pcbnew.VECTOR2I(mm((l + r) / 2), mm(y)), 0.8)
 
 
 def export_legend(name):
