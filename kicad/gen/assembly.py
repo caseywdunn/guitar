@@ -20,6 +20,7 @@ M3D = os.path.join(OUT, '3d')
 REND = os.path.join(OUT, 'render')
 mm = pcbnew.FromMM
 QUALITY = os.environ.get('QUALITY', 'high')
+PLY = (0.80, 0.66, 0.44)
 BLACK, STEEL, BLUE, GREY, RED, CREAM = ((0.08, 0.08, 0.08), (0.75, 0.75, 0.78),
                                          (0.1, 0.25, 0.6), (0.35, 0.35, 0.35),
                                          (0.7, 0.1, 0.1), (0.9, 0.88, 0.8))
@@ -136,6 +137,18 @@ def hardware(tmp):
     for sx in (-L.SCREW_DX, 0, L.SCREW_DX):
         for sz in (-L.SCREW_DY / 2, L.SCREW_DY / 2):
             m.cyl('z', (sx, sz, 0), 1.8, 8.0, BLACK)
+    # board support ribs (brackets.svg), drawn as stepped blocks
+    for name, board, px, depth, screws in L.RIBS:
+        x0, x1, n = px - L.RIB_T / 2, px + L.RIB_T / 2, 14
+        depth += L.RIB_OVER
+        for i in range(n):
+            u0, u1 = depth * i / n, depth * (i + 1) / n
+            low = L.RIB_FRONT + (L.RIB_REAR - L.RIB_FRONT) * (u0 + u1) / 2 / depth
+            land = any(abs((u0 + u1) / 2 - s) <= L.RIB_LAND for s in screws)
+            m.box((x0, L.BOARD_Z - low, -T - u1), (x1, L.BOARD_Z - (0 if land else L.RIB_DROP), -T - u0), PLY)
+        for v0, v1 in L.RIB_TABS:
+            m.box((x0, L.BOARD_Z - v1, -T), (x1, L.BOARD_Z - v0, 0.0), PLY)
+        m.cyl('z', (px, L.BOARD_Z - L.RIB_SCREW, 0), 1.8, 5.5, STEEL)
     return m.write(os.path.join(tmp, 'hardware.wrl'))
 
 
@@ -171,6 +184,8 @@ def assembly(tmp, board_rot, board_sign, extra=()):
     for sx in (-L.SCREW_DX, 0, L.SCREW_DX):
         for sz in (-L.SCREW_DY / 2, L.SCREW_DY / 2):
             circle(sx, sz, L.SCREW_D)
+    for name, board, px, depth, screws in L.RIBS:
+        circle(px, L.BOARD_Z - L.RIB_SCREW, 3.2)
 
     fp = pcbnew.FOOTPRINT(b)
     fp.SetReference('ASSY')

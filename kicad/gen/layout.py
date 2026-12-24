@@ -35,6 +35,11 @@ PX = {'J1': -128.0, 'RV1': -98.0, 'RV2': -64.0, 'RV3': -34.0, 'RV4': -4.0}
 LEGEND = {'J1': 'INPUT', 'RV1': 'GAIN', 'RV2': 'TREBLE', 'RV3': 'BASS', 'RV4': 'MASTER'}
 
 
+# Board-to-board wire pads sit on the facing edges of the two boards at the
+# same distance from the panel, so the wires run straight across the gap.
+LINK_Y = {'signal': 13.0, 'power': 30.0}
+
+
 def pre_x(ref):
     return PRE_PX0 - PX[ref]
 
@@ -50,12 +55,16 @@ PREAMP = {
         ('RV2', pre_x('RV2'), POT_FACE_TO_PINS, 0),
         ('RV1', pre_x('RV1'), POT_FACE_TO_PINS, 0),
         ('J1', pre_x('J1') - JACK_AXIS_OFFSET, JACK_FACE_TO_ORIGIN, 90),
+        # wire pads to the power amp, on the edge that faces it; LINK_Y is shared
+        ('J4', 3.5, LINK_Y['signal'], 270), ('J5', 3.5, LINK_Y['power'], 270),
     ],
+    # rear corners rest on the laser-cut ribs; the pots and jack hold the front
+    'holes': [(3.5, PRE_D - 3.5), (PRE_W - 3.5, PRE_D - 3.5)],
     # (x0, y0, width, parts): packed left to right, wrapping into rows.
     # A tuple is (part, rotation, True for the bottom side).
     'groups': [
         # recovery stage and master volume
-        (2, 10, 40, ['J4', 'JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
+        (7, 10, 35, ['JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
                      'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
         # tone stack
         (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13']),
@@ -64,7 +73,7 @@ PREAMP = {
         # stage 1, behind the input jack
         (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
         # supply regulators, along the back
-        (46, 40, 78, ['J5', 'TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10']),
+        (46, 40, 78, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10']),
     ],
 }
 
@@ -76,53 +85,75 @@ HS_Y = 60.0                   # pin row of the heatsink transistors
 POWERAMP = {
     'name': 'poweramp',
     'title': 'GUITAR AMP POWER AMP',
-    'label_at': (75, 5),
+    'label_at': (64, 76.5),       # under the heatsink area, clear of parts
     'size': (PA_W, PA_D),
     'fixed': [
         # on the heatsink, metal faces toward the back edge
         ('Q11', 44, HS_Y, 180), ('Q7', 68, HS_Y, 180), ('Q10', 92, HS_Y, 180),
         ('C24', 10, 44, 0),           # 2200 uF, clear of the panel hardware
-        ('J2', 13, 69, 0),           # speaker terminal
+        ('J2', 13, 71, 0),           # speaker terminal, wire entry facing the back edge
+        ('J3', 11.0, 15, 0),         # power terminal, wire entry facing the back; keep y 20 to 30 behind it clear
         ('R38', 9, 58, 0),          # speaker return link or current-sense resistor
         ('R37', 66, 48, 0),          # sag resistor
         ('C26', 109.25, 65, 0),      # sag reservoir
-        ('JP2', 72, 37.5, 90), ('TP27', 78, 37.5, 0),
+        ('JP2', 72, 37.5, 90), ('TP27', 67, 37.5, 0),
         ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),   # feedback return selector
-        ('C23', 12, 77, 0),          # Zobel capacitor
+        ('C23', 24.2, 53, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
         ('R39', 33.5, 11.5, 270), ('J11', 28.5, 36, 0),   # power light resistor and wire pads
+        # wire pads to the preamp, on the edge that faces it
+        ('J6', PA_W - 3.5, LINK_Y['signal'], 270), ('J8', PA_W - 3.5, LINK_Y['power'], 270),
         ('R34', 24.5, 62.4, 270),    # Zobel resistor, beside its capacitor and the speaker terminal
         ('TP22', 4.5, 66, 0),        # speaker test point, beside the terminal
         ('R25', 41, 31.5, 0),        # Q5 collector load, beside Q6
     ],
     'groups': [
         # power entry
-        (10, 10, 24, ['J3', 'D1', 'J8', 'TP23', 'TP24', 'TP26']),
+        (21, 10, 11, ['D1', 'TP23', 'TP24', 'TP26']),
         # voltage amplifier, bias and drivers
         (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
-        (84, 10, 39, ['R33', 'R24', 'C19', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
-                      'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'J6', 'TP15', 'TP25']),
+        (84, 10, 35, ['R33', 'R24', 'C19', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
+                      'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
-        (30, 40, 40, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
+        (32, 40, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
     ],
-    'holes': [(4.5, 4.5), (PA_W - 4.5, 4.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
+    'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
     # heatsink zone behind the transistors
     'notes': [((28, HS_Y + 4.5), (100, PA_D))],
 }
 
 # ---- panel parts on wires (panel position, height above the knob line) --
 WIRED = {
-    'SW1': (-81.0, 22.0),     # bright
-    'D2': (16.0, 22.0),       # power light
-    'SW2': (40.0, 22.0),      # power switch
+    'SW1': (-81.0, 22.0),     # bright, directly above its pads on the preamp board
+    # Power entry, in wiring order toward the power terminal J3 (panel x 126 to 131):
+    'J7': (40.0, 22.0),       # DC input
     'F1': (72.0, 22.0),       # fuse holder
-    'J7': (104.0, 22.0),      # DC input
-    'H1': (128.0, 22.0),      # earth stud
+    'SW2': (104.0, 22.0),     # power switch
+    'D2': (122.0, 22.0),      # power light, above its pads J11 (panel x 109 to 114)
+    'H1': (138.0, 22.0),      # earth stud
 }
 # The wired parts sit 22 mm above the knob line, so their bodies clear the
 # parts on the boards below them (lowest point about 17 mm above the board).
 
-# Angle brackets for the power amp board: positions of the board's two front
-# mounting holes on the panel. The hole height depends on the bracket chosen.
-PA_BRACKETS = [PA_PX0 - 4.5, PA_PX0 - (PA_W - 4.5)]
+# ---- board supports: laser-cut ribs under the boards ----------------------
+# Each rib is a 3 mm plate standing on edge under a board, at right angles to
+# the panel. Two tabs and one M3 screw (captive nut in a T-slot) hold it to
+# the panel; the board screws down into T-slots in its top edge. Used by
+# panel.py (slots and holes), brackets.py (cut file) and assembly.py (render).
+BOARD_T = 1.6
+RIB_T = 3.0
+RIB_FRONT, RIB_REAR = 30.0, 18.0      # rib height at the panel and at the back of the board
+RIB_DROP = 5.0                        # top edge sits this far below the board between the lands
+RIB_OVER = 4.0                        # the rib runs this far past the back of the board
+RIB_LAND = 4.5                        # half length of a land under a board screw
+RIB_TABS = [(7.0, 14.0), (23.0, 29.0)]   # tab positions, mm below the board's underside
+RIB_SCREW = 18.5                      # panel screw, mm below the board's underside
+BOARD_Z = -POT_AXIS - BOARD_T         # underside of both boards, mm above the knob line
+# (name, board, panel x of the rib centre, board depth, y of each board screw)
+RIBS = [
+    ('A', 'power amp', PA_PX0 - 4.5, PA_D, [7.5, PA_D - 4.5]),
+    ('B', 'power amp', PA_PX0 - (PA_W - 4.5), PA_D, [7.5, PA_D - 4.5]),
+    ('C', 'preamp', PRE_PX0 - 3.5, PRE_D, [PRE_D - 3.5]),
+    ('D', 'preamp', PRE_PX0 - (PRE_W - 3.5), PRE_D, [PRE_D - 3.5]),
+]

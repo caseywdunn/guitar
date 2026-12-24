@@ -36,6 +36,7 @@ WIDTH = {'sig': 0.5, 'pwr': 1.2}   # 1.2 mm of 1 oz copper carries the 2 A peaks
 VIA_D, VIA_DRILL = 1.2, 0.6
 HOLE_GAP = 0.5                 # least wall between a via's hole and any other hole
 POWER = {'VCC', '+36V', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
+ACCESS = 6.0                   # patch holes stay this far from connectors, jumpers and trimmers
 SCREW_R = 3.4                  # keep copper traces clear of the M3 screw heads
 TOP_COST, VIA_COST = float(os.environ.get('TOP', 2.5)), float(os.environ.get('VIA', 40))   # in grid steps
 PATCH = [(12, 4), (10, 4), (12, 3), (10, 3), (8, 3), (6, 3), (6, 2), (4, 2)]
@@ -234,7 +235,8 @@ def stranded(path):
 
 def main(name):
     # start from a fresh placement, so that a rerun never builds on old tracks
-    path = pcbgen.build({'preamp': layout.PREAMP, 'poweramp': layout.POWERAMP}[name])
+    spec = {'preamp': layout.PREAMP, 'poweramp': layout.POWERAMP}[name]
+    path = pcbgen.build(spec)
     pcbgen.export_legend(name)
     board = pcbnew.LoadBoard(path)
     box = board.GetBoardEdgesBoundingBox()
@@ -242,10 +244,23 @@ def main(name):
     grid = Grid(w, h)
 
     ids, pads_of, centre, on = {}, {}, {}, {}
-    court = []
+    lx, ly = spec['label_at']                     # the board title on the bottom silkscreen
+    court, access = [], [(lx - 33, ly - 2, lx + 33, ly + 2)]
+    # the panel switches, jacks, fuse and light hang over the front of the board
+    px0 = {'preamp': layout.PRE_PX0, 'poweramp': layout.PA_PX0}[name]
+    behind = {'SW1': (7, 14), 'SW2': (8, 24), 'F1': (8, 37), 'J7': (7, 19), 'D2': (4, 16), 'H1': (4, 17)}
+    for ref, (px, pz) in layout.WIRED.items():          # half width, depth behind the panel
+        hw, dep = behind[ref]
+        access.append((px0 - px - hw, 0, px0 - px + hw, dep))
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):   # fixed order: same result every run
         fp.BuildCourtyardCaches()
         cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        ref = fp.GetReference()
+        if cb.GetWidth() > 0 and (ref[:2] in ('JP', 'RV') or (ref[0] == 'J' and ref[1:].isdigit())):
+            # connectors, jumpers and trimmers need room for wires, fingers and a screwdriver
+            m = ACCESS
+            access.append((to_mm(cb.GetLeft()) - OX - m, to_mm(cb.GetTop()) - OY - m,
+                           to_mm(cb.GetRight()) - OX + m, to_mm(cb.GetBottom()) - OY + m))
         if cb.GetWidth() > 0:
             court.append((to_mm(cb.GetLeft()) - OX, to_mm(cb.GetTop()) - OY,
                           to_mm(cb.GetRight()) - OX, to_mm(cb.GetBottom()) - OY))
@@ -333,7 +348,7 @@ def main(name):
 
     # patch area: spare plated holes on a 2.54 mm grid in the largest free space
     free = (grid.occ['pwr'][B] == 0) & (grid.occ['pwr'][F] == 0)
-    for x0, y0, x1, y1 in court + [tuple(v for p in z for v in p) for z in NOTES.get(name, [])]:
+    for x0, y0, x1, y1 in court + access + [tuple(v for p in z for v in p) for z in NOTES.get(name, [])]:
         free[max(0, int((y0 - 1) / G)):int((y1 + 1) / G) + 1, max(0, int((x0 - 1) / G)):int((x1 + 1) / G) + 1] = False
     step = int(round(2.54 / G))                    # 2.54 mm is not a whole number of cells: 10 cells = 2.5 mm
     placed = None
@@ -459,7 +474,7 @@ def fab(name):
 
 
 # areas besides part courtyards that the patch holes must stay out of (board mm)
-NOTES = {'poweramp': [((28, 59), (100, 80))]}
+NOTES = {'poweramp': [((28, 59), (100, 80)), ((5, 20), (20, 34))]}   # heatsink; wire run into J3
 
 if __name__ == '__main__':
     board_name = sys.argv[1] if len(sys.argv) > 1 else 'poweramp'

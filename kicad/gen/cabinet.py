@@ -38,12 +38,12 @@ ALU, RES = (0.78, 0.78, 0.8), (0.72, 0.6, 0.2)
 
 class Part:
     """A mesh built in cabinet coordinates, with an exploded shift along y."""
-    def __init__(self, shift=0.0):
+    def __init__(self, shift=0.0, lift=0.0):
         self.m = A.Mesh()
-        self.shift = shift
+        self.shift, self.lift = shift, lift
 
     def pt(self, x, y, z):
-        return (W / 2 - x, z - PANEL_Z, y + self.shift - PANEL_Y)
+        return (W / 2 - x, z + self.lift - PANEL_Z, y + self.shift - PANEL_Y)
 
     def box(self, x0, x1, y0, y1, z0, z1, color):
         a, b = self.pt(x0, y0, z0), self.pt(x1, y1, z1)
@@ -124,7 +124,14 @@ def back(shift):
     for (a, b, c, d) in (PORT, CUTOUT):
         p.box(T, T + a, y0, y1, top - d, top - c, PLY)
         p.box(T + b, W - T, y0, y1, top - d, top - c, PLY)
-    # attenuator: plate inside the top strip, toggles through the wood.
+    return p
+
+
+def attenuator(shift, lift=0.0):
+    """Plate with the three resistors, inside the back frame's top strip; toggles through the wood."""
+    p = Part(shift, lift)
+    y0, y1 = BACK_Y, BACK_Y + T
+    top = H - T
     # attenuator.py measures x from the left seen from outside, y down from the top panel
     def ax(x):
         return W - T - x
@@ -149,9 +156,11 @@ def back(shift):
 
 def build(tmp, exploded):
     # the amp panel stays put; everything else moves forward in the exploded view
-    shifts = {'back': -200, 'shell': -330, 'speaker': -560, 'baffle': -680} if exploded else {}
+    shifts = {'back': -200, 'attenuator': -200, 'shell': -330, 'speaker': -560, 'baffle': -680} if exploded else {}
+    lift = 150 if exploded else 0      # the attenuator is lifted clear of the frame it mounts on
     parts = [(fn(shifts.get(name, 0)).write(tmp, name + ('_x' if exploded else '')), (0, 0, 0))
              for name, fn in (('shell', shell), ('baffle', baffle), ('speaker', speaker), ('back', back))]
+    parts.append((attenuator(shifts.get('attenuator', 0), lift).write(tmp, 'atten' + ('_x' if exploded else '')), (0, 0, 0)))
     face = A.Mesh()                    # panel face colour, over the board the renderer draws
     face.box((-L.PANEL_W / 2, -L.PANEL_H / 2, 0), (L.PANEL_W / 2, L.PANEL_H / 2, 0.3), (0.12, 0.12, 0.13))
     parts.append((face.write(os.path.join(tmp, 'face.wrl')), (0, 0, 0)))

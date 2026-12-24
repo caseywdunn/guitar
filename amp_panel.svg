@@ -19,26 +19,38 @@
 <text x="163.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">MASTER</text>
 <circle cx="86.064" cy="43.064" r="3.187"/>
 <text x="86.064" y="35.064" class="lbl" text-anchor="middle" style="font-size:4px">BRIGHT</text>
-<circle cx="183.064" cy="43.064" r="3.137"/>
-<text x="183.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">ON</text>
-<circle cx="207.064" cy="43.064" r="6.286"/>
-<text x="207.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">POWER</text>
+<circle cx="289.063" cy="43.064" r="3.137"/>
+<text x="289.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">ON</text>
+<circle cx="271.063" cy="43.064" r="6.286"/>
+<text x="271.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">POWER</text>
 <path d="M236.181,37.477 L241.946,37.477 A6.286,6.286 0 1 1 236.181,37.477 Z"/>
 <text x="239.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">FUSE</text>
 <text x="239.064" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">T 3.15 A</text>
-<path d="M268.692,38.227 L273.435,38.227 A5.386,5.386 0 0 1 273.435,47.900 L268.692,47.900 A5.386,5.386 0 0 1 268.692,38.227 Z"/>
-<text x="271.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">36 V DC</text>
-<text x="271.063" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">CENTRE +</text>
-<circle cx="295.063" cy="43.064" r="2.087"/>
-<text x="295.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">EARTH</text>
+<path d="M204.692,38.227 L209.435,38.227 A5.386,5.386 0 0 1 209.435,47.900 L204.692,47.900 A5.386,5.386 0 0 1 204.692,38.227 Z"/>
+<text x="207.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">36 V DC</text>
+<text x="207.064" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">CENTRE +</text>
+<circle cx="305.063" cy="43.064" r="2.087"/>
+<text x="305.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">EARTH</text>
+<rect x="303.127" y="80.227" width="2.873" height="6.873"/>
+<rect x="303.127" y="96.227" width="2.873" height="5.873"/>
+<circle cx="304.563" cy="91.663" r="1.537"/>
+<text x="304.563" y="107.163" class="lbl" text-anchor="middle" style="font-size:3px">rib A</text>
+<rect x="187.127" y="80.227" width="2.873" height="6.873"/>
+<rect x="187.127" y="96.227" width="2.873" height="5.873"/>
+<circle cx="188.564" cy="91.663" r="1.537"/>
+<text x="188.564" y="107.163" class="lbl" text-anchor="middle" style="font-size:3px">rib B</text>
+<rect x="169.127" y="80.227" width="2.873" height="6.873"/>
+<rect x="169.127" y="96.227" width="2.873" height="5.873"/>
+<circle cx="170.564" cy="91.663" r="1.537"/>
+<text x="170.564" y="107.163" class="lbl" text-anchor="middle" style="font-size:3px">rib C</text>
+<rect x="26.127" y="80.227" width="2.873" height="6.873"/>
+<rect x="26.127" y="96.227" width="2.873" height="5.873"/>
+<circle cx="27.564" cy="91.663" r="1.537"/>
+<text x="27.564" y="107.163" class="lbl" text-anchor="middle" style="font-size:3px">rib D</text>
 <rect class="ref" x="19.064" y="19.064" width="296.000" height="92.000"/>
 <rect class="ref" x="24.064" y="71.564" width="150.000" height="1.500"/>
 <text x="99.064" y="78.564" class="lbl" text-anchor="middle" style="font-size:3px">preamp board (edge on, component side up)</text>
 <rect class="ref" x="184.064" y="71.564" width="125.000" height="1.500"/>
 <text x="246.564" y="78.564" class="lbl" text-anchor="middle" style="font-size:3px">power amp board (edge on, component side up)</text>
-<path class="ref" d="M301.563,63.564 h6 M304.563,60.564 v6"/>
-<text x="304.563" y="69.564" class="lbl" text-anchor="middle" style="font-size:3px">bracket</text>
-<path class="ref" d="M185.564,63.564 h6 M188.564,60.564 v6"/>
-<text x="188.564" y="69.564" class="lbl" text-anchor="middle" style="font-size:3px">bracket</text>
-<text x="167.064" y="108.064" class="lbl" text-anchor="middle" style="font-size:3px">cabinet opening 296 x 92 (reference)</text>
+<text x="97.064" y="108.064" class="lbl" text-anchor="middle" style="font-size:3px">cabinet opening 296 x 92 (reference)</text>
 </svg>

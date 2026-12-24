@@ -98,17 +98,22 @@ px, pz = L.WIRED['H1']
 hole(px, pz, 4.3)
 text(px, pz - 16, 'EARTH')
 
-# reference only: cabinet opening, board edges, bracket positions
+# board support ribs: two tab slots and a screw hole each (see brackets.svg)
+for name, board, px, depth, screws in L.RIBS:
+    for v0, v1 in L.RIB_TABS:
+        el.append('<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f"/>' % (
+            X(px - L.RIB_T / 2) + KERF / 2, Y(L.BOARD_Z - v0) + KERF / 2,
+            L.RIB_T - KERF, (v1 - v0) - KERF))
+    hole(px, L.BOARD_Z - L.RIB_SCREW, 3.2)
+    text(px, L.BOARD_Z - L.RIB_TABS[1][1] - 5, 'rib ' + name, 3)
+
+# reference only: cabinet opening and board edges
 ref_rect(-L.CUTOUT_W / 2, -L.CUTOUT_H / 2, L.CUTOUT_W / 2, L.CUTOUT_H / 2)
 top = -L.POT_AXIS
 for px0, bw, name in ((L.PRE_PX0, L.PRE_W, 'preamp board'), (L.PA_PX0, L.PA_W, 'power amp board')):
     ref_rect(px0 - bw, top - 1.5, px0, top)
     text(px0 - bw / 2, top - 7, name + ' (edge on, component side up)', 3)
-for px in L.PA_BRACKETS:
-    x, y = X(px), Y(top + 8)
-    el.append('<path class="ref" d="M%.3f,%.3f h6 M%.3f,%.3f v6"/>' % (x - 3, y, x, y - 3))
-    text(px, top + 2, 'bracket', 3)
-text(0, -L.CUTOUT_H / 2 + 3, 'cabinet opening 296 x 92 (reference)', 3)
+text(-70, -L.CUTOUT_H / 2 + 3, 'cabinet opening 296 x 92 (reference)', 3)
 
 svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%gmm" height="%gmm" viewBox="0 0 %g %g">\n'
        '<style>path,rect,circle{fill:none;stroke:#ff0000;stroke-width:0.2}'

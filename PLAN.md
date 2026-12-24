@@ -575,7 +575,7 @@ simulated THD as a lower bound.
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
   150 x 70 mm (60 mm before the bench fixtures and insert points were added) and the power amp on 125 x 80 mm.
-- Still open: the heatsink and how it is fixed, the angle brackets
+- Still open: the heatsink and how it is fixed, the angle brackets (since replaced by laser-cut ribs, see "Board supports")
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
 
@@ -837,10 +837,10 @@ fabrication files. The same command gives the same board every time.
 | Board | 125 x 80 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
-| Vias | 22, 1.2 mm pad, 0.6 mm hole |
-| Trace length | 1175 mm on the bottom, 275 mm on top |
+| Vias | 23, 1.2 mm pad, 0.6 mm hole |
+| Trace length | 1286 mm on the bottom, 282 mm on top |
 | Ground | Zones on both layers, joined at every ground pad; thermal spokes |
-| Patch area | 6 x 2 plated holes, 2.54 mm pitch, beside the power terminal |
+| Patch area | 4 x 2 plated holes, 2.54 mm pitch, on the panel edge, clear of connectors and panel parts |
 | Files | `kicad/poweramp.kicad_pcb` (upload this to OSH Park), Gerbers and drill files in `kicad/fab/poweramp.zip` |
 
 **Rework and prototype features on this board.**
@@ -849,7 +849,7 @@ fabrication files. The same command gives the same board every time.
 - Thermal spokes on every ground pad.
 - R40 (wire link) and C27 (not fitted) at the input: 1 k and 220 pF there
   make an RF filter if the amp picks up radio.
-- Patch area of 12 spare holes; GND, +36V and VCC test loops are close by.
+- Patch area of 8 spare holes; GND, +36V and VCC test loops are close by.
 - Silkscreen on both sides. Top: references, test point names. Bottom:
   reference and value of each part, connector pin names, name, version, date.
 - Mounting holes kept clear of traces for M3 screw heads.
@@ -860,8 +860,8 @@ fabrication files. The same command gives the same board every time.
 parity on: no unconnected items, no clearance, short, hole or edge errors.
 What it still lists, and why each is accepted:
 
-- 3 thin ground connections (one thermal spoke where two are asked for) at
-  Q6 pin 1 and Q9 pin 2. Both are connected and carry milliamps.
+- 2 thin ground connections (one thermal spoke where two are asked for).
+  Both are connected and carry milliamps.
 - 20 footprints differ from the library: the enlarged pads.
 - Mounting holes and the patch area are not in the schematic.
 - Silkscreen overlaps: a few labels touch each other or a pad on the bottom
@@ -871,7 +871,7 @@ What it still lists, and why each is accepted:
 router is a simple one written for this repo (a third-party autorouter
 could not be installed). The traces are legal and reasonably direct, but a
 hand layout would be shorter: the drivers sit about 45 mm from the output
-transistors, and 22 links cross on the top layer. Stability and hum have
+transistors, and about 20 links cross on the top layer. Stability and hum have
 not been assessed from the layout. Open the board in KiCad and look it over
 before ordering. The heatsink and its mounting are still not designed, and
 the board has not been checked against the real parts' dimensions (R37 and
@@ -941,3 +941,54 @@ socket strips.
 a breadboard; the PTD901 pots should, on their three pins, but that is not
 checked. Splay the TO-92 leads. Keep the two
 bright-switch wires and the input lead short: both are high-impedance.
+
+## Access, wiring runs and board supports (24 December 2026)
+
+Changes after a look at the routed layouts.
+
+### Connectors
+
+| Connector | Where it is now | Wire run |
+|---|---|---|
+| J4 / J6, signal | Facing edges of the two boards, both 13 mm behind the panel | 17 mm straight across the gap |
+| J5 / J8, 36 V | Facing edges, both 30 mm behind the panel | 17 mm straight across the gap |
+| J3, power in | Front corner of the power amp, wire entry toward the back, 14 mm kept clear behind it | From the power switch, 27 mm along the panel |
+| J2, speaker | Back corner of the power amp, wire entry at the back edge | Straight into the cabinet |
+| J11, power light | Power amp, 36 mm behind the panel | 9 mm sideways from the light |
+| SW1 pads, bright | Preamp, front edge | 6 mm sideways from the switch |
+
+- The panel's power parts are now in wiring order: DC jack, fuse, power
+  switch, then the light and earth stud at the end next to J3. Before, the
+  wire ran jack, back to the fuse, back to the switch, then across to J3.
+- C23 no longer sits between J2 and the back edge. TP27 moved off JP2.
+- The patch area stays 6 mm from every connector, jumper and trimmer, off
+  the board title, and out from under the panel parts. On the power amp it
+  shrank to 4 x 2 holes on the panel edge; the preamp has 12 x 3.
+- The link pads J4, J5, J6, J8 sit over ribs B and C. The rib top is 5 mm
+  below the board there, so trimmed leads clear it, but solder those wires
+  before the board goes on the ribs, or from the top.
+- The wire-entry side of the terminal blocks is taken from the footprint
+  outline. Check it against a real Phoenix MKDS 1,5/2 before ordering.
+- Still close: TP1 on the preamp touches the input jack's outline, TP10 is
+  0.4 mm from C4.
+
+### Board supports
+
+Four laser-cut ribs replace the angle brackets (`brackets.svg`, drawn by
+`kicad/gen/brackets.py`; the panel slots and holes are in `amp_panel.svg`).
+
+- 3 mm sheet, the same stock as the panel. Each rib stands on edge under a
+  board: two tabs through the panel and one M3 screw into a captive nut.
+- Power amp: ribs A and B under the two side edges, a board screw at the
+  front and back of each (front holes moved to 7.5 mm from the panel edge).
+- Preamp: the pots and jack hold the front; ribs C and D carry the two new
+  holes in the rear corners, so the back of the board no longer hangs.
+- Hardware: 10 M3 x 10 screws and 10 M3 nuts.
+- Not checked on real parts: slot fit depends on the sheet's true thickness
+  and the cutter's kerf (0.127 mm assumed, as in `cabinet.svg`). Cut one
+  rib and one slot as a test first.
+- Still open: the heatsink for Q7, Q10 and Q11 and how it is held.
+
+Both boards rerouted with no connection missing: power amp 1286 mm on the
+bottom, 282 mm on top, 23 vias; preamp 1389 mm, 136 mm, 17 vias. The design
+rule check shows no clearance, short, hole or unconnected errors.
