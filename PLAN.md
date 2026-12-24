@@ -717,7 +717,8 @@ A missing shunt on JP3 or JP4 means no sound: check them first.
 capacitor C19 to ground. Moving the shunt to JP6 returns it to the speaker
 return instead, for current feedback; R38 in the speaker return is then
 0.33 ohm 3 W rather than a wire link. With neither shunt fitted the gain
-falls to one, which is safe. Current feedback has not been simulated.
+falls to one, which is safe. Simulated results for current feedback are in
+the Power Amplifier section and in docs/results.md.
 
 ## Speaker attenuator (24 December 2026, designed, not built)
 

@@ -1,4 +1,4 @@
-"""Export kicad/bom.csv (both boards) and the schematic PDFs.
+"""Export kicad/bom.csv (both boards) and the schematic PDFs and PNGs.
 
 Run from this directory:  python3 bom.py
 Parts with an empty Footprint column are on the panel, wired to the board.
@@ -24,6 +24,10 @@ for board in ('preamp', 'poweramp'):
         rows.append([board] + r)
     subprocess.run(['kicad-cli', 'sch', 'export', 'pdf', '-o',
                     os.path.join(OUT, board + '.pdf'), sch],
+                   check=True, capture_output=True)
+    # PNG copy of the schematic, for the docs
+    subprocess.run(['pdftoppm', '-r', '110', '-png', '-singlefile',
+                    os.path.join(OUT, board + '.pdf'), os.path.join(OUT, board + '_schematic')],
                    check=True, capture_output=True)
 with open(os.path.join(OUT, 'bom.csv'), 'w', newline='') as f:
     w = csv.writer(f, quoting=csv.QUOTE_ALL)

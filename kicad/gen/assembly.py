@@ -136,7 +136,8 @@ def hardware(tmp):
     return m.write(os.path.join(tmp, 'hardware.wrl'))
 
 
-def assembly(tmp, board_rot, board_sign):
+def assembly(tmp, board_rot, board_sign, extra=()):
+    """extra: (model path, offset) pairs in panel coordinates, written in mm."""
     b = pcbnew.NewBoard(os.path.join(tmp, 'assembly.kicad_pcb'))
     b.GetDesignSettings().SetBoardThickness(mm(L.PANEL_T))
     cx, cy = 200.0, 120.0
@@ -177,6 +178,8 @@ def assembly(tmp, board_rot, board_sign):
     for name, px0 in (('preamp', L.PRE_PX0), ('poweramp', L.PA_PX0)):
         add_model(fp, board_vrml(name, tmp),
                   offset=(px0, top - 0.8, -L.PANEL_T), rot=board_rot, s=1.0)
+    for path, offset in extra:
+        add_model(fp, path, offset=offset)
     b.Add(fp)
     path = os.path.join(tmp, 'assembly.kicad_pcb')
     pcbnew.SaveBoard(path, b)
