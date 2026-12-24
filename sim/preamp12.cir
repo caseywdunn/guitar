@@ -1,0 +1,43 @@
+* Preamp stages 1 and 2 with the gain pot, values from PLAN.md
+.include models.lib
+.param vcc=24
+.param vin=0.3
+.param gpos=0.3
+.param rd1=15k
+.param rd2=22k
+Vcc vcc 0 {vcc}
+Vin in 0 dc 0 ac 1 sin(0 {vin} 1k)
+* stage 1
+Rg1 in 0 1Meg
+Rgs1 in g1 68k
+J1 d1 g1 s1 J201FIT
+Rs1 s1 0 2.2k
+Rd1 vcc d1 {rd1}
+C1 d1 pt 22n
+* gain pot, 500 k, gpos = fraction of signal passed
+Rpa pt w {500k*(1-gpos)+1}
+Rpb w 0 {500k*gpos+1}
+* stage 2
+Rgs2 w g2 47k
+J2 d2 g2 s2 J201FIT
+Rs2 s2 0 2.2k
+Cs2 s2 0 1u
+Rd2 vcc d2 {rd2}
+C2 d2 out 22n
+* stand-in for the tone stack input
+Rl out 0 250k
+.control
+op
+print v(d1) v(d2) v(s1)
+ac dec 20 10 100k
+meas ac a1 find vm(d1) at=1k
+meas ac atot find vm(out) at=1k
+meas ac a100 find vm(out) at=100
+tran 5u 60m 40m 5u
+meas tran d1max max v(d1)
+meas tran d1min min v(d1)
+meas tran omax max v(out)
+meas tran omin min v(out)
+fourier 1k v(out)
+.endc
+.end

@@ -1,3 +1,7 @@
-__pycache__/
 *.pyc
 *.bmp
+__pycache__/
+*-backups/
+*.kicad_prl
+fp-info-cache
+~*.lck

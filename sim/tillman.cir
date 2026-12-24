@@ -1,0 +1,28 @@
+* Tillman J201 preamp as built, for checking the J201 model against REPORT.md
+.include models.lib
+.param vin=0.1
+Vdd vdd 0 9
+Vin in 0 dc 0 ac 1 sin(0 {vin} 1k)
+R1 in 0 3Meg
+J1 d in s J201FIT
+R2 s 0 2.2k
+R3 vdd d 6.8k
+C1 d out 4.7u
+R4 out 0 51k
+* guitar cable plus scope input
+Rl out 0 1Meg
+Cl out 0 650p
+.control
+op
+print v(d) v(s)
+ac dec 20 10 100k
+meas ac g1k find vm(out) at=1k
+meas ac f3 when vdb(out)=2 fall=1
+foreach a 0.05 0.1 0.5 1.0
+  alterparam vin=$a
+  reset
+  tran 5u 60m 40m 5u
+  fourier 1k v(out)
+end
+.endc
+.end

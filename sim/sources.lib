@@ -1,0 +1,32 @@
+* Signal sources for driving each stage the way the previous element would.
+*
+* Fender-style single coil with its controls and cable: nodes are
+* (generator hot, output to amp). Values are typical for a Stratocaster
+* pickup, 250 k volume and tone pots at full, 0.022 uF tone cap, and a
+* 3 m cable. Not measured from the user's guitar.
+.subckt SINGLECOIL gen out
+Rdc gen a 6k
+Lpu a out 2.4
+Cw out 0 100p
+Rvol out 0 250k
+Rtone out t 250k
+Ctone t 0 22n
+Ccable out 0 500p
+.ends
+
+* Bench approximation of the same source without the inductor.
+.subckt RCGUITAR gen out
+Rs gen out 6.8k
+Cc out 0 600p
+.ends
+
+* 8 inch guitar speaker as a load: nodes (hot, return). Rdc is the measured
+* 6.82 ohm of the Eight 15; the voice-coil inductance and the 110 Hz
+* resonance are generic values for a small guitar speaker, not measured.
+.subckt SPEAKER8 p n
+Rdc p a 6.82
+Le a b 0.5m
+Rres b n 33
+Lres b n 6.98m
+Cres b n 300u
+.ends

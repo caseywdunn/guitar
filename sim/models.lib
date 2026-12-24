@@ -1,0 +1,32 @@
+* Device models for the amplifier simulations.
+*
+* J201 fitted to the Tillman build measured 15 December 2026 (REPORT.md):
+* Id = 0.247 mA at Vgs = -0.543 V, gain 1.78 into the 5.96 k total drain load
+* (6.8 k || 51 k || 1 M), which gives gm = 0.87 mS.
+* Square law gives Vto = -1.11 V, Beta = 0.768 mA/V^2 (Idss = 0.95 mA).
+* Capacitances and noise terms are datasheet-typical, not measured.
+.model J201FIT NJF(Vto=-1.11 Beta=0.768m Lambda=2m Is=1e-14 N=1 Rd=10 Rs=10
++ Cgs=4p Cgd=3p Pb=0.6 Kf=1e-17 Af=1)
+
+.model Q2N3904 NPN(Is=6.734f Xti=3 Eg=1.11 Vaf=74.03 Bf=416.4 Ne=1.259
++ Ise=6.734f Ikf=66.78m Xtb=1.5 Br=.7371 Nc=2 Isc=0 Ikr=0 Rc=1
++ Cjc=3.638p Mjc=.3085 Vjc=.75 Fc=.5 Cje=4.493p Mje=.2593 Vje=.75
++ Tr=239.5n Tf=301.2p Itf=.4 Vtf=4 Xtf=2 Rb=10)
+
+.model Q2N3906 PNP(Is=1.41f Xti=3 Eg=1.11 Vaf=18.7 Bf=180.7 Ne=1.5 Ise=0
++ Ikf=80m Xtb=1.5 Br=4.977 Nc=2 Isc=0 Ikr=0 Rc=2.5 Cjc=9.728p Mjc=.5776
++ Vjc=.75 Fc=.5 Cje=8.063p Mje=.3677 Vje=.75 Tr=33.42n Tf=179.3p Itf=.4
++ Vtf=4 Xtf=6 Rb=10)
+
+* Power and driver transistors: generic models built from datasheet-typical
+* figures (gain, fT, capacitances, saturation), not vendor models. Good for
+* bias, gain, clipping level and stability margins; distortion figures from
+* them are approximate.
+.model QBD139 NPN(Is=1e-13 Bf=150 Vaf=100 Ikf=1.5 Ise=1e-12 Ne=1.5 Br=5
++ Rb=5 Rc=0.3 Re=0.1 Cje=80p Cjc=30p Tf=1n Tr=100n Xtb=1.5)
+.model QBD140 PNP(Is=1e-13 Bf=150 Vaf=100 Ikf=1.5 Ise=1e-12 Ne=1.5 Br=5
++ Rb=5 Rc=0.3 Re=0.1 Cje=80p Cjc=45p Tf=1n Tr=100n Xtb=1.5)
+.model QTIP41C NPN(Is=7.5e-13 Bf=100 Vaf=100 Ikf=3 Ise=1e-11 Ne=1.5 Br=5
++ Rb=1 Rc=0.08 Re=0.03 Cje=450p Cjc=150p Tf=50n Tr=1u Xtb=1.5)
+.model QTIP42C PNP(Is=7.5e-13 Bf=100 Vaf=100 Ikf=3 Ise=1e-11 Ne=1.5 Br=5
++ Rb=1 Rc=0.08 Re=0.03 Cje=450p Cjc=220p Tf=50n Tr=1u Xtb=1.5)

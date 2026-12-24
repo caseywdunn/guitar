@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="334.127mm" height="130.127mm" viewBox="0 0 334.127 130.127">
+<style>path,rect,circle{fill:none;stroke:#ff0000;stroke-width:0.2}.ref{stroke:#0000ff;stroke-dasharray:2 1}.lbl{font-family:sans-serif;fill:#0000ff}</style>
+<rect x="5.000" y="5.000" width="324.127" height="120.127" rx="3"/>
+<circle cx="12.064" cy="118.064" r="2.087"/>
+<circle cx="12.064" cy="12.064" r="2.087"/>
+<circle cx="167.064" cy="118.064" r="2.087"/>
+<circle cx="167.064" cy="12.064" r="2.087"/>
+<circle cx="322.063" cy="118.064" r="2.087"/>
+<circle cx="322.063" cy="12.064" r="2.087"/>
+<circle cx="39.064" cy="64.034" r="5.636"/>
+<text x="39.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">INPUT</text>
+<circle cx="69.064" cy="65.064" r="3.537"/>
+<text x="69.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">GAIN</text>
+<circle cx="103.064" cy="65.064" r="3.537"/>
+<text x="103.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">TREBLE</text>
+<circle cx="133.064" cy="65.064" r="3.537"/>
+<text x="133.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">BASS</text>
+<circle cx="163.064" cy="65.064" r="3.537"/>
+<text x="163.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">MASTER</text>
+<circle cx="86.064" cy="43.064" r="3.187"/>
+<text x="86.064" y="35.064" class="lbl" text-anchor="middle" style="font-size:4px">BRIGHT</text>
+<circle cx="207.064" cy="43.064" r="6.286"/>
+<text x="207.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">POWER</text>
+<path d="M236.181,37.477 L241.946,37.477 A6.286,6.286 0 1 1 236.181,37.477 Z"/>
+<text x="239.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">FUSE</text>
+<text x="239.064" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">T 3.15 A</text>
+<path d="M268.692,38.227 L273.435,38.227 A5.386,5.386 0 0 1 273.435,47.900 L268.692,47.900 A5.386,5.386 0 0 1 268.692,38.227 Z"/>
+<text x="271.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">36 V DC</text>
+<text x="271.063" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">CENTRE +</text>
+<circle cx="295.063" cy="43.064" r="2.087"/>
+<text x="295.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">EARTH</text>
+<rect class="ref" x="19.064" y="19.064" width="296.000" height="92.000"/>
+<rect class="ref" x="24.064" y="71.564" width="150.000" height="1.500"/>
+<text x="99.064" y="78.564" class="lbl" text-anchor="middle" style="font-size:3px">preamp board (edge on, component side up)</text>
+<rect class="ref" x="184.064" y="71.564" width="125.000" height="1.500"/>
+<text x="246.564" y="78.564" class="lbl" text-anchor="middle" style="font-size:3px">power amp board (edge on, component side up)</text>
+<path class="ref" d="M301.563,63.564 h6 M304.563,60.564 v6"/>
+<text x="304.563" y="69.564" class="lbl" text-anchor="middle" style="font-size:3px">bracket</text>
+<path class="ref" d="M185.564,63.564 h6 M188.564,60.564 v6"/>
+<text x="188.564" y="69.564" class="lbl" text-anchor="middle" style="font-size:3px">bracket</text>
+<text x="167.064" y="108.064" class="lbl" text-anchor="middle" style="font-size:3px">cabinet opening 296 x 92 (reference)</text>
+</svg>

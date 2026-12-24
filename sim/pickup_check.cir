@@ -1,0 +1,17 @@
+* Response of the single-coil source into the stage 1 input (1 M)
+.include sources.lib
+Vin gen 0 ac 1
+X1 gen in SINGLECOIL
+Rg1 in 0 1Meg
+X2 gen in2 RCGUITAR
+Rg2 in2 0 1Meg
+.control
+ac dec 100 20 20k
+meas ac lf find vdb(in) at=100
+meas ac pk max vdb(in)
+meas ac fpk when vdb(in)=pk
+meas ac f3 when vdb(in)=-3 fall=1
+meas ac z1k find vdb(in2) at=1k
+meas ac rc5k find vdb(in2) at=5k
+.endc
+.end

@@ -1,0 +1,216 @@
+"""Trial placement: write kicad/preamp.kicad_pcb and kicad/poweramp.kicad_pcb.
+
+Run with the system Python, which has KiCad's pcbnew module:
+    /usr/bin/python3 pcbgen.py
+
+Each board takes its parts and nets from the schematic (through kicad-cli's
+netlist export). Parts on the panel edge are placed at fixed positions that
+panel.py also uses for the panel holes; the rest are packed into regions near
+the part of the circuit they belong to. Nothing is routed. The top copper is
+one ground zone (the unetched ground plane); traces will go on the bottom.
+Running this overwrites the board files, including any routing done in the GUI.
+
+Board coordinates: x to the right and y away from the panel, seen from the
+component side, with the panel edge at y = 0. Seen from outside the cabinet
+the boards are mirrored left to right.
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import pcbnew
+import sexpr
+from sexpr import find
+from layout import PREAMP, POWERAMP
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(os.path.join(HERE, '..'))
+SYSLIB = '/usr/share/kicad/footprints/'
+OX, OY = 40.0, 40.0          # board origin on the page
+GAP = 0.9                    # extra space between courtyards, mm
+mm = pcbnew.FromMM
+VERSION, AUTHOR, DATE = '0.1', 'Casey Dunn', '2026-12-23'
+MODELS = {'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
+          'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}
+
+
+def P(x, y):
+    return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+
+
+def netlist(board):
+    out = os.path.join(tempfile.mkdtemp(), board + '.net')
+    subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadsexpr',
+                    '-o', out, os.path.join(OUT, board + '.kicad_sch')],
+                   check=True, capture_output=True)
+    doc = sexpr.parse(open(out).read())
+    comps = {}
+    for c in find(find(doc, 'components')[0], 'comp'):
+        fp = find(c, 'footprint')
+        if not fp or not fp[0][1]:
+            continue
+        ts = find(c, 'tstamps')
+        comps[find(c, 'ref')[0][1]] = (find(c, 'value')[0][1], fp[0][1],
+                                       ts[0][1] if ts else '')
+    pads = {}
+    for n in find(find(doc, 'nets')[0], 'net'):
+        name = find(n, 'name')[0][1]
+        for nd in find(n, 'node'):
+            pads[(find(nd, 'ref')[0][1], find(nd, 'pin')[0][1])] = name
+    return comps, pads
+
+
+def load(fpid):
+    lib, name = fpid.split(':')
+    path = os.path.join(OUT, 'amp.pretty') if lib == 'amp' else SYSLIB + lib + '.pretty'
+    fp = pcbnew.FootprintLoad(path, name)
+    if fp is None:
+        raise KeyError(fpid)
+    fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    if name in MODELS:                 # block models written by assembly.py
+        fp.Models().clear()
+        md = pcbnew.FP_3DMODEL()
+        md.m_Filename = '${KIPRJMOD}/3d/' + MODELS[name]
+        md.m_Scale = pcbnew.VECTOR3D(1 / 2.54, 1 / 2.54, 1 / 2.54)
+        fp.Models().push_back(md)
+    return fp
+
+
+def bbox(fp):
+    """Courtyard box (mm, page coordinates) of a placed footprint."""
+    fp.BuildCourtyardCaches()
+    b = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    if b.GetWidth() <= 0:
+        b = fp.GetCourtyard(pcbnew.B_CrtYd).BBox()
+    if b.GetWidth() <= 0:
+        b = fp.GetBoundingBox(False)
+    t = pcbnew.ToMM
+    return t(b.GetLeft()), t(b.GetTop()), t(b.GetRight()), t(b.GetBottom())
+
+
+def default_rot(fpid):
+    return 90 if 'R_Axial' in fpid or 'D_DO' in fpid else 0
+
+
+def build(spec):
+    name = spec['name']
+    comps, padnets = netlist(name)
+    board = pcbnew.NewBoard(os.path.join(OUT, name + '.kicad_pcb'))
+    nets = {}
+
+    def net(n):
+        if n not in nets:
+            nets[n] = pcbnew.NETINFO_ITEM(board, n)
+            board.Add(nets[n])
+        return nets[n]
+
+    def add(ref, x, y, rot, corner=False, bottom=False):
+        """Place by origin, or with the courtyard's top-left at x, y."""
+        value, fpid, ts = comps.pop(ref)
+        fp = load(fpid)
+        fp.SetReference(ref)
+        fp.SetValue(value)
+        if ts:
+            fp.SetPath(pcbnew.KIID_PATH('/' + ts))
+        board.Add(fp)                 # must be on the board before it is flipped
+        fp.SetPosition(P(0, 0))
+        if bottom:
+            fp.Flip(P(0, 0), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        fp.SetOrientationDegrees(rot)
+        if corner:
+            l, t, r, b = bbox(fp)
+            fp.SetPosition(P(x - (l - OX), y - (t - OY)))
+        else:
+            fp.SetPosition(P(x, y))
+        for pad in fp.Pads():
+            n = padnets.get((ref, pad.GetNumber()))
+            if n:
+                pad.SetNet(net(n))
+        l, t, r, b = bbox(fp)
+        return l - OX, t - OY, r - OX, b - OY
+
+    extent = [0.0, 0.0]
+
+    def grow(box):
+        extent[0] = max(extent[0], box[2])
+        extent[1] = max(extent[1], box[3])
+
+    for ref, x, y, rot in spec['fixed']:
+        grow(add(ref, x, y, rot))
+    for x0, y0, width, refs in spec['groups']:
+        cx, cy, rowh = x0, y0, 0.0
+        for item in refs:
+            ref, rot, bottom = (item + (False,))[:3] if isinstance(item, tuple) else (item, None, False)
+            fpid = comps[ref][1]
+            rot = default_rot(fpid) if rot is None else rot
+            box = add(ref, cx, cy, rot, corner=True, bottom=bool(bottom))
+            if box[2] > x0 + width and cx > x0:      # wrap to the next row
+                fp = board.FindFootprintByReference(ref)
+                cx, cy, rowh = x0, cy + rowh + GAP, 0.0
+                dx, dy = cx - box[0], cy - box[1]
+                fp.Move(pcbnew.VECTOR2I(mm(dx), mm(dy)))
+                box = (box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
+            cx = box[2] + GAP
+            rowh = max(rowh, box[3] - box[1])
+            grow(box)
+    if comps:
+        raise SystemExit('%s: not placed: %s' % (name, ', '.join(sorted(comps))))
+
+    w, d = spec['size']
+    for hx, hy in spec.get('holes', []):
+        h = load('MountingHole:MountingHole_3.2mm_M3')
+        h.SetReference('MH')
+        h.Reference().SetVisible(False)
+        h.SetPosition(P(hx, hy))
+        board.Add(h)
+
+    def shape(layer, kind, a, b, width=0.1):
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(kind)
+        s.SetStart(P(*a))
+        s.SetEnd(P(*b))
+        s.SetLayer(layer)
+        s.SetWidth(mm(width))
+        board.Add(s)
+
+    shape(pcbnew.Edge_Cuts, pcbnew.SHAPE_T_RECT, (0, 0), (w, d))
+    for a, b in spec.get('notes', []):
+        shape(pcbnew.Dwgs_User, pcbnew.SHAPE_T_RECT, a, b)
+
+    # board label in the bottom copper, mirrored so it reads from the bottom
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText('%s  v%s  %s  %s' % (spec['title'], VERSION, AUTHOR, DATE))
+    t.SetLayer(pcbnew.B_Cu)
+    t.SetMirrored(True)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(2.2), mm(2.2)))
+    t.SetTextThickness(mm(0.4))
+    t.SetPosition(P(*spec['label_at']))
+    board.Add(t)
+
+    # top copper: the unetched ground plane. The clearance around every pad
+    # that is not ground stands for the countersink.
+    z = pcbnew.ZONE(board)
+    z.SetLayer(pcbnew.F_Cu)
+    z.SetNet(net('GND'))
+    z.SetZoneName('ground plane')
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    z.SetLocalClearance(mm(0.8))
+    z.SetMinThickness(mm(0.5))
+    o = z.Outline()
+    o.NewOutline()
+    for x, y in ((0, 0), (w, 0), (w, d), (0, d)):
+        o.Append(mm(OX + x), mm(OY + y))
+    board.Add(z)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+
+    path = os.path.join(OUT, name + '.kicad_pcb')
+    pcbnew.SaveBoard(path, board)
+    print('%s: parts reach x %.1f, y %.1f on a %g x %g mm board -> %s' % (
+        name, extent[0], extent[1], w, d,
+        'fits' if extent[0] <= w and extent[1] <= d else 'DOES NOT FIT'))
+    return path
+
+
+if __name__ == '__main__':
+    for spec in (PREAMP, POWERAMP):
+        build(spec)

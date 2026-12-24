@@ -1,0 +1,60 @@
+* Power amplifier: single 36 V rail, capacitor-coupled Class AB.
+* Q1 PNP input, Q2 voltage amplifier with bootstrapped load, Q3 bias
+* spreader, Q4/Q5 drivers, Q6/Q7 outputs.
+.include models.lib
+.include sources.lib
+.param vin=0.05
+.param rbe=770
+.param cdom=100p
+Vcc vcc 0 36
+Vin in 0 dc 0 ac 1 sin(0 {vin} 1k)
+* input and half-rail bias
+Cin in b1 1u
+Rfil vcc vb 10k
+Cfil vb 0 100u
+Rb1 vb b1 130k
+Rb2 b1 0 100k
+* Q1 input transistor
+Q1 c1 b1 e1 Q2N3906
+Rc1 c1 0 1.2k
+* feedback: gain = 1 + 4.7k/220
+Rfb mid e1 4.7k
+Rg e1 gx 220
+Cg gx 0 220u
+* Q2 voltage amplifier
+Q2 bb c1 0 QBD139
+Cdom bb c1 {cdom}
+* bootstrapped collector load
+Rbs1 vcc x 1.5k
+Rbs2 x bt 1.5k
+Cbs mid x 100u
+* Q3 bias spreader (mounted on the heatsink)
+Q3 bt b3 bb QBD139
+* Rsp2 is 680 ohm in series with a 250 ohm trimmer; an open wiper then
+* gives the lowest bias, which is the safe direction.
+Rsp1 bt b3 2.2k
+Rsp2 b3 bb {rbe}
+Csp bt bb 10u
+* drivers
+Q4 vcc bt e4 QBD139
+Q5 0 bb e5 QBD140
+Rdrv e4 e5 220
+* outputs
+Q6 vcc e4 e6 QTIP41C
+Q7 0 e5 e7 QTIP42C
+Re6 e6 mid 0.33
+Re7 mid e7 0.33
+* Zobel, output capacitor, load
+Rz mid z 10
+Cz z 0 100n
+Cout mid spk 2200u
+Rload spk 0 8
+.control
+op
+print v(mid) v(b1) v(bt)-v(bb) (v(e6)-v(mid))/0.33 (v(vcc)-v(x))/1.5k v(c1)/1.2k
+ac dec 50 5 500k
+meas ac g1k find vm(spk) at=1k
+meas ac flo when vdb(spk)=23.9 rise=1
+meas ac fhi when vdb(spk)=23.9 fall=1
+.endc
+.end
