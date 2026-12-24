@@ -121,6 +121,9 @@ def hardware(tmp):
     m.cyl('z', (px, pz, 0), 3.0, 16.0, STEEL)
     m.cyl('z', (px, pz, 3.0), 13.0, 5.0, STEEL)
     m.box((px - 6.7, pz - 11.3, -T - 20), (px + 6.7, pz + 11.3, -T), BLACK)
+    px, pz = L.WIRED['D2']
+    m.cyl('z', (px, pz, 0), 1.5, 8.0, BLACK)           # clip
+    m.cyl('z', (px, pz, -T - 8), 8 + T + 4.0, 5.0, RED)  # LED
     px, pz = L.WIRED['F1']
     m.cyl('z', (px, pz, 0), 4.0, 15.0, BLACK)
     m.cyl('z', (px, pz, -T - 33), 33.0, 12.7, BLACK)
@@ -163,7 +166,7 @@ def assembly(tmp, board_rot, board_sign, extra=()):
     b.Add(s)
     for ref, px in L.PX.items():
         circle(px, L.JACK_AXIS - L.POT_AXIS if ref == 'J1' else 0, 11.4 if ref == 'J1' else 7.2)
-    for ref, d in (('SW1', 6.5), ('SW2', 12.7), ('F1', 12.7), ('J7', 10.9), ('H1', 4.3)):
+    for ref, d in (('SW1', 6.5), ('D2', 6.4), ('SW2', 12.7), ('F1', 12.7), ('J7', 10.9), ('H1', 4.3)):
         circle(L.WIRED[ref][0], L.WIRED[ref][1], d)
     for sx in (-L.SCREW_DX, 0, L.SCREW_DX):
         for sz in (-L.SCREW_DY / 2, L.SCREW_DY / 2):

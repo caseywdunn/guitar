@@ -370,7 +370,13 @@ Y = 50
 j = s.part('J6', 'Connector_Generic:Conn_01x02', 'From preamp', 6, Y, rot=180)
 j.ref_at, j.val_at = (0, -3.0, None), (0, 2.6, None)
 _, a, b = two(s, C, '1u', 16, Y, horiz=True, simref='Cin')
-s.wire(j.pin(1), a)
+# rework position: series link and unfitted shunt, an RF filter if one is needed
+_, ra, rb = two(s, R, 'link', 12.5, Y, horiz=True, ref='R40')
+s.wire(j.pin(1), ra)
+s.wire(rb, a)
+_, ca, cb = two(s, C, 'n.f.', 14, 53, ref='C27')
+s.wire((14, Y), ca)
+s.power('GND', cb)
 s.wire(j.pin(2), (10, 49), (10, 53))
 s.power('GND', (10, 53))
 
@@ -509,7 +515,7 @@ s.power('GND', b)
 s.label('SPK_RTN', (115, 52), rot=180, justify='right bottom')
 
 # test points
-s.label('IN', (11, Y))
+s.label('IN', (10.5, Y))
 s.label('Q5_B', (26, Y))
 s.label('BIAS_T', (63, 36))
 s.label('BIAS_B', (61, 47.5))
@@ -592,6 +598,23 @@ s.wire(jb, (122, 10), (122, 14))
 s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.', (130, 13))
 s.text('J7, F1, SW2 and H1 are on the panel and wired to J3.\n'
        'D1 blows the fuse if the supply is reversed.', (110, 40))
+
+# power light: the resistor is on the board, the LED is on the panel on two wires
+s.power('+36V', (112, 80))
+_, a, b = two(s, R, '15k', 118, 82, horiz=True, ref='R39')
+s.wire((112, 80), (112, 82), a)
+j = s.part('J11', 'Connector_Generic:Conn_01x02', 'Power light', 136, 82)
+j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 2.6, None)
+s.wire(b, j.pin(1))
+d2 = s.part('D2', 'Device:LED', 'Red 5 mm', 126, 84.5, rot=90)
+d2.ref_at, d2.val_at = (-1.1, -0.5, 'right'), (-1.1, 0.5, 'right')
+d2.on_board = False
+s.wire((126, 82), d2.pin(2))
+s.wire(d2.pin(1), (126, 88), (131, 88))
+s.wire(j.pin(2), (131, 83), (131, 88))
+s.power('GND', (129, 88))
+s.text('Power light', (110, 77), 1.8)
+s.text('D2 is on the panel, wired to J11. About 2 mA.', (110, 93))
 
 # =====================================================================
 # Preamp bench fixtures. Added after the power amp so that the reference
@@ -686,6 +709,10 @@ OTHER = {
     'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',
             '10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body '
             'size against the part', '', ''),
+    'R40': ('Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
+            'Wire link; 1 k here, with C27, if an input RF filter is needed', '', ''),
+    'C27': ('Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',
+            'Not fitted; 220 pF C0G here, with R40 = 1 k, for an input RF filter', '', ''),
     'R38': ('Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal',
             'Wire link; 0.33 ohm 3 W here for current feedback', '', ''),
     'C26': ('Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
@@ -699,6 +726,9 @@ OTHER = {
            '(hole 12.7 mm with 12.0 mm flat)', 'Schurter', '0031.1081'),
     'SW2': ('', 'SPST toggle, 6 A 125 V AC/DC, panel mount, 12.7 mm hole', 'Carling', '110-63'),
     'H1': ('', 'M4 x 16 screw, two nuts, washers and a solder tag (earth stud)', '', ''),
+    'J11': (WIRE2, 'Wire pads: power light on the panel (pin 1 to the LED anode)', '', ''),
+    'D2': ('', 'LED, 5 mm, red, high efficiency (bright at 2 mA), in a panel clip for a '
+           '6.4 mm hole', '', ''),
     'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Rectifier 3 A 400 V, DO-201AD', '', '1N5404'),
     'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input', 'STMicroelectronics', 'L78L24ACZ'),
     'U2': (TO92, '12 V 100 mA regulator, TO-92', 'STMicroelectronics', 'L78L12ACZ'),

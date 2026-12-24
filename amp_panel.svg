@@ -19,6 +19,8 @@
 <text x="163.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">MASTER</text>
 <circle cx="86.064" cy="43.064" r="3.187"/>
 <text x="86.064" y="35.064" class="lbl" text-anchor="middle" style="font-size:4px">BRIGHT</text>
+<circle cx="183.064" cy="43.064" r="3.137"/>
+<text x="183.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">ON</text>
 <circle cx="207.064" cy="43.064" r="6.286"/>
 <text x="207.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">POWER</text>
 <path d="M236.181,37.477 L241.946,37.477 A6.286,6.286 0 1 1 236.181,37.477 Z"/>

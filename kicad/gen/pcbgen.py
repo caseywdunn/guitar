@@ -6,9 +6,12 @@ Run with the system Python, which has KiCad's pcbnew module:
 Each board takes its parts and nets from the schematic (through kicad-cli's
 netlist export). Parts on the panel edge are placed at fixed positions that
 panel.py also uses for the panel holes; the rest are packed into regions near
-the part of the circuit they belong to. Nothing is routed. The top copper is
-one ground zone (the unetched ground plane); traces will go on the bottom.
-Running this overwrites the board files, including any routing done in the GUI.
+the part of the circuit they belong to. Nothing is routed here; route.py
+routes a placed board. Both copper layers carry a ground zone; traces go on
+the bottom where they can. The boards are for an ordered two-layer board
+with silkscreen on both sides (see "Ordered boards" in PLAN.md).
+Running this overwrites the board files, including any routing, so name the
+board to regenerate:   /usr/bin/python3 pcbgen.py preamp
 
 Board coordinates: x to the right and y away from the panel, seen from the
 component side, with the panel edge at y = 0. Seen from outside the cabinet
@@ -29,7 +32,8 @@ SYSLIB = '/usr/share/kicad/footprints/'
 OX, OY = 40.0, 40.0          # board origin on the page
 GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
-VERSION, AUTHOR, DATE = '0.1', 'Casey Dunn', '2026-12-23'
+VERSION, AUTHOR, DATE = '0.2', 'Casey Dunn', '2026-12-24'
+RING = 0.5                   # least annular ring on two-lead parts, for rework
 MODELS = {'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
           'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}
 
@@ -123,6 +127,61 @@ def legend(board):
                 ref.SetTextAngleDegrees(90 if abs(dy) > abs(dx) else 0)
 
 
+def rework_pads(board):
+    """Enlarge the pads of two-lead parts so they survive repeated desoldering."""
+    for fp in board.GetFootprints():
+        pads = list(fp.Pads())
+        if len(pads) != 2:
+            continue
+        a, b = pads[0].GetPosition(), pads[1].GetPosition()
+        pitch = pcbnew.ToMM(((a.x - b.x) ** 2 + (a.y - b.y) ** 2) ** 0.5)
+        for pad in pads:
+            want = pcbnew.ToMM(pad.GetDrillSize().x) + 2 * RING
+            size = pad.GetSize(pcbnew.F_Cu)
+            w, h = max(pcbnew.ToMM(size.x), want), max(pcbnew.ToMM(size.y), want)
+            if pitch - max(w, h) >= 0.8:
+                pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(w), mm(h)))
+
+
+def bottom_silk(board):
+    """Bottom silkscreen: reference and value of each part, and connector pin names."""
+    def put(text, pos, size=0.8):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(text)
+        t.SetLayer(pcbnew.B_SilkS)
+        t.SetMirrored(True)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(0.13))
+        t.SetPosition(pos)
+        board.Add(t)
+        return t
+
+    for fp in board.GetFootprints():
+        ref, pads = fp.GetReference(), list(fp.Pads())
+        if ref == 'MH' or not pads:
+            continue
+        cx = sum(p.GetPosition().x for p in pads) // len(pads)
+        cy = sum(p.GetPosition().y for p in pads) // len(pads)
+        if ref[0] == 'J' and ref[1:].isdigit():
+            for p in pads:                        # pin names beyond each end of the connector
+                q = p.GetPosition()
+                dx, dy = q.x - cx, q.y - cy
+                n = max((dx * dx + dy * dy) ** 0.5, 1.0)
+                name = p.GetNetname().lstrip('/')
+                name = p.GetNumber() if name.startswith('Net-') else name
+                put(name, pcbnew.VECTOR2I(int(q.x + dx / n * mm(3.2)), int(q.y + dy / n * mm(3.2))), 0.9)
+            continue
+        label = ref
+        if len(pads) == 2 and ref[0] in 'RC':
+            a, b = pads[0].GetPosition(), pads[1].GetPosition()
+            if pcbnew.ToMM(((a.x - b.x) ** 2 + (a.y - b.y) ** 2) ** 0.5) >= 7.0:
+                t = put('%s %s' % (ref, fp.GetValue()), pcbnew.VECTOR2I(cx, cy), 0.8)
+                t.SetTextAngleDegrees(90 if abs(a.y - b.y) > abs(a.x - b.x) else 0)
+                continue
+        l, top, r, btm = bbox(fp)
+        put(label, pcbnew.VECTOR2I(mm((l + r) / 2), mm(top - 0.2)), 0.8)
+
+
 def export_legend(name):
     """Top legend at full size, as seen (for checking) and mirrored (to iron on)."""
     out = os.path.join(OUT, 'legend')
@@ -199,6 +258,8 @@ def build(spec):
         raise SystemExit('%s: not placed: %s' % (name, ', '.join(sorted(comps))))
 
     legend(board)
+    rework_pads(board)
+    bottom_silk(board)
 
     w, d = spec['size']
     for hx, hy in spec.get('holes', []):
@@ -221,30 +282,35 @@ def build(spec):
     for a, b in spec.get('notes', []):
         shape(pcbnew.Dwgs_User, pcbnew.SHAPE_T_RECT, a, b)
 
-    # board label in the bottom copper, mirrored so it reads from the bottom
+    # board label on the bottom silkscreen, mirrored so it reads from the bottom
     t = pcbnew.PCB_TEXT(board)
     t.SetText('%s  v%s  %s  %s' % (spec['title'], VERSION, AUTHOR, DATE))
-    t.SetLayer(pcbnew.B_Cu)
+    t.SetLayer(pcbnew.B_SilkS)
     t.SetMirrored(True)
-    t.SetTextSize(pcbnew.VECTOR2I(mm(2.2), mm(2.2)))
-    t.SetTextThickness(mm(0.4))
+    t.SetTextSize(pcbnew.VECTOR2I(mm(1.4), mm(1.4)))
+    t.SetTextThickness(mm(0.22))
     t.SetPosition(P(*spec['label_at']))
     board.Add(t)
 
-    # top copper: the unetched ground plane. The clearance around every pad
-    # that is not ground stands for the countersink.
-    z = pcbnew.ZONE(board)
-    z.SetLayer(pcbnew.F_Cu)
-    z.SetNet(net('GND'))
-    z.SetZoneName('ground plane')
-    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
-    z.SetLocalClearance(mm(0.8))
-    z.SetMinThickness(mm(0.5))
-    o = z.Outline()
-    o.NewOutline()
-    for x, y in ((0, 0), (w, 0), (w, d), (0, d)):
-        o.Append(mm(OX + x), mm(OY + y))
-    board.Add(z)
+    # ground zones on both layers, with thermal spokes so ground pads solder
+    # and desolder easily. Traces go on the bottom, so the top stays whole.
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        z = pcbnew.ZONE(board)
+        z.SetLayer(layer)
+        z.SetNet(net('GND'))
+        z.SetZoneName('ground plane' if layer == pcbnew.F_Cu else 'ground fill')
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetThermalReliefGap(mm(0.4))
+        z.SetThermalReliefSpokeWidth(mm(0.7))
+        z.SetLocalClearance(mm(0.4))
+        z.SetMinThickness(mm(0.4))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        o = z.Outline()
+        o.NewOutline()
+        e = 0.6                       # copper stays this far inside the board edge
+        for x, y in ((e, e), (w - e, e), (w - e, d - e), (e, d - e)):
+            o.Append(mm(OX + x), mm(OY + y))
+        board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
     path = os.path.join(OUT, name + '.kicad_pcb')
@@ -257,5 +323,7 @@ def build(spec):
 
 if __name__ == '__main__':
     for spec in (PREAMP, POWERAMP):
+        if sys.argv[1:] and spec['name'] not in sys.argv[1:]:
+            continue
         build(spec)
         export_legend(spec['name'])

@@ -759,3 +759,122 @@ into them, and the panel is 3 mm sheet rather than metal.
 **To check when buying.** Resistor body sizes on the drawing are nominal.
 The toggles need a threaded bushing long enough for 6 mm wood plus a nut.
 The amp's behaviour hard clipped into this load has not been simulated.
+
+## Power light and wiring diagram (24 December 2026)
+
+- Power light: red 5 mm LED (D2) in a panel clip, 6.4 mm hole marked ON next
+  to the power switch. It is fed from the switched 36 V through R39 (15 k,
+  about 2 mA) on the power amp board and wired to pads J11.
+- No standby switch. On a tube amp it holds off the high voltage while the
+  heaters warm up; there is nothing to warm up here. The single-rail output
+  stage does thump at power-on; the cure for that is a speaker delay relay
+  (a possible later addition), not a standby switch.
+- Wiring between the boards, panel parts, attenuator and speaker:
+  `docs/wiring.svg`, from `kicad/gen/wiring.py`.
+
+## Ordered boards (decided 24 December 2026)
+
+The boards have grown past what is comfortable to etch at home, so they will
+be ordered and hand-stuffed. Home etching is left for a later project. The
+circuit is breadboarded first, and the boards are routed and ordered only
+after the values have settled.
+
+**Specification.**
+
+| Item | Choice | Reason |
+|---|---|---|
+| Layers | 2 | Through-hole audio at these frequencies gains nothing from 4 |
+| Top copper | Ground pour, as few traces as possible | Keeps the solid ground plane of the etched design |
+| Bottom copper | Signal and power traces, ground pour in the gaps | Traces all on one side are easy to cut and patch |
+| Thickness | 1.6 mm FR-4 | Standard; stiff enough for board-mounted pots |
+| Copper | 1 oz | Peak supply current is about 2 A; 2 mm power traces are ample |
+| Finish | ENIG or lead-free HASL | Either; ENIG if the supplier includes it |
+| Silkscreen | Both sides | Top: reference, value and polarity. Bottom: reference, connector pin names, name, version and date |
+| Holes | Plated through | Parts solder from either side |
+
+**Designed for rework.**
+
+- Large pads and annular rings on every through-hole part (0.5 mm ring or
+  more), so a part can be removed several times without lifting a pad.
+- Thermal relief spokes on every ground pad.
+- Signal and power traces on the bottom only, 0.5 mm or wider with 0.4 mm
+  or more clearance, and none under a part body on the top side.
+- Machine-pin socket strips for Q1, Q2 and for the select-on-test parts
+  (drain resistors, C3), so they are changed without desoldering.
+- A patch area of unconnected plated holes on each board, with GND and
+  supply-rail pads beside it, for add-on circuits.
+- The existing jumpers, insert points, aux power header and test points
+  stay. Each insert has a third, ground pad added.
+- Spare series and shunt positions (unpopulated, bridged or open by
+  default) at the preamp input, between the boards, and at the power amp
+  input.
+
+**Supplier.** First choice OSH Park (US-made, two-layer boards are 1.6 mm,
+1 oz, ENIG with silkscreen on both sides, accepts the KiCad board file
+directly, sold in threes by area). At their per-area price the two boards
+come to roughly 160 dollars for three sets; check the current price.
+AdvancedPCB and Sunstone are the domestic alternatives to quote for boards
+this size. Supplier details are from memory and need checking before
+ordering.
+
+**State.** The power amp board is routed (next section). The preamp board
+has the same board features but is placed only; it is routed after the
+preamp has been breadboarded. Sockets and the extra insert pads are still to
+be added to the preamp schematic.
+
+**Breadboarding.** The preamp suits a solderless breadboard. The power amp
+does not: breadboard contacts are rated at about 1 A and the stray
+capacitance invites oscillation. Build it on perfboard or tag strip with the
+output transistors on their heatsink, and bring it up on a current-limited
+bench supply.
+
+## Power amp board, routed (24 December 2026)
+
+`/usr/bin/python3 kicad/gen/route.py poweramp` places the board afresh,
+routes it, adds the patch area, refills the zones and writes the
+fabrication files. The same command gives the same board every time.
+
+| Item | Value |
+|---|---|
+| Board | 125 x 80 mm, two layers, 1.6 mm, 1 oz |
+| Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
+| Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
+| Vias | 22, 1.2 mm pad, 0.6 mm hole |
+| Trace length | 1175 mm on the bottom, 275 mm on top |
+| Ground | Zones on both layers, joined at every ground pad; thermal spokes |
+| Patch area | 6 x 2 plated holes, 2.54 mm pitch, beside the power terminal |
+| Files | `kicad/poweramp.kicad_pcb` (upload this to OSH Park), Gerbers and drill files in `kicad/fab/poweramp.zip` |
+
+**Rework and prototype features on this board.**
+
+- Pads of two-lead parts enlarged to a 0.5 mm annular ring.
+- Thermal spokes on every ground pad.
+- R40 (wire link) and C27 (not fitted) at the input: 1 k and 220 pF there
+  make an RF filter if the amp picks up radio.
+- Patch area of 12 spare holes; GND, +36V and VCC test loops are close by.
+- Silkscreen on both sides. Top: references, test point names. Bottom:
+  reference and value of each part, connector pin names, name, version, date.
+- Mounting holes kept clear of traces for M3 screw heads.
+- Already there: test loops on every node, trimmers for midpoint and idle
+  current, jumpers for sag and for current feedback.
+
+**Checks.** KiCad's design rule check, with zones refilled and schematic
+parity on: no unconnected items, no clearance, short, hole or edge errors.
+What it still lists, and why each is accepted:
+
+- 3 thin ground connections (one thermal spoke where two are asked for) at
+  Q6 pin 1 and Q9 pin 2. Both are connected and carry milliamps.
+- 20 footprints differ from the library: the enlarged pads.
+- Mounting holes and the patch area are not in the schematic.
+- Silkscreen overlaps: a few labels touch each other or a pad on the bottom
+  side (the GND labels at J8 and J6, SPK_RTN at J2). Cosmetic.
+
+**Limits.** The placement is the trial placement by circuit block, and the
+router is a simple one written for this repo (a third-party autorouter
+could not be installed). The traces are legal and reasonably direct, but a
+hand layout would be shorter: the drivers sit about 45 mm from the output
+transistors, and 22 links cross on the top layer. Stability and hum have
+not been assessed from the layout. Open the board in KiCad and look it over
+before ordering. The heatsink and its mounting are still not designed, and
+the board has not been checked against the real parts' dimensions (R37 and
+C26 especially).

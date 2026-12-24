@@ -76,7 +76,7 @@ HS_Y = 60.0                   # pin row of the heatsink transistors
 POWERAMP = {
     'name': 'poweramp',
     'title': 'GUITAR AMP POWER AMP',
-    'label_at': (62.5, 5),
+    'label_at': (75, 5),
     'size': (PA_W, PA_D),
     'fixed': [
         # on the heatsink, metal faces toward the back edge
@@ -87,8 +87,12 @@ POWERAMP = {
         ('R37', 66, 48, 0),          # sag resistor
         ('C26', 109.25, 65, 0),      # sag reservoir
         ('JP2', 72, 37.5, 90), ('TP27', 78, 37.5, 0),
-        ('JP5', 104, 37.5, 90), ('JP6', 112, 37.5, 90),   # feedback return selector
+        ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),   # feedback return selector
         ('C23', 12, 77, 0),          # Zobel capacitor
+        ('R39', 33.5, 11.5, 270), ('J11', 28.5, 36, 0),   # power light resistor and wire pads
+        ('R34', 24.5, 62.4, 270),    # Zobel resistor, beside its capacitor and the speaker terminal
+        ('TP22', 4.5, 66, 0),        # speaker test point, beside the terminal
+        ('R25', 41, 31.5, 0),        # Q5 collector load, beside Q6
     ],
     'groups': [
         # power entry
@@ -97,10 +101,10 @@ POWERAMP = {
         (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
-        (84, 10, 39, ['R33', 'R24', 'C19', 'R25', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
-                      'R21', 'C18', 'C17', 'J6', 'TP15', 'TP25']),
+        (84, 10, 39, ['R33', 'R24', 'C19', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
+                      'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'J6', 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
-        (30, 40, 40, ['R32', 'TP21', 'R31', 'TP19', 'TP20', 'R34', 'TP22']),
+        (30, 40, 40, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
     ],
     'holes': [(4.5, 4.5), (PA_W - 4.5, 4.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
     # heatsink zone behind the transistors
@@ -110,6 +114,7 @@ POWERAMP = {
 # ---- panel parts on wires (panel position, height above the knob line) --
 WIRED = {
     'SW1': (-81.0, 22.0),     # bright
+    'D2': (16.0, 22.0),       # power light
     'SW2': (40.0, 22.0),      # power switch
     'F1': (72.0, 22.0),       # fuse holder
     'J7': (104.0, 22.0),      # DC input

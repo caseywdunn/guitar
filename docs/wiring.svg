@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 800" width="1240" height="800" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a257de0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#257de0"/></marker><marker id="af47230" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#f47230"/></marker><marker id="a555555" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555555"/></marker><marker id="a00a383" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#00a383"/></marker></defs>
+<rect width="1240" height="800" fill="#ffffff"/>
+<rect x="170" y="40" width="610" height="600" rx="10" fill="#f6f6f4" stroke="#666666" stroke-width="1.2" stroke-dasharray="7 5"/>
+<text x="182" y="60" font-size="13" text-anchor="start" fill="#666666" font-weight="bold">Amp panel (back of the cabinet, bottom opening)</text>
+<rect x="815" y="110" width="190" height="260" rx="10" fill="#f6f6f4" stroke="#666666" stroke-width="1.2" stroke-dasharray="7 5"/>
+<text x="827" y="130" font-size="13" text-anchor="start" fill="#666666" font-weight="bold">Cabinet back frame, top</text>
+<rect x="1040" y="110" width="180" height="260" rx="10" fill="#f6f6f4" stroke="#666666" stroke-width="1.2" stroke-dasharray="7 5"/>
+<text x="1052" y="130" font-size="13" text-anchor="start" fill="#666666" font-weight="bold">Baffle</text>
+<rect x="20" y="200" width="110" height="70" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="75" y="220" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Guitar</text>
+<text x="75" y="240" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">single coil</text>
+<rect x="200" y="180" width="210" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="305" y="200" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Preamp board</text>
+<text x="305" y="220" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="305" y="236" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="305" y="252" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="305" y="268" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">Pots and input jack</text>
+<text x="305" y="284" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">are on the board</text>
+<rect x="500" y="180" width="230" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="615" y="200" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Power amp board</text>
+<text x="615" y="220" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="615" y="236" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="615" y="252" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal"></text>
+<text x="615" y="268" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">R39 for the light</text>
+<text x="615" y="284" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">is on the board</text>
+<rect x="225" y="80" width="160" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="305" y="100" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">SW1  BRIGHT</text>
+<text x="305" y="120" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">panel toggle</text>
+<rect x="610" y="80" width="150" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="685" y="100" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">D2  power light</text>
+<text x="685" y="120" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">panel LED</text>
+<rect x="20" y="470" width="120" height="70" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="80" y="490" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">36 V 4 A adapter</text>
+<text x="80" y="510" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">5.5 x 2.5 mm plug,</text>
+<text x="80" y="526" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">centre positive</text>
+<rect x="330" y="430" width="410" height="180" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="535" y="450" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Power entry (panel parts)</text>
+<rect x="350" y="465" width="80" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="390" y="485" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">J7</text>
+<text x="390" y="505" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">DC jack</text>
+<rect x="460" y="465" width="80" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="500" y="485" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">F1</text>
+<text x="500" y="505" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">3.15 A T</text>
+<rect x="570" y="465" width="80" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="610" y="485" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">SW2</text>
+<text x="610" y="505" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">POWER</text>
+<rect x="440" y="552" width="110" height="50" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="495" y="572" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">H1</text>
+<text x="495" y="592" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">earth stud</text>
+<rect x="830" y="180" width="160" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="910" y="200" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Speaker attenuator</text>
+<text x="910" y="220" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">S1 FULL / QUIET</text>
+<text x="910" y="236" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">S2 LOW / LOWER</text>
+<text x="910" y="252" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">Rs, Rp1, Rp2 on an</text>
+<text x="910" y="268" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">aluminium plate</text>
+<text x="910" y="284" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">(attenuator.svg)</text>
+<rect x="1060" y="180" width="140" height="150" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="1130" y="200" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="bold">Speaker</text>
+<text x="1130" y="220" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">Celestion Eight 15</text>
+<text x="1130" y="236" font-size="12" text-anchor="middle" fill="#666666" font-weight="normal">8 ohm, 15 W</text>
+<path d="M130 235 L194 235" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<text x="162" y="225" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">cable</text>
+<rect x="194" y="224" width="12" height="22" fill="#1a1a1a"/>
+<text x="212" y="239" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="bold">J1 input</text>
+<path d="M285 130 L285 180" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M325 130 L325 180" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="340" y="160" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">2 wires</text>
+<rect x="404" y="204" width="12" height="22" fill="#1a1a1a"/>
+<text x="398" y="219" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="bold">J4</text>
+<rect x="494" y="204" width="12" height="22" fill="#1a1a1a"/>
+<text x="512" y="219" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="bold">J6</text>
+<path d="M416 211 L494 211" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a257de0)"/>
+<path d="M416 219 L494 219" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="455" y="203" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">signal, ground</text>
+<rect x="404" y="284" width="12" height="22" fill="#1a1a1a"/>
+<text x="398" y="299" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="bold">J5</text>
+<rect x="494" y="284" width="12" height="22" fill="#1a1a1a"/>
+<text x="512" y="299" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="bold">J8</text>
+<path d="M494 291 L416 291" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#af47230)"/>
+<path d="M494 299 L416 299" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="455" y="283" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">+36 V, ground</text>
+<rect x="679" y="174" width="22" height="12" fill="#1a1a1a"/>
+<text x="690" y="202" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="bold">J11</text>
+<path d="M686 174 L686 130" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M694 174 L694 130" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="704" y="160" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">2 wires</text>
+<path d="M140 496 L350 496" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#af47230)"/>
+<path d="M140 518 L300 518 L300 535 L390 535 L390 515" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="240" y="486" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">+36 V (centre pin)</text>
+<text x="215" y="536" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">ground (sleeve)</text>
+<path d="M430 490 L460 490" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M540 490 L570 490" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M650 490 L690 490 L690 342" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#af47230)"/>
+<path d="M390 535 L710 535 L710 336" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M495 552 L495 535" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="689" y="324" width="22" height="12" fill="#1a1a1a"/>
+<text x="700" y="318" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="bold">J3</text>
+<text x="722" y="420" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">ground</text>
+<text x="680" y="420" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="normal">+36 V</text>
+<rect x="724" y="244" width="12" height="22" fill="#1a1a1a"/>
+<text x="718" y="259" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="bold">J2</text>
+<path d="M736 251 L824 251" fill="none" stroke="#00a383" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00a383)"/>
+<path d="M736 259 L824 259" fill="none" stroke="#00a383" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="780" y="240" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal">2 wires</text>
+<path d="M990 251 L1054 251" fill="none" stroke="#00a383" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a00a383)"/>
+<path d="M990 259 L1054 259" fill="none" stroke="#00a383" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="1022" y="240" font-size="12" text-anchor="middle" fill="#1a1a1a" font-weight="normal"></text>
+<path d="M20 580 L60 580" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="70" y="584" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Signal</text>
+<path d="M20 602 L60 602" fill="none" stroke="#f47230" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="70" y="606" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">+36 V</text>
+<path d="M20 624 L60 624" fill="none" stroke="#555555" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="70" y="628" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Ground</text>
+<path d="M20 646 L60 646" fill="none" stroke="#00a383" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="70" y="650" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Speaker</text>
+<text x="20" y="690" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Pin 1 of each two-way connector is signal or +36 V (speaker +, LED anode); pin 2 is the return.</text>
+<text x="20" y="710" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Neither speaker wire is ground: the return passes through R38 on the board. Do not ground it anywhere else.</text>
+<text x="20" y="730" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">The panel is not metal, so the boards are grounded only through the wires shown.</text>
+<text x="20" y="750" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Run each pair of wires together. J4-J6 carries low-level signal: keep it short and away from the speaker wires.</text>
+<text x="20" y="770" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">F1 is in the positive lead before SW2. D1 on the power amp board blows F1 if the supply is reversed.</text>
+</svg>

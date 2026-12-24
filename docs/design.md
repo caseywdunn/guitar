@@ -167,7 +167,7 @@ Two trimmers set it up: RV5 for the midpoint and RV6 for the idle current
 | Overdrive in the preamp, power amp kept clean | The power amp clips hard and can put 25 W into a 15 W speaker | No power-stage overdrive character |
 | Sag, current feedback and inserts fitted as jumper options | Cheap to add now, and each can be tried without cutting traces | A few more parts and jumpers to get wrong |
 | Attenuator on the cabinet, not the amp panel | It turns up to 25 W into heat, which must stay away from the boards | A separate assembly and longer speaker wiring |
-| Two home-etched boards, top side a solid ground plane | Etchable at home; the unbroken plane keeps hum and instability down | No silkscreen, so labelling is by an iron-on legend |
+| Two ordered two-layer boards, top side a ground plane, traces on the bottom | The unbroken plane keeps hum and instability down; bottom-only traces are easy to cut and patch. Home etching was the first plan and was dropped as the boards grew | Cost and lead time of ordered boards |
 
 ## Built-in experiments
 
@@ -191,7 +191,8 @@ build works. Each is a jumper or a header.
   [power amp](../kicad/render/poweramp_3d.png) (125 x 80 mm), stand behind
   the rear [amp panel](../amp_panel.svg). The pots and input jack are
   board-mounted on the preamp's front edge and hold it to the panel.
-- Power comes in on the panel through a DC jack, a fuse and a switch. A diode
+- Power comes in on the panel through a DC jack, a fuse and a switch, with a
+  power light beside the switch. A diode
   on the power amp board blows the fuse if the supply is reversed.
 - The [attenuator](../attenuator.svg) mounts on the cabinet's back frame
   above the open-back port.
@@ -206,7 +207,15 @@ More angles are linked from the [README](../README.md).
 
 ![Assembled panel, from inside](../kicad/render/assembly_rear.png)
 
-The boards are placed but not yet routed. Open items are listed at the end of
+### Wiring
+
+![Wiring between the boards, panel, attenuator and speaker](wiring.svg)
+
+The power amp board is routed ([top](../kicad/render/poweramp_top.png),
+[bottom](../kicad/render/poweramp_bottom.png)); the preamp board is placed
+only and will be routed after the preamp has been breadboarded. The boards
+will be ordered, not etched; the board specification is in
+[PLAN.md](../PLAN.md) under "Ordered boards". Open items are listed at the end of
 [results.md](results.md).
 
 ## Where things are

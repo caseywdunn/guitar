@@ -1,0 +1,463 @@
+"""Place and route a board:   /usr/bin/python3 route.py poweramp
+
+The board is first placed afresh by pcbgen.py, then routed.
+
+A small grid router (0.25 mm grid, A* search). Traces prefer the bottom
+copper; the top costs more per millimetre, and a via costs as much as
+10 mm of trace, so the top is used for short links where the bottom would
+need a long detour. Ground is not
+routed: every ground pad is a plated hole that joins the ground zones on
+both layers. Net order is tried several ways and the best result kept.
+After routing, a patch area of spare plated holes is placed in the largest
+free space, the zones are refilled and the board is saved. Check the result
+with kicad-cli pcb drc; this script only reports what it could not connect.
+"""
+import heapq
+import math
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import numpy as np
+import pcbnew
+import layout
+import pcbgen
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(os.path.join(HERE, '..'))
+OX, OY = 40.0, 40.0
+G = 0.25                       # grid, mm
+CLR = 0.4                      # copper to copper, mm (board minimum is less)
+EDGE = 0.8                     # copper to board edge
+WIDTH = {'sig': 0.5, 'pwr': 1.2}   # 1.2 mm of 1 oz copper carries the 2 A peaks with little heating
+VIA_D, VIA_DRILL = 1.2, 0.6
+HOLE_GAP = 0.5                 # least wall between a via's hole and any other hole
+POWER = {'VCC', '+36V', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
+SCREW_R = 3.4                  # keep copper traces clear of the M3 screw heads
+TOP_COST, VIA_COST = float(os.environ.get('TOP', 2.5)), float(os.environ.get('VIA', 40))   # in grid steps
+PATCH = [(12, 4), (10, 4), (12, 3), (10, 3), (8, 3), (6, 3), (6, 2), (4, 2)]
+mm, to_mm = pcbnew.FromMM, pcbnew.ToMM
+B, F = 0, 1                    # layer index: bottom, top
+LAYER = {B: pcbnew.B_Cu, F: pcbnew.F_Cu}
+
+
+class Grid:
+    def __init__(self, w, h):
+        self.nx, self.ny = int(round(w / G)) + 1, int(round(h / G)) + 1
+        self.occ = {c: [np.zeros((self.ny, self.nx), np.int32) for _ in (B, F)] for c in WIDTH}
+        for c, tw in WIDTH.items():
+            n = int(math.ceil((EDGE + tw / 2) / G))
+            for a in self.occ[c]:
+                a[:n, :] = a[-n:, :] = a[:, :n] = a[:, -n:] = -1
+        self.holes = np.zeros((self.ny, self.nx), bool)     # too near a drilled hole for a via
+
+    def _mark(self, a, ys, xs, mask, nid):
+        sub = a[ys, xs]
+        if nid < 0:
+            sub[mask] = -1
+        else:
+            sub[mask & (sub != 0) & (sub != nid)] = -1
+            sub[mask & (sub == 0)] = nid
+
+    def rect(self, layers, x0, y0, x1, y1, nid):
+        for c, tw in WIDTH.items():
+            r = CLR + tw / 2
+            i0, i1 = max(0, int(math.ceil((x0 - r) / G))), min(self.nx - 1, int(math.floor((x1 + r) / G)))
+            j0, j1 = max(0, int(math.ceil((y0 - r) / G))), min(self.ny - 1, int(math.floor((y1 + r) / G)))
+            if i1 < i0 or j1 < j0:
+                continue
+            ys, xs = slice(j0, j1 + 1), slice(i0, i1 + 1)
+            mask = np.ones((j1 - j0 + 1, i1 - i0 + 1), bool)
+            for l in layers:
+                self._mark(self.occ[c][l], ys, xs, mask, nid)
+
+    def disc(self, layers, x, y, rad, nid):
+        for c, tw in WIDTH.items():
+            r = rad + CLR + tw / 2
+            i0, i1 = max(0, int(math.ceil((x - r) / G))), min(self.nx - 1, int(math.floor((x + r) / G)))
+            j0, j1 = max(0, int(math.ceil((y - r) / G))), min(self.ny - 1, int(math.floor((y + r) / G)))
+            if i1 < i0 or j1 < j0:
+                continue
+            yy, xx = np.mgrid[j0:j1 + 1, i0:i1 + 1]
+            mask = (xx * G - x) ** 2 + (yy * G - y) ** 2 <= r * r
+            for l in layers:
+                self._mark(self.occ[c][l], slice(j0, j1 + 1), slice(i0, i1 + 1), mask, nid)
+
+    def hole(self, x, y, drill):
+        r = drill / 2 + VIA_DRILL / 2 + HOLE_GAP
+        i0, i1 = max(0, int((x - r) / G)), min(self.nx - 1, int((x + r) / G) + 1)
+        j0, j1 = max(0, int((y - r) / G)), min(self.ny - 1, int((y + r) / G) + 1)
+        yy, xx = np.mgrid[j0:j1 + 1, i0:i1 + 1]
+        self.holes[j0:j1 + 1, i0:i1 + 1] |= (xx * G - x) ** 2 + (yy * G - y) ** 2 <= r * r
+
+    def copy(self):
+        g = Grid.__new__(Grid)
+        g.nx, g.ny = self.nx, self.ny
+        g.occ = {c: [a.copy() for a in self.occ[c]] for c in self.occ}
+        g.holes = self.holes.copy()
+        return g
+
+
+def astar(grid, nid, cls, sources, target, allow_top):
+    """Cheapest path from any source cell (l, j, i) to the target (j, i) on either layer."""
+    nx, ny = grid.nx, grid.ny
+    ok = [((a == 0) | (a == nid)).tobytes() for a in grid.occ[cls]]
+    via = (((grid.occ['pwr'][B] == 0) | (grid.occ['pwr'][B] == nid)) &
+           ((grid.occ['pwr'][F] == 0) | (grid.occ['pwr'][F] == nid)) & ~grid.holes).tobytes()
+    tj, ti = target
+    size = nx * ny
+    best = {}
+    heap = []
+    for l, j, i in sources:
+        if l == F and not allow_top:
+            continue
+        k = l * size + j * nx + i
+        best[k] = 0.0
+        heapq.heappush(heap, (max(abs(j - tj), abs(i - ti)), 0.0, k, -1))
+    came = {}
+    steps = ((1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+             (1, 1, 1.4142), (1, -1, 1.4142), (-1, 1, 1.4142), (-1, -1, 1.4142))
+    done = set()
+    while heap:
+        f, g, k, prev = heapq.heappop(heap)
+        if k in done:
+            continue
+        done.add(k)
+        came[k] = prev
+        l, rem = divmod(k, size)
+        j, i = divmod(rem, nx)
+        if j == tj and i == ti:
+            path = []
+            while k != -1:
+                l, rem = divmod(k, size)
+                path.append((l,) + divmod(rem, nx))
+                k = came[k]
+            return path[::-1]
+        mult = TOP_COST if l == F else 1.0
+        okl = ok[l]
+        for dj, di, c in steps:
+            j2, i2 = j + dj, i + di
+            if not (0 <= j2 < ny and 0 <= i2 < nx):
+                continue
+            p = j2 * nx + i2
+            if not okl[p] and not (j2 == tj and i2 == ti):
+                continue
+            k2 = l * size + p
+            g2 = g + c * mult
+            if g2 < best.get(k2, 1e18):
+                best[k2] = g2
+                dy, dx = abs(j2 - tj), abs(i2 - ti)
+                heapq.heappush(heap, (g2 + max(dy, dx) + 0.4142 * min(dy, dx), g2, k2, k))
+        if allow_top and via[rem]:
+            k2 = (1 - l) * size + rem
+            g2 = g + VIA_COST
+            if g2 < best.get(k2, 1e18):
+                best[k2] = g2
+                heapq.heappush(heap, (g2 + max(abs(j - tj), abs(i - ti)), g2, k2, k))
+    return None
+
+
+def route_all(grid0, nets, order, allow_top):
+    """Returns (failures, edges, vias, top length) for one net order."""
+    grid = grid0.copy()
+    edges, vias, failed, top = {}, [], [], 0
+    for name in order:
+        nid, cls, pads = nets[name]
+        tw = WIDTH[cls]
+        tree = [(l, j, i) for (j, i) in pads[:1] for l in (B, F)]
+        todo = list(pads[1:])
+        while todo:
+            t = min(todo, key=lambda p: min((p[0] - s[1]) ** 2 + (p[1] - s[2]) ** 2 for s in tree))
+            todo.remove(t)
+            path = astar(grid, nid, cls, tree, t, allow_top)
+            if not path:
+                failed.append((name, t))
+                tree += [(l, t[0], t[1]) for l in (B, F)]
+                continue
+            for a, b in zip(path, path[1:]):
+                if a[0] != b[0]:
+                    vias.append((name, a[1], a[2]))
+                    grid.disc((B, F), a[2] * G, a[1] * G, VIA_D / 2, nid)
+                    grid.hole(a[2] * G, a[1] * G, VIA_DRILL)
+                else:
+                    edges.setdefault((name, a[0]), set()).add((a[1:], b[1:]) if a[1:] < b[1:] else (b[1:], a[1:]))
+                    top += a[0] == F
+            for l, j, i in path:
+                grid.disc((l,), i * G, j * G, tw / 2, nid)
+            tree += path + [(1 - path[-1][0], t[0], t[1])]      # the pad is on both layers
+    return failed, edges, vias, top, grid
+
+
+def segments(edge_set):
+    """Merge unit steps into straight segments, breaking at bends and junctions."""
+    adj = {}
+    for a, b in edge_set:
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+
+    def straight(n):
+        if len(adj[n]) != 2:
+            return False
+        p, q = adj[n]
+        return (p[0] - n[0], p[1] - n[1]) == (n[0] - q[0], n[1] - q[1])
+
+    out, seen = [], set()
+    for n in adj:
+        if straight(n):
+            continue
+        for m in adj[n]:
+            if (n, m) in seen:
+                continue
+            a, b = n, m
+            seen.add((a, b))
+            while straight(b):
+                c = [x for x in adj[b] if x != a][0]
+                a, b = b, c
+            seen.add((b, a))
+            out.append((n, b))
+    return out
+
+
+def stranded(path):
+    """(reference, pad) of ground pads that kicad-cli's DRC reports as unconnected."""
+    rpt = os.path.join(tempfile.mkdtemp(), 'drc.rpt')
+    subprocess.run(['kicad-cli', 'pcb', 'drc', '--severity-all', '-o', rpt, path], capture_output=True)
+    out, blocks = set(), open(rpt).read().split('\n[')
+    for blk in blocks:
+        if blk.startswith('unconnected_items') or blk.startswith('[unconnected_items'):
+            out |= {(r, n) for n, r in re.findall(r'PTH pad (\S+) \[GND\] of (\S+)', blk)}
+    return out
+
+
+def main(name):
+    # start from a fresh placement, so that a rerun never builds on old tracks
+    path = pcbgen.build({'preamp': layout.PREAMP, 'poweramp': layout.POWERAMP}[name])
+    pcbgen.export_legend(name)
+    board = pcbnew.LoadBoard(path)
+    box = board.GetBoardEdgesBoundingBox()
+    w, h = round(to_mm(box.GetWidth()), 1), round(to_mm(box.GetHeight()), 1)
+    grid = Grid(w, h)
+
+    ids, pads_of, centre = {}, {}, {}
+    court = []
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):   # fixed order: same result every run
+        fp.BuildCourtyardCaches()
+        cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        if cb.GetWidth() > 0:
+            court.append((to_mm(cb.GetLeft()) - OX, to_mm(cb.GetTop()) - OY,
+                          to_mm(cb.GetRight()) - OX, to_mm(cb.GetBottom()) - OY))
+        for pad in fp.Pads():
+            n = pad.GetNetname()
+            p = pad.GetPosition()
+            x, y = to_mm(p.x) - OX, to_mm(p.y) - OY
+            grid.hole(x, y, to_mm(max(pad.GetDrillSize().x, pad.GetDrillSize().y)))
+            if not n:                              # mounting holes and unused pads
+                grid.disc((B, F), x, y, max(SCREW_R, to_mm(pad.GetBoundingBox().GetWidth()) / 2), -1)
+                continue
+            nid = ids.setdefault(n, len(ids) + 1)
+            bb = pad.GetBoundingBox()
+            grid.rect((B, F), to_mm(bb.GetLeft()) - OX, to_mm(bb.GetTop()) - OY,
+                      to_mm(bb.GetRight()) - OX, to_mm(bb.GetBottom()) - OY, nid)
+            cell = (int(round(y / G)), int(round(x / G)))
+            pads_of.setdefault(n, []).append(cell)
+            centre[(n, cell)] = (x, y)
+
+    nets = {n: (ids[n], 'pwr' if n in POWER else 'sig', pads_of[n])
+            for n in pads_of if n != 'GND' and len(pads_of[n]) > 1}
+
+    def span(n):
+        p = nets[n][2]
+        return (max(a[0] for a in p) - min(a[0] for a in p)) + (max(a[1] for a in p) - min(a[1] for a in p))
+
+    base = sorted(nets, key=lambda n: (nets[n][1] != 'pwr', span(n)))
+    orders = [base, sorted(nets, key=span), sorted(nets, key=lambda n: -span(n))]
+    rnd = random.Random(1)
+    for _ in range(int(os.environ.get('TRIES', '12'))):
+        o = base[:]
+        rnd.shuffle(o)
+        orders.append(o)
+    best = None
+    for k, order in enumerate(orders):
+        res = route_all(grid, nets, order, True)
+        total = sum(len(e) for e in res[1].values())
+        score = (len(res[0]), total + 40 * len(res[2]) + res[3])
+        print('order %d: %d unrouted, %d vias, %.0f mm in all, %.0f mm on top' % (
+            k, score[0], len(res[2]), total * G, res[3] * G))
+        if best is None or score < best[0]:
+            best = (score, res)
+    failed, edges, vias, top, grid = best[1]
+
+    netinfo = board.GetNetInfo()
+
+    def pt(j, i):
+        return pcbnew.VECTOR2I(mm(OX + i * G), mm(OY + j * G))
+
+    def track(n, l, a, b, wd):
+        if a == b:
+            return
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(a)
+        t.SetEnd(b)
+        t.SetWidth(mm(wd))
+        t.SetLayer(LAYER[l])
+        t.SetNet(netinfo.GetNetItem(n))
+        board.Add(t)
+
+    length = {B: 0.0, F: 0.0}
+    for (n, l), es in edges.items():
+        wd = WIDTH[nets[n][1]]
+        for a, b in segments(es):
+            track(n, l, pt(*a), pt(*b), wd)
+            length[l] += math.hypot(a[0] - b[0], a[1] - b[1]) * G
+        cells = {c for e in es for c in e}
+        for cell in nets[n][2]:                    # stub from the grid to the true pad centre
+            if cell in cells:
+                x, y = centre[(n, cell)]
+                track(n, l, pt(*cell), pcbnew.VECTOR2I(mm(OX + x), mm(OY + y)), wd)
+    for n, j, i in vias:
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pt(j, i))
+        v.SetViaType(pcbnew.VIATYPE_THROUGH)
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+        v.SetDrill(mm(VIA_DRILL))
+        v.SetWidth(pcbnew.F_Cu, mm(VIA_D))
+        v.SetNet(netinfo.GetNetItem(n))
+        board.Add(v)
+
+    # patch area: spare plated holes on a 2.54 mm grid in the largest free space
+    free = (grid.occ['pwr'][B] == 0) & (grid.occ['pwr'][F] == 0)
+    for x0, y0, x1, y1 in court + [tuple(v for p in z for v in p) for z in NOTES.get(name, [])]:
+        free[max(0, int((y0 - 1) / G)):int((y1 + 1) / G) + 1, max(0, int((x0 - 1) / G)):int((x1 + 1) / G) + 1] = False
+    step = int(round(2.54 / G))                    # 2.54 mm is not a whole number of cells: 10 cells = 2.5 mm
+    placed = None
+    for cols, rows in PATCH:
+        for j in range(8, grid.ny - 8, 2):
+            for i in range(8, grid.nx - 8, 2):
+                js = [int(round((j * G + r * 2.54) / G)) for r in range(rows)]
+                is_ = [int(round((i * G + c * 2.54) / G)) for c in range(cols)]
+                if js[-1] + 6 >= grid.ny or is_[-1] + 6 >= grid.nx:
+                    continue
+                if free[js[0] - 5:js[-1] + 6, is_[0] - 5:is_[-1] + 6].all():
+                    placed = (cols, rows, i * G, j * G)
+                    break
+            if placed:
+                break
+        if placed:
+            break
+    if placed:
+        cols, rows, x0, y0 = placed
+        fp = pcbnew.FOOTPRINT(board)
+        fp.SetReference('PATCH1')
+        fp.SetValue('patch area')
+        fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+        fp.SetPosition(pcbnew.VECTOR2I(mm(OX + x0), mm(OY + y0)))
+        fp.Reference().SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + (cols - 1) * 1.27), mm(OY + y0 - 2.0)))
+        fp.Reference().SetText('PATCH')
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+        fp.Reference().SetTextThickness(mm(0.15))
+        fp.Value().SetVisible(False)
+        k = 0
+        for r in range(rows):
+            for c in range(cols):
+                k += 1
+                pad = pcbnew.PAD(fp)
+                pad.SetNumber(str(k))
+                pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
+                pad.SetShape(pcbnew.F_Cu, pcbnew.PAD_SHAPE_CIRCLE)
+                pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(1.8), mm(1.8)))
+                pad.SetDrillSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+                pad.SetLayerSet(pad.PTHMask())
+                pad.SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + c * 2.54), mm(OY + y0 + r * 2.54)))
+                fp.Add(pad)
+        board.Add(fp)
+        print('patch area: %d x %d holes at x %.1f, y %.1f' % (cols, rows, x0, y0))
+    else:
+        print('patch area: no free space found')
+
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pcbnew.SaveBoard(path, board)
+
+    # Ground pads that the traces have fenced off from both ground zones get
+    # a trace to the nearest ground pad that is connected.
+    gid, gpads = ids['GND'], pads_of['GND']
+    for _ in range(4):
+        cut = stranded(path)
+        if not cut:
+            break
+        bad = set()
+        for ref, num in cut:
+            p = board.FindFootprintByReference(ref).FindPadByNumber(num).GetPosition()
+            bad.add((int(round((to_mm(p.y) - OY) / G)), int(round((to_mm(p.x) - OX) / G))))
+        for cell in sorted(bad):
+            good = sorted((c for c in gpads if c not in bad),
+                          key=lambda c: (c[0] - cell[0]) ** 2 + (c[1] - cell[1]) ** 2)
+            for cls in ('pwr', 'sig'):
+                route = None
+                for tgt in good[:6]:
+                    route = astar(grid, gid, cls, [(B,) + cell, (F,) + cell], tgt, True)
+                    if route:
+                        break
+                if route:
+                    break
+            if not route:
+                print('  GROUND PAD NOT CONNECTED at x %.1f, y %.1f' % (cell[1] * G, cell[0] * G))
+                continue
+            wd = WIDTH[cls]
+            es = {}
+            for a, b in zip(route, route[1:]):
+                if a[0] != b[0]:
+                    grid.disc((B, F), a[2] * G, a[1] * G, VIA_D / 2, gid)
+                    grid.hole(a[2] * G, a[1] * G, VIA_DRILL)
+                    v = pcbnew.PCB_VIA(board)
+                    v.SetPosition(pt(a[1], a[2]))
+                    v.SetViaType(pcbnew.VIATYPE_THROUGH)
+                    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                    v.SetDrill(mm(VIA_DRILL))
+                    v.SetWidth(pcbnew.F_Cu, mm(VIA_D))
+                    v.SetNet(netinfo.GetNetItem('GND'))
+                    board.Add(v)
+                else:
+                    es.setdefault(a[0], set()).add((a[1:], b[1:]))
+            for l, j, i in route:
+                grid.disc((l,), i * G, j * G, wd / 2, gid)
+            for l, e in es.items():
+                for a, b in segments(e):
+                    track('GND', l, pt(*a), pt(*b), wd)
+            for end in (route[0], route[-1]):
+                x, y = centre[('GND', end[1:])]
+                track('GND', end[0], pt(*end[1:]), pcbnew.VECTOR2I(mm(OX + x), mm(OY + y)), wd)
+            print('  ground link added (%s, %.0f mm) for the pad at x %.1f, y %.1f' % (
+                cls, len(route) * G, cell[1] * G, cell[0] * G))
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        pcbnew.SaveBoard(path, board)
+    print('%s: %d nets, %.0f mm on the bottom, %.0f mm on top, %d vias, %d connections not made' % (
+        name, len(nets), length[B], length[F], len(vias), len(failed)))
+    for n, t in failed:
+        print('  NOT ROUTED: %s to the pad at x %.1f, y %.1f' % (n, t[1] * G, t[0] * G))
+
+
+def fab(name):
+    """Gerber and drill files, zipped, in kicad/fab/ (OSH Park also takes the board file)."""
+    out = os.path.join(OUT, 'fab', name)
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    pcb = os.path.join(OUT, name + '.kicad_pcb')
+    subprocess.run(['kicad-cli', 'pcb', 'export', 'gerbers', '--layers',
+                    'F.Cu,B.Cu,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts', '-o', out + '/', pcb],
+                   check=True, capture_output=True)
+    subprocess.run(['kicad-cli', 'pcb', 'export', 'drill', '--format', 'excellon',
+                    '--excellon-separate-th', '-o', out + '/', pcb], check=True, capture_output=True)
+    shutil.make_archive(out, 'zip', out)
+    print('wrote', out + '.zip', 'with', len(os.listdir(out)), 'files')
+
+
+# areas besides part courtyards that the patch holes must stay out of (board mm)
+NOTES = {'poweramp': [((28, 59), (100, 80))]}
+
+if __name__ == '__main__':
+    board_name = sys.argv[1] if len(sys.argv) > 1 else 'poweramp'
+    main(board_name)
+    fab(board_name)

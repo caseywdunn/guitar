@@ -80,6 +80,9 @@ for ref, px in L.PX.items():
 px, pz = L.WIRED['SW1']
 hole(px, pz, 6.5)
 text(px, pz + 8, 'BRIGHT')
+px, pz = L.WIRED['D2']
+hole(px, pz, 6.4)
+text(px, pz - 16, 'ON')
 px, pz = L.WIRED['SW2']
 hole(px, pz, 12.7)
 text(px, pz - 16, 'POWER')
