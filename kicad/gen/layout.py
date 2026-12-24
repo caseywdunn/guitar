@@ -28,7 +28,7 @@ JACK_FACE_TO_ORIGIN = 16.7    # panel rear face to pad T (the footprint origin)
 JACK_AXIS_OFFSET = 8.115      # footprint origin to the jack axis
 
 # ---- preamp board ------------------------------------------------------
-PRE_W, PRE_D = 150.0, 60.0
+PRE_W, PRE_D = 150.0, 70.0
 PRE_PX0 = 7.0                 # panel position of the board's x = 0 edge
 # panel positions of the board-mount parts
 PX = {'J1': -128.0, 'RV1': -98.0, 'RV2': -64.0, 'RV3': -34.0, 'RV4': -4.0}
@@ -42,7 +42,7 @@ def pre_x(ref):
 PREAMP = {
     'name': 'preamp',
     'title': 'GUITAR AMP PREAMP',
-    'label_at': (75, 56.5),       # centre of the label, in free copper
+    'label_at': (75, 67.3),       # centre of the label, in free copper
     'size': (PRE_W, PRE_D),
     'fixed': [
         ('RV4', pre_x('RV4'), POT_FACE_TO_PINS, 0),
@@ -55,16 +55,16 @@ PREAMP = {
     # A tuple is (part, rotation, True for the bottom side).
     'groups': [
         # recovery stage and master volume
-        (2, 10, 40, ['J4', 'C12', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
-                     'C10', 'R13', 'Q3', 'C9', 'R10', 'R11', 'R12', 'C8']),
+        (2, 10, 40, ['J4', 'JP1', 'R36', 'TP8', 'TP14', 'JP3', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
+                     'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
         # tone stack
-        (46, 10, 32, ['C5', 'R8', 'C6', 'C7', 'R9']),
+        (46, 10, 32, ['JP4', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13']),
         # bright switch pads and capacitor, then stage 2
-        (82, 10, 40, ['SW1', 'C2', 'C1', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'C3', 'C4']),
+        (82, 10, 40, ['SW1', 'C2', 'C1', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'TP4', 'C3', 'C4']),
         # stage 1, behind the input jack
-        (126, 24, 23, ['R2', 'R1', 'Q1', ('Q12', 0, True), 'R3', 'R4']),
+        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
         # supply regulators, along the back
-        (46, 40, 78, ['J5', 'R19', 'C13', 'U1', 'C14', 'U2', 'C15', 'R20', 'C16']),
+        (46, 40, 78, ['J5', 'TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10']),
     ],
 }
 
@@ -83,22 +83,28 @@ POWERAMP = {
         ('Q11', 44, HS_Y, 180), ('Q7', 68, HS_Y, 180), ('Q10', 92, HS_Y, 180),
         ('C24', 10, 44, 0),           # 2200 uF, clear of the panel hardware
         ('J2', 13, 69, 0),           # speaker terminal
+        ('R38', 9, 58, 0),          # speaker return link or current-sense resistor
+        ('R37', 66, 48, 0),          # sag resistor
+        ('C26', 109.25, 65, 0),      # sag reservoir
+        ('JP2', 72, 37.5, 90), ('TP27', 78, 37.5, 0),
+        ('JP5', 104, 37.5, 90), ('JP6', 112, 37.5, 90),   # feedback return selector
+        ('C23', 12, 77, 0),          # Zobel capacitor
     ],
     'groups': [
         # power entry
-        (10, 10, 24, ['J3', 'D1', 'J8']),
+        (10, 10, 24, ['J3', 'D1', 'J8', 'TP23', 'TP24', 'TP26']),
         # voltage amplifier, bias and drivers
-        (38, 10, 42, ['Q8', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
-                      'Q6', 'C20', 'Q9', 'R30']),
+        (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
+                      'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
-        (84, 10, 39, ['R33', 'R24', 'C19', 'R25', 'Q5', 'R23', 'RV5', 'R22',
-                      'R21', 'C18', 'C17', 'J6']),
+        (84, 10, 39, ['R33', 'R24', 'C19', 'R25', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
+                      'R21', 'C18', 'C17', 'J6', 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
-        (30, 40, 40, ['R32', 'R31', 'R34', 'C23']),
+        (30, 40, 40, ['R32', 'TP21', 'R31', 'TP19', 'TP20', 'R34', 'TP22']),
     ],
     'holes': [(4.5, 4.5), (PA_W - 4.5, 4.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
     # heatsink zone behind the transistors
-    'notes': [((28, HS_Y + 4.5), (108, PA_D))],
+    'notes': [((28, HS_Y + 4.5), (100, PA_D))],
 }
 
 # ---- panel parts on wires (panel position, height above the knob line) --

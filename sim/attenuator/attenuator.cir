@@ -1,0 +1,31 @@
+* Speaker attenuator between the power amp output and the speaker.
+* Rs in series, Rp1 across the speaker, Rp2 switched in parallel with Rp1.
+* rp2 = 1e9 gives the LOW setting (Rp1 alone), rp2 = 1.5 the LOWER setting.
+* The amp is taken as a stiff source; the speaker model is in ../sources.lib.
+.include ../sources.lib
+.param rs=6.8
+.param rp1=3.3
+.param rp2=1e9
+Vamp amp 0 dc 0 ac 1
+Rs amp x {rs}
+Rp1 x 0 {rp1}
+Rp2 x 0 {rp2}
+Xspk x 0 SPEAKER8
+.control
+foreach r 1e9 1.5
+  alterparam rp2=$r
+  reset
+  ac dec 100 20 20k
+  echo rp2 $r
+  let zin = 1/mag(i(Vamp))
+  meas ac att110 find vdb(x) at=110
+  meas ac att400 find vdb(x) at=400
+  meas ac att1k find vdb(x) at=1k
+  meas ac att5k find vdb(x) at=5k
+  meas ac zin110 find zin at=110
+  meas ac zin400 find zin at=400
+  meas ac zin5k find zin at=5k
+  meas ac zmin min zin
+end
+.endc
+.end

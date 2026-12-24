@@ -2,7 +2,7 @@
 (kicad/preamp.kicad_sch and kicad/poweramp.kicad_sch).
 
 Run from this directory:  python3 build.py
-The circuit matches sim/preamp.cir and sim/poweramp.cir; each part carries a
+The circuit matches sim/preamp/preamp.cir and sim/poweramp/poweramp.cir; each part carries a
 hidden SimRef field naming its element in those netlists, which check.py uses
 to compare the two. Regenerating overwrites edits made in the KiCad GUI.
 """
@@ -40,7 +40,7 @@ class Numberer:
 num = Numberer()
 
 
-def two(sheet, lib, value, x, y, horiz=False, simref=None, flip=False):
+def two(sheet, lib, value, x, y, horiz=False, simref=None, flip=False, ref=None):
     """Place a two-terminal part; returns (part, first end, second end).
 
     Vertical: first end is the top. Horizontal: first end is the left.
@@ -50,11 +50,49 @@ def two(sheet, lib, value, x, y, horiz=False, simref=None, flip=False):
     rot = 90 if horiz else 0
     if flip:
         rot += 180
-    p = sheet.part(num(prefix), lib, value, x, y, rot, simref=simref)
+    p = sheet.part(ref or num(prefix), lib, value, x, y, rot, simref=simref)
     a, b = p.pin(1), p.pin(2)
     if flip:
         a, b = b, a
     return p, a, b
+
+
+TP = 'Connector:TestPoint'
+JUMP, JUMP_OPEN = 'Jumper:Jumper_2_Bridged', 'Jumper:Jumper_2_Open'
+
+
+def jumper(sheet, ref, value, x, y, vertical=False, fitted=True):
+    """A two-pin header with a shunt; returns (part, first end, second end),
+    first end left or top."""
+    p = sheet.part(ref, JUMP if fitted else JUMP_OPEN, value, x, y, 90 if vertical else 0)
+    a, b = sorted([p.pin(1), p.pin(2)])
+    if not vertical:
+        p.ref_at, p.val_at = (0, -2.4, None), (0, -1.5, None)
+    return p, a, b
+
+
+
+def testpoints(sheet, x0, y0, items, per_row=7, pitch=6):
+    """A block of test point loops. items: (name, expected DC level, net).
+
+    The net is a power symbol name (GND, +12V ...) or a net label that is
+    also placed on the circuit node the loop belongs to.
+    """
+    for i, (name, level, net) in enumerate(items):
+        x, y = x0 + (i % per_row) * pitch, y0 + (i // per_row) * 7
+        p = sheet.part(num('TP'), TP, name, x, y)
+        p.ref_at, p.val_at = (0.6, -1.9, 'left'), (0.6, -1.0, 'left')
+        p.level = level
+        if net == 'GND':
+            sheet.wire(p.pin(1), (x, y + 1))
+            sheet.power(net, (x, y + 1))
+        elif net.startswith('+') or net == 'VCC':
+            sheet.wire(p.pin(1), (x, y + 1))
+            sheet.power(net, (x, y + 1), rot=180)
+        else:
+            sheet.wire(p.pin(1), (x, y + 1), (x + 0.5, y + 1))
+            sheet.label(net, (x + 0.5, y + 1))
+            sheet.text(level, (x + 0.5, y + 1.9))
 
 
 # =====================================================================
@@ -68,9 +106,9 @@ Y = 50
 # input jack; the switched tip contact grounds the input with nothing plugged in
 j = s.part('J1', 'Connector_Audio:AudioJack2_SwitchT', 'Input', 12, Y)
 j.ref_at, j.val_at = (0, -3.2, None), (0, 4.4, None)
-s.wire(j.pin('TN'), (14, 53))
-s.wire(j.pin('S'), (16, 49), (16, 53), (14, 53))
-s.power('GND', (14, 53))
+s.wire(j.pin('S'), (16, 49), (16, 53))
+s.power('GND', (16, 53))
+J1_TN = j.pin('TN')         # wired to the test input network, further down
 
 # stage 1
 _, a, b = two(s, R, '1M', 20, 53, simref='Rg1')
@@ -125,7 +163,9 @@ s.wire((72, 46), a)
 
 # tone stack
 TS = (84, 46)
-s.wire(b, TS)
+_, ja, jb = jumper(s, 'JP4', 'Insert A', 81.5, 46)
+s.wire(b, ja)
+s.wire(jb, TS)
 _, a, b = two(s, C, '250p', 89, 40, horiz=True, simref='Ct')
 s.wire(TS, (84, 40), a)
 rv2 = s.part('RV2', POT, '200k log', 95, 45, simref='Rtu,Rtl')
@@ -209,7 +249,9 @@ s.wire((137, 45), a)
 # master volume
 rv4 = s.part('RV4', POT, '100k log', 150, 49, simref='Rma,Rmb')
 rv4.val_at, rv4.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
-s.wire(b, (150, 45), rv4.pin(1))
+_, ja, jb = jumper(s, 'JP3', 'Insert B', 148, 45)
+s.wire(b, ja)
+s.wire(jb, (150, 45), rv4.pin(1))
 s.wire(rv4.pin(3), (150, 52))
 s.power('GND', (150, 52))
 s.text('MASTER', (144.2, 51.4))
@@ -219,16 +261,36 @@ s.wire(rv4.pin(2), j.pin(1))
 s.wire(j.pin(2), (155, 50), (155, 53))
 s.power('GND', (155, 53))
 
+# test points: labels on the circuit nodes, loops in a block below
+s.label('IN', (20, Y))
+s.label('GAIN_W', (52, Y))
+s.label('TONE', (97, 45))
+s.label('Q3_E', (115, 49))
+s.label('Q4_C', (138, 45))
+s.label('OUT', (152, 49))
+testpoints(s, 110, 76, [
+    ('IN', '0 V', 'IN'), ('Q1 D', '8.3 V', 'Q1_D'), ('GAIN W', '0 V', 'GAIN_W'),
+    ('Q2 D', '6.6 V', 'Q2_D'), ('TONE', '0 V', 'TONE'), ('Q3 E', '9.6 V', 'Q3_E'),
+    ('Q4 C', '14.6 V', 'Q4_C'), ('OUT', '0 V', 'OUT'), ('+36V', '36 V', '+36V'),
+    ('+24V', '24 V', '+24V'), ('+12V', '12 V', '+12V'), ('GND', '0 V', 'GND'),
+    ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND')])
+s.text('Test points', (108, 70), 1.8)
+
 s.text('Stage 1: clean, 4.4x', (24, 36), 1.8)
 s.text('Stage 2: overdrive, 17x', (62, 36), 1.8)
 s.text('Tone stack (Fender two-knob)', (84, 36), 1.8)
 s.text('Recovery: follower and gain stage', (112, 28), 1.8)
 s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\n'
-       'Simulation netlist: sim/preamp.cir. Q1 and Q2 drain resistors are selected or\n'
+       'Simulation netlist: sim/preamp/preamp.cir. Q1 and Q2 drain resistors are selected or\n'
        'trimmed for 8.3 V and 6.6 V at the drains.\n'
        'RV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\n'
-       'board hangs from the panel by their nuts. SW1 is on the panel, on two wires.',
-       (12, 72))
+       'board hangs from the panel by their nuts. SW1 is on the panel, on two wires.\n'
+       'JP1 connects a 56k load in place of the power amp input: fit its shunt only when\n'
+       'the power amp is not connected.\n'
+       'JP3 and JP4 are insert points: shunt fitted for normal use, or removed with an\n'
+       'add-on circuit wired across the two pins. J10 powers add-ons (20 mA at most\n'
+       'from the 24 V and 12 V rails together).',
+       (12, 78.5))
 
 # supply: +36 V from the power amp board, regulated to +24 V and +12 V
 PY, GY = 90, 96
@@ -271,6 +333,12 @@ s.power('+12V', (67, 88))
 s.wire((67, PY), (70, PY), (70, 89))
 s.power('PWR_FLAG', (70, 89))
 s.wire(cb, (67, GY))
+j = s.part('J10', 'Connector_Generic:Conn_01x04', 'Aux power', 83, 89)
+j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 4.6, None)
+for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('+12V', 75), ('GND', 79)), 1):
+    px, py = j.pin(n)
+    s.wire((px, py), (x, py))
+    s.power(rail, (x, py))
 s.text('Supply: 36 V in, 24 V and 12 V regulators', (12, 84), 1.8)
 
 # surface-mount alternates for the JFETs, on the bottom of the board and
@@ -307,7 +375,7 @@ s.wire(j.pin(2), (10, 49), (10, 53))
 s.power('GND', (10, 53))
 
 # input bias
-s.power('+36V', (24, 22))
+s.power('VCC', (24, 22))
 _, a, b2 = two(s, R, '10k', 24, 25, simref='Rfil')
 s.wire((24, 22), a)
 _, ca, cb = two(s, CP, '100u', 18, 32, simref='Cfil')
@@ -334,7 +402,14 @@ _, a, b = two(s, R, '220', 37.5, 40, horiz=True, simref='Rg')
 s.wire(E1, a)
 _, ca, cb = two(s, CP, '220u', 42, 43, simref='Cg')
 s.wire(b, (42, 40), ca)
-s.power('GND', cb)
+jp, ja, jb = jumper(s, 'JP5', 'FB gnd', 42, 46.5, vertical=True)
+jp.ref_at, jp.val_at = (1.0, -0.5, 'left'), (1.0, 0.4, 'left')
+assert ja == cb, (ja, cb)
+s.power('GND', jb)
+jp, ja, jb = jumper(s, 'JP6', 'FB current', 40, 44.5, fitted=False)
+jp.ref_at, jp.val_at = (-0.8, 1.2, 'right'), (-0.8, 2.1, 'right')
+assert jb == cb, (jb, cb)
+s.label('SPK_RTN', ja, rot=180, justify='right bottom')
 _, a, b = two(s, R, '1.2k', 33, 64, simref='Rc1')
 s.wire(q5.pin(3), a)
 s.power('GND', b)
@@ -375,7 +450,7 @@ s.wire(b, (60, 47.5), (55, 47.5))
 # bootstrapped load
 _, a, b = two(s, R, '1.5k', 55, 25.5, simref='Rbs1')
 s.wire(a, (55, 22))
-s.power('+36V', (55, 22))
+s.power('VCC', (55, 22))
 _, a2, b2 = two(s, R, '1.5k', 55, 32, simref='Rbs2')
 s.wire(b, a2)
 s.wire(b2, BT)
@@ -388,7 +463,7 @@ s.wire(b, (93, 29), (93, Y))
 q8 = s.part('Q8', 'Transistor_BJT:BD139', 'BD139', 72, 36, simref='Q4')
 s.wire((60, 36), q8.pin(3))
 s.wire(q8.pin(2), (73, 32))
-s.power('+36V', (73, 32))
+s.power('VCC', (73, 32))
 q9 = s.part('Q9', 'Transistor_BJT:BD140', 'BD140', 72, 64, mirror='x', simref='Q5')
 s.wire((60, 47.5), (66, 47.5), (66, 64), q9.pin(3))
 s.wire(q9.pin(2), (73, 68))
@@ -401,7 +476,7 @@ s.wire(b, (78, 60))
 q10 = s.part('Q10', 'Transistor_BJT:TIP41C', 'TIP41C', 86, 40, simref='Q6')
 s.wire(q8.pin(1), (73, 40), q10.pin(1))
 s.wire(q10.pin(2), (87, 36))
-s.power('+36V', (87, 36))
+s.power('VCC', (87, 36))
 q11 = s.part('Q11', 'Transistor_BJT:TIP42C', 'TIP42C', 86, 60, mirror='x', simref='Q7')
 s.wire(q9.pin(1), (73, 60), q11.pin(1))
 s.wire(q11.pin(2), (87, 64))
@@ -428,8 +503,27 @@ s.wire(MID, a)
 j2 = s.part('J2', 'Connector_Generic:Conn_01x02', 'Speaker 8R', 119, Y)
 j2.ref_at, j2.val_at = (0.4, -1.6, None), (0.4, 2.6, None)
 s.wire(b, j2.pin(1))
-s.wire(j2.pin(2), (115, 51), (115, 53))
-s.power('GND', (115, 53))
+_, a, b = two(s, R, 'link', 115, 54, ref='R38')
+s.wire(j2.pin(2), (115, 51), a)
+s.power('GND', b)
+s.label('SPK_RTN', (115, 52), rot=180, justify='right bottom')
+
+# test points
+s.label('IN', (11, Y))
+s.label('Q5_B', (26, Y))
+s.label('BIAS_T', (63, 36))
+s.label('BIAS_B', (61, 47.5))
+s.label('Q10_E', (87, 43))
+s.label('MID', (88, Y))
+s.label('Q11_E', (87, 57))
+s.label('SPK', (110, Y))
+testpoints(s, 112, 66, [
+    ('IN', '0 V', 'IN'), ('Q5 B', '15 V', 'Q5_B'), ('BIAS T', 'MID + 1.3 V', 'BIAS_T'),
+    ('BIAS B', 'MID - 1.3 V', 'BIAS_B'), ('Q10 E', 'MID + 8 mV', 'Q10_E'),
+    ('MID', '18 V', 'MID'), ('Q11 E', 'MID - 8 mV', 'Q11_E'), ('SPK', '0 V', 'SPK'),
+    ('+36V', '36 V', '+36V'), ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND'),
+    ('GND', '0 V', 'GND'), ('VCC', '36 V', 'VCC')])
+s.text('Test points', (110, 60), 1.8)
 
 s.text('Input and half-rail bias', (12, 18), 1.8)
 s.text('Voltage amplifier and bias', (42, 18), 1.8)
@@ -437,9 +531,10 @@ s.text('Drivers and outputs', (70, 26), 1.8)
 s.text('Q7 mounts on the output heatsink with Q10 and Q11.\n'
        'Set RV6 to maximum resistance (lowest bias) before first power-up, then adjust\n'
        'for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\n'
-       'the output midpoint. Simulation netlist: sim/poweramp.cir.\n'
+       'the output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\n'
        'Optional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n'
-       '220 uF feedback capacitor moved from ground to the top of that resistor.',
+       '220 uF feedback capacitor moved from ground to the top of that resistor:\n'
+       'fit 0.33 ohm 3 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6.',
        (12, 78))
 
 # power entry: panel jack, fuse and switch, then the board terminal
@@ -480,8 +575,49 @@ s.power('+36V', (152, 26))
 s.wire(j.pin(2), (152, 31), (152, 33))
 s.power('GND', (152, 33))
 s.text('Power entry', (110, 22), 1.8)
+
+# supply sag: series resistor and reservoir between +36V and the amplifier rail
+s.power('+36V', (112, 12))
+_, a, b = two(s, R, '10 10W', 118, 14, horiz=True, ref='R37')
+s.wire((112, 12), (112, 14), a)
+s.wire(b, (126, 14), (126, 12))
+s.power('VCC', (126, 12))
+s.power('PWR_FLAG', (124, 14))
+_, ca, cb = two(s, CP, '4700u 50V', 126, 17, ref='C26')
+s.wire((126, 14), ca)
+s.power('GND', cb)
+_, ja, jb = jumper(s, 'JP2', 'Sag off', 118, 10)
+s.wire((114, 14), (114, 10), ja)
+s.wire(jb, (122, 10), (122, 14))
+s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.', (130, 13))
 s.text('J7, F1, SW2 and H1 are on the panel and wired to J3.\n'
        'D1 blows the fuse if the supply is reversed.', (110, 40))
+
+# =====================================================================
+# Preamp bench fixtures. Added after the power amp so that the reference
+# numbers of the amplifier parts do not move.
+# =====================================================================
+s = pre
+# test input: with nothing in the jack, its switch contact joins the tip to
+# this network, a bench stand-in for a guitar's source impedance
+s.wire(J1_TN, (14, 62), (17.5, 62))
+_, a, b = two(s, R, '6.8k', 19, 62, horiz=True)
+_, ca, cb = two(s, C, '560p', 14, 65)
+s.wire((14, 62), ca)
+s.power('GND', cb)
+j9 = s.part('J9', 'Connector_Generic:Conn_01x02', 'Test in', 26, 62)
+j9.ref_at, j9.val_at = (0.4, -1.6, None), (0.4, 2.6, None)
+s.wire(b, j9.pin(1))
+s.wire(j9.pin(2), (23, 63), (23, 65))
+s.power('GND', (23, 65))
+s.text('TEST INPUT: generator on J9 with the\njack empty. Fit a shunt on J9 for normal use.', (16, 58))
+# test load: stands in for the power amp input
+jp = s.part('JP1', 'Jumper:Jumper_2_Open', 'Test load', 156, 40)
+jp.ref_at, jp.val_at = (0, -2.4, None), (0, -1.5, None)
+s.wire((154, 49), (154, 40), jp.pin(1))
+_, a, b = two(s, R, '56k', 158, 43)
+s.wire(jp.pin(2), a)
+s.power('GND', b)
 
 # =====================================================================
 # Footprints and BOM data (through-hole). The pots and input jack are
@@ -517,6 +653,7 @@ ELECTROLYTIC = {
 }
 TRIMMERS = {'50k': '3296W-1-503LF', '250': '3296W-1-251LF'}
 TERM2 = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal'
+HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 PTD901 = 'amp:Potentiometer_Bourns_PTD901_Horizontal'
 # value -> part number; stock of these exact numbers is not yet confirmed
 POTS = {'500k log': 'PTD901-2020K-A504', '200k log': 'PTD901-2020K-A204',
@@ -532,6 +669,30 @@ OTHER = {
     'J5': (WIRE2, 'Wire pads: 36 V and ground from the power amp board', '', ''),
     'J6': (WIRE2, 'Wire pads: signal and ground from the preamp board', '', ''),
     'J8': (WIRE2, 'Wire pads: 36 V and ground to the preamp board', '', ''),
+    'J9': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: generator input '
+           '(pin 1 signal, pin 2 ground); shunt fitted for normal use', '', ''),
+    'JP2': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt rated 3 A: fitted for a '
+            'stiff supply, removed for sag', '', ''),
+    'JP3': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point before '
+            'the master volume', '', ''),
+    'JP4': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between '
+            'stage 2 and the tone stack', '', ''),
+    'JP5': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: feedback capacitor to '
+            'ground (normal)', '', ''),
+    'JP6': (HDR2, 'Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker '
+            'return (current feedback); move the shunt here from JP5', '', ''),
+    'J10': ('Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
+            'Pin header, 4 way, 2.54 mm: 36 V, 24 V, 12 V, ground for add-on circuits', '', ''),
+    'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',
+            '10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body '
+            'size against the part', '', ''),
+    'R38': ('Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal',
+            'Wire link; 0.33 ohm 3 W here for current feedback', '', ''),
+    'C26': ('Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
+            'Aluminium electrolytic, 4700 uF 50 V, 18 mm dia, 7.5 mm pitch (sag reservoir); '
+            'check the diameter against the part', '', ''),
+    'JP1': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: fitted only when '
+            'the power amp is not connected', '', ''),
     'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A; hole 10.9 mm with 9.8 mm flats',
            'Tensility', '54-00402'),
     'F1': ('', 'Fuse 5 x 20 mm, 3.15 A slow-blow, in panel holder Schurter FEF '
@@ -580,6 +741,12 @@ def annotate(p):
         spec = ('9 mm right-angle pot, M7 bushing 7 mm long, 20 mm shaft, audio taper; '
                 'panel hole 7.2 mm')
         mfr, mpn = 'Bourns', POTS[v]
+    elif lib == TP:
+        fp = 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'
+        gnd = v == 'GND'
+        spec = ('Test point loop, 1.0 mm hole, %s; expected DC level %s. '
+                'A loop of component lead also works' % ('black' if gnd else 'red', p.level))
+        mfr, mpn = 'Keystone', '5001' if gnd else '5000'
     elif lib == TRIM:
         fp = 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical'
         spec = 'Multi-turn cermet trimmer, top adjust'

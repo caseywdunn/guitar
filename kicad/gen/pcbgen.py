@@ -92,6 +92,48 @@ def default_rot(fpid):
     return 90 if 'R_Axial' in fpid or 'D_DO' in fpid else 0
 
 
+def legend(board):
+    """Arrange the top silkscreen as a toner legend for the bare top copper.
+
+    Two-lead parts with room between their pads get the reference inside the
+    body outline; test points show their name in place of the reference.
+    """
+    def style(t, size):
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(0.15))
+
+    for fp in board.GetFootprints():
+        if fp.IsFlipped():
+            continue
+        ref, pads = fp.Reference(), list(fp.Pads())
+        if fp.GetReference().startswith('TP'):
+            val = fp.Value()
+            val.SetLayer(pcbnew.F_SilkS)
+            val.SetPosition(ref.GetPosition())
+            val.SetVisible(True)
+            style(val, 0.8)
+            ref.SetVisible(False)
+            continue
+        style(ref, 0.9)
+        if len(pads) == 2:
+            a, b = pads[0].GetPosition(), pads[1].GetPosition()
+            dx, dy = pcbnew.ToMM(b.x - a.x), pcbnew.ToMM(b.y - a.y)
+            if (dx * dx + dy * dy) ** 0.5 >= 7.0:
+                ref.SetPosition(pcbnew.VECTOR2I((a.x + b.x) // 2, (a.y + b.y) // 2))
+                ref.SetTextAngleDegrees(90 if abs(dy) > abs(dx) else 0)
+
+
+def export_legend(name):
+    """Top legend at full size, as seen (for checking) and mirrored (to iron on)."""
+    out = os.path.join(OUT, 'legend')
+    os.makedirs(out, exist_ok=True)
+    for suffix, extra in (('', []), ('_mirrored', ['--mirror'])):
+        subprocess.run(['kicad-cli', 'pcb', 'export', 'pdf', '--layers', 'F.SilkS,Edge.Cuts',
+                        '--black-and-white'] + extra +
+                       ['-o', os.path.join(out, '%s_top_legend%s.pdf' % (name, suffix)),
+                        os.path.join(OUT, name + '.kicad_pcb')], check=True, capture_output=True)
+
+
 def build(spec):
     name = spec['name']
     comps, padnets = netlist(name)
@@ -156,6 +198,8 @@ def build(spec):
     if comps:
         raise SystemExit('%s: not placed: %s' % (name, ', '.join(sorted(comps))))
 
+    legend(board)
+
     w, d = spec['size']
     for hx, hy in spec.get('holes', []):
         h = load('MountingHole:MountingHole_3.2mm_M3')
@@ -214,3 +258,4 @@ def build(spec):
 if __name__ == '__main__':
     for spec in (PREAMP, POWERAMP):
         build(spec)
+        export_legend(spec['name'])

@@ -1,5 +1,5 @@
 * Preamp stages 1 and 2 with the gain pot, values from PLAN.md
-.include models.lib
+.include ../models.lib
 .param vcc=24
 .param vin=0.3
 .param gpos=0.3

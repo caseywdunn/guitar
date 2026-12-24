@@ -67,13 +67,13 @@ After the swap was corrected the drain sits at 7.32 V, which is 0.25 mA through 
 
 ## Frequency response
 
-![Gain vs frequency](plots/frequency_response.png)
+![Gain vs frequency](plots/tillman/frequency_response.png)
 
 The rolloff above 10 kHz is the 6 kΩ output impedance driving the cable and scope capacitance. The corner near 40 kHz implies about 650 pF on the output, which is a normal guitar cable plus adapter. Phase is 180 degrees through the midband and lags a further 27 degrees by 20 kHz, consistent with that single pole.
 
 ## Headroom and distortion
 
-![Output level and THD vs input level](plots/headroom.png)
+![Output level and THD vs input level](plots/tillman/headroom.png)
 
 At 200 mVpp in, the second harmonic is 39 dB below the fundamental and the third is 71 dB down. At 2 Vpp in they are 17 dB and 27 dB down. There is no hard clipping anywhere in the range: the positive output swing compresses softly from about 1.4 V upward as the drain approaches the rail, while the negative swing runs past 3 V. That asymmetry is the lean bias, and a centered device would push the onset of compression higher.
 
@@ -83,9 +83,9 @@ Output impedance is 5.97 kΩ, measured at 1 kHz with 500 mVpp in. Open circuit i
 
 ## Noise and power supply
 
-![Bench supply rail ripple](plots/rail.png)
+![Bench supply rail ripple](plots/tillman/rail.png)
 
-![Output noise, battery, input shorted](plots/noise_short.png)
+![Output noise, battery, input shorted](plots/tillman/noise_short.png)
 
 The preamp's own noise is below what the scope can resolve. The bench supply, not the circuit, set the noise floor in the first measurement.
 

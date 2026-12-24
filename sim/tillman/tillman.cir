@@ -1,5 +1,5 @@
 * Tillman J201 preamp as built, for checking the J201 model against REPORT.md
-.include models.lib
+.include ../models.lib
 .param vin=0.1
 Vdd vdd 0 9
 Vin in 0 dc 0 ac 1 sin(0 {vin} 1k)

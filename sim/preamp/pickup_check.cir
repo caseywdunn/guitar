@@ -1,5 +1,5 @@
 * Response of the single-coil source into the stage 1 input (1 M)
-.include sources.lib
+.include ../sources.lib
 Vin gen 0 ac 1
 X1 gen in SINGLECOIL
 Rg1 in 0 1Meg

@@ -2,10 +2,11 @@
 
 Run from this directory:  python3 check.py
 Exports each board's KiCad netlist with kicad-cli, then checks that every net joins the
-same element terminals as sim/preamp.cir and sim/poweramp.cir. Parts are
+same element terminals as sim/preamp/preamp.cir and sim/poweramp/poweramp.cir. Parts are
 matched through their hidden SimRef field. Parts with no SimRef are handled
 as follows: trimmers are treated as a short (they sit in series with a fixed
-resistor that the simulation lumps into one value), and everything else
+resistor that the simulation lumps into one value), jumpers are treated as
+fitted, and everything else
 (bright switch and its capacitor, connectors, the supply regulators and the
 power entry parts) is left out.
 """
@@ -18,7 +19,7 @@ from sexpr import find
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = os.path.join(HERE, '..', '..', 'sim')
-BOARDS = {'preamp': 'preamp.cir', 'poweramp': 'poweramp.cir'}
+BOARDS = {'preamp': 'preamp/preamp.cir', 'poweramp': 'poweramp/poweramp.cir'}
 ROLES = {'J': 'DGS', 'Q': 'CBE'}
 
 
@@ -104,7 +105,7 @@ def main():
                 if simref:
                     got.setdefault(name, set()).update(terminals(ref, pin, func, simref))
         for ref, (csheet, simref) in comps.items():
-            if csheet == sheet and not simref and ref.startswith('RV'):
+            if csheet == sheet and not simref and ref.startswith(('RV', 'JP')):
                 mine = [name for name, nodes in nets
                         if any(r == ref for r, _, _ in nodes)]
                 for other in mine[1:]:

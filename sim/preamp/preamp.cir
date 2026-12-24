@@ -1,7 +1,7 @@
 * Full preamp: single-coil source, stage 1, gain pot, stage 2, tone stack,
 * recovery stage, master. JFET stages on 12 V, recovery on 24 V.
-.include models.lib
-.include sources.lib
+.include ../models.lib
+.include ../sources.lib
 .param vin=0.3
 .param gpos=0.2
 .param treble=0.5
@@ -58,10 +58,10 @@ Re4b e4b 0 680
 Ce4 e4b 0 22u
 Rc4 v24 c4 10k
 C5 c4 mt 1u
-* master 100 k into a 22 k power amp input
+* master 100 k into the power amp input: 130 k and 100 k bias resistors in parallel
 Rma mt out {100k*(1-master)+1}
 Rmb out 0 {100k*master+1}
-Rpa_in out 0 22k
+Rpa_in out 0 56k
 .control
 op
 print v(d1) v(d2) v(e3) v(c4) v(e4)

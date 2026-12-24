@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="377.9mm" height="371.0mm" viewBox="0 0 377.9 371.0">
+<style>rect,circle,path{fill:none;stroke:#ff0000;stroke-width:0.2}.ref{stroke:#0000ff;stroke-dasharray:1.5 1}.port{stroke:#0000ff;stroke-width:0.6}.wire{stroke:#0000ff;stroke-width:0.4;stroke-dasharray:none}.dot{fill:#0000ff;stroke:none}.lbl{font-family:sans-serif;fill:#0000ff}</style>
+<text x="15.000" y="13.000" class="lbl" text-anchor="start" style="font-size:5px">BACK FRAME, TOP STRIP, SEEN FROM OUTSIDE (347.9 x 75.1 mm under the top panel)</text>
+<text x="15.000" y="20.000" class="lbl" text-anchor="start" style="font-size:3.5px">In cabinet.svg: x = 375.033 + x here, y = 11.032 + y here (mirror x if that drawing is the inside face)</text>
+<rect class="ref" x="15.000" y="25.000" width="347.900" height="75.128"/>
+<line class="port" x1="35.126" y1="100.128" x2="342.807" y2="100.128"/>
+<text x="188.950" y="105.128" class="lbl" text-anchor="middle" style="font-size:3.5px">top edge of the open-back port</text>
+<rect class="ref" x="108.000" y="31.564" width="240.000" height="62.000"/>
+<text x="228.000" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">aluminium plate inside, on 10 mm spacers</text>
+<circle cx="114.000" cy="37.564" r="2.150"/>
+<circle cx="114.000" cy="87.564" r="2.150"/>
+<circle cx="342.000" cy="37.564" r="2.150"/>
+<circle cx="342.000" cy="87.564" r="2.150"/>
+<circle cx="43.000" cy="62.564" r="6.350"/>
+<text x="43.000" y="51.564" class="lbl" text-anchor="middle" style="font-size:4px">S1</text>
+<text x="43.000" y="40.564" class="lbl" text-anchor="middle" style="font-size:3.5px">FULL</text>
+<text x="43.000" y="78.564" class="lbl" text-anchor="middle" style="font-size:3.5px">QUIET</text>
+<circle cx="78.000" cy="62.564" r="6.350"/>
+<text x="78.000" y="51.564" class="lbl" text-anchor="middle" style="font-size:4px">S2</text>
+<text x="78.000" y="40.564" class="lbl" text-anchor="middle" style="font-size:3.5px">LOW</text>
+<text x="78.000" y="78.564" class="lbl" text-anchor="middle" style="font-size:3.5px">LOWER</text>
+<text x="15.000" y="112.128" class="lbl" text-anchor="start" style="font-size:3.5px">Holes: 4 x 4.3 mm (M4 plate screws) at x 99.0 and 327.0, y 12.6 and 62.6; 2 x 12.7 mm (toggle switches) at x 28.0 and 63.0, y 37.6</text>
+<text x="15.000" y="138.000" class="lbl" text-anchor="start" style="font-size:5px">PLATE, 240 x 62 x 3 mm ALUMINIUM, RESISTOR FACE (faces into the cabinet)</text>
+<text x="15.000" y="145.000" class="lbl" text-anchor="start" style="font-size:3.5px">Resistor outlines are nominal: mark and drill the M3 mounting holes from the parts. Use thermal compound.</text>
+<rect x="108.000" y="150.000" width="240.000" height="62.000"/>
+<circle cx="114.000" cy="156.000" r="2.150"/>
+<circle cx="114.000" cy="206.000" r="2.150"/>
+<circle cx="342.000" cy="156.000" r="2.150"/>
+<circle cx="342.000" cy="206.000" r="2.150"/>
+<rect class="ref" x="134.000" y="167.000" width="28.000" height="28.000"/>
+<line class="ref" x1="122.500" y1="181.000" x2="134.000" y2="181.000"/>
+<line class="ref" x1="162.000" y1="181.000" x2="173.500" y2="181.000"/>
+<text x="148.000" y="180.000" class="lbl" text-anchor="middle" style="font-size:4px">Rp1</text>
+<text x="148.000" y="185.000" class="lbl" text-anchor="middle" style="font-size:3px">3.3 ohm 25 W</text>
+<rect class="ref" x="202.500" y="166.000" width="51.000" height="30.000"/>
+<line class="ref" x1="192.000" y1="181.000" x2="202.500" y2="181.000"/>
+<line class="ref" x1="253.500" y1="181.000" x2="264.000" y2="181.000"/>
+<text x="228.000" y="180.000" class="lbl" text-anchor="middle" style="font-size:4px">Rs</text>
+<text x="228.000" y="185.000" class="lbl" text-anchor="middle" style="font-size:3px">6.8 ohm 50 W</text>
+<rect class="ref" x="294.000" y="167.000" width="28.000" height="28.000"/>
+<line class="ref" x1="282.500" y1="181.000" x2="294.000" y2="181.000"/>
+<line class="ref" x1="322.000" y1="181.000" x2="333.500" y2="181.000"/>
+<text x="308.000" y="180.000" class="lbl" text-anchor="middle" style="font-size:4px">Rp2</text>
+<text x="308.000" y="185.000" class="lbl" text-anchor="middle" style="font-size:3px">1.5 ohm 25 W</text>
+<text x="15.000" y="240.000" class="lbl" text-anchor="start" style="font-size:5px">WIRING (0.75 sq mm or 18 AWG wire)</text>
+<text x="15.000" y="261.500" class="lbl" text-anchor="start" style="font-size:4px">AMP +  (J2 pin 1)</text>
+<line class="wire" x1="55.000" y1="260.000" x2="75.000" y2="260.000"/>
+<circle class="dot" cx="75.000" cy="260.000" r="0.800"/>
+<text x="75.000" y="254.000" class="lbl" text-anchor="middle" style="font-size:3.5px">S1a common</text>
+<line class="wire" x1="75.000" y1="260.000" x2="87.000" y2="250.000"/>
+<line class="wire" x1="87.000" y1="250.000" x2="205.000" y2="250.000"/>
+<line class="wire" x1="205.000" y1="250.000" x2="217.000" y2="260.000"/>
+<text x="146.000" y="247.000" class="lbl" text-anchor="middle" style="font-size:3.5px">FULL: straight through</text>
+<line class="wire" x1="75.000" y1="260.000" x2="87.000" y2="270.000"/>
+<line class="wire" x1="87.000" y1="270.000" x2="110.000" y2="270.000"/>
+<rect class="wire" x="110.000" y="266.000" width="22.000" height="8.000"/>
+<text x="121.000" y="264.000" class="lbl" text-anchor="middle" style="font-size:4px">Rs</text>
+<line class="wire" x1="132.000" y1="270.000" x2="205.000" y2="270.000"/>
+<line class="wire" x1="205.000" y1="270.000" x2="217.000" y2="260.000"/>
+<text x="146.000" y="282.000" class="lbl" text-anchor="middle" style="font-size:3.5px">QUIET: through Rs</text>
+<circle class="dot" cx="217.000" cy="260.000" r="0.800"/>
+<text x="217.000" y="254.000" class="lbl" text-anchor="middle" style="font-size:3.5px">S1b common</text>
+<line class="wire" x1="217.000" y1="260.000" x2="237.000" y2="260.000"/>
+<text x="240.000" y="261.500" class="lbl" text-anchor="start" style="font-size:4px">SPEAKER +</text>
+<circle class="dot" cx="165.000" cy="270.000" r="0.800"/>
+<line class="wire" x1="165.000" y1="270.000" x2="165.000" y2="286.000"/>
+<rect class="wire" x="161.000" y="286.000" width="8.000" height="22.000"/>
+<text x="172.000" y="298.500" class="lbl" text-anchor="start" style="font-size:4px">Rp1</text>
+<line class="wire" x1="165.000" y1="308.000" x2="165.000" y2="326.000"/>
+<circle class="dot" cx="185.000" cy="270.000" r="0.800"/>
+<line class="wire" x1="185.000" y1="270.000" x2="185.000" y2="278.000"/>
+<circle class="dot" cx="185.000" cy="278.000" r="0.800"/>
+<line class="wire" x1="185.000" y1="278.000" x2="190.000" y2="284.000"/>
+<text x="193.000" y="281.000" class="lbl" text-anchor="start" style="font-size:3.5px">S2 (closed = LOWER)</text>
+<circle class="dot" cx="185.000" cy="286.000" r="0.800"/>
+<rect class="wire" x="181.000" y="286.000" width="8.000" height="22.000"/>
+<text x="192.000" y="298.500" class="lbl" text-anchor="start" style="font-size:4px">Rp2</text>
+<line class="wire" x1="185.000" y1="286.000" x2="185.000" y2="286.000"/>
+<line class="wire" x1="185.000" y1="308.000" x2="185.000" y2="326.000"/>
+<line class="wire" x1="55.000" y1="326.000" x2="237.000" y2="326.000"/>
+<circle class="dot" cx="165.000" cy="326.000" r="0.800"/>
+<circle class="dot" cx="185.000" cy="326.000" r="0.800"/>
+<text x="15.000" y="327.500" class="lbl" text-anchor="start" style="font-size:4px">AMP -  (J2 pin 2)</text>
+<text x="240.000" y="327.500" class="lbl" text-anchor="start" style="font-size:4px">SPEAKER -</text>
+<text x="15.000" y="342.000" class="lbl" text-anchor="start" style="font-size:3.5px">S1: DPDT on-on toggle, 5 A or more. S1a common to the amp, S1b common to the speaker; the two FULL contacts are joined to each other, the QUIET contacts go to the two ends of Rs.</text>
+<text x="15.000" y="348.000" class="lbl" text-anchor="start" style="font-size:3.5px">S2: SPST toggle, 5 A or more, in series with Rp2.</text>
+<text x="15.000" y="354.000" class="lbl" text-anchor="start" style="font-size:3.5px">QUIET with S2 open is about 12 dB down (15 W becomes about 1 W); with S2 closed about 18.5 dB down (about 0.2 W).</text>
+<text x="15.000" y="360.000" class="lbl" text-anchor="start" style="font-size:3.5px">In FULL, S1 disconnects both ends of Rs, so nothing loads the amp but the speaker.</text>
+</svg>

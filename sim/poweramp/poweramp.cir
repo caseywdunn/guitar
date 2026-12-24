@@ -1,8 +1,8 @@
 * Power amplifier: single 36 V rail, capacitor-coupled Class AB.
 * Q1 PNP input, Q2 voltage amplifier with bootstrapped load, Q3 bias
 * spreader, Q4/Q5 drivers, Q6/Q7 outputs.
-.include models.lib
-.include sources.lib
+.include ../models.lib
+.include ../sources.lib
 .param vin=0.05
 .param rbe=770
 .param cdom=100p

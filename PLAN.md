@@ -223,7 +223,7 @@ emitter resistor, Zin ≈ 200–300 k.
 
 ## Gain structure
 
-Simulated levels (sim/preamp.cir) for a 300 mV peak, 1 kHz input
+Simulated levels (sim/preamp/preamp.cir) for a 300 mV peak, 1 kHz input
 from the single-coil source model, with the gain pot passing 20 % of
 the signal and the tone controls at mid-rotation (about −16 dB at
 1 kHz):
@@ -252,7 +252,7 @@ a percent or so of second harmonic.
 
 Single 36 V rail, capacitor-coupled Class AB, seven transistors, in
 the manner of early-1970s designs. Netlist and tests are in
-sim/poweramp.cir; it is simulated, not yet built.
+sim/poweramp/poweramp.cir; it is simulated, not yet built.
 
 Topology:
 
@@ -540,7 +540,7 @@ simulated THD as a lower bound.
    measured from the actual instrument. Into the 1 M input it peaks
    3.8 dB at 3.8 kHz.
 5. Power amplifier. A seven-transistor single-rail design is in
-   sim/poweramp.cir; see Power Amplifier. Simulated clean power is
+   sim/poweramp/poweramp.cir; see Power Amplifier. Simulated clean power is
    15 W, a little above the 13 W estimated in the review notes,
    because the bootstrap lets the upper half swing closer to the
    rail. Hard-clipped it delivers 25 W, so the speaker concern in
@@ -574,7 +574,187 @@ simulated THD as a lower bound.
 - Both boards stand perpendicular to the panel, component side up,
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
-  150 x 60 mm and the power amp on 125 x 80 mm.
+  150 x 70 mm (60 mm before the bench fixtures and insert points were added) and the power amp on 125 x 80 mm.
 - Still open: the heatsink and how it is fixed, the angle brackets
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
+
+## Test points (24 December 2026)
+
+Each board carries wire-loop test points (Keystone 5000 red for signals and
+rails, 5001 black for ground, 1.0 mm hole; a loop of component lead does the
+same job). A loop is soldered on the bottom like any signal pin and stands up
+through a countersunk hole; ground loops solder straight to the top plane.
+The boards have no silkscreen, so identify loops from the placement print.
+DC levels are from simulation and have not been measured.
+
+| Board | Ref | Point | Node | Expected DC |
+|---|---|---|---|---|
+| Preamp | TP1 | IN | input jack tip | 0 V |
+| Preamp | TP2 | Q1 D | stage 1 drain | 8.3 V |
+| Preamp | TP3 | GAIN W | gain pot wiper | 0 V |
+| Preamp | TP4 | Q2 D | stage 2 drain | 6.6 V |
+| Preamp | TP5 | TONE | tone stack output (treble wiper) | 0 V |
+| Preamp | TP6 | Q3 E | follower emitter | 9.6 V |
+| Preamp | TP7 | Q4 C | recovery collector | 14.6 V |
+| Preamp | TP8 | OUT | master wiper, to power amp | 0 V |
+| Preamp | TP9-TP11 | +36V, +24V, +12V | supply rails | 36, 24, 12 V |
+| Preamp | TP12-TP14 | GND | by stage 1, tone stack, output | 0 V |
+| Power amp | TP15 | IN | from preamp | 0 V |
+| Power amp | TP16 | Q5 B | input transistor base | about 15 V |
+| Power amp | TP17 | BIAS T | top of bias spreader | MID + 1.3 V |
+| Power amp | TP18 | BIAS B | bottom of bias spreader | MID - 1.3 V |
+| Power amp | TP19 | Q10 E | upper output emitter | MID + 8 mV |
+| Power amp | TP20 | MID | output midpoint | 18 V (set with RV5) |
+| Power amp | TP21 | Q11 E | lower output emitter | MID - 8 mV |
+| Power amp | TP22 | SPK | after the output capacitor | 0 V |
+| Power amp | TP23 | +36V | supply rail | 36 V |
+| Power amp | TP24-TP26 | GND | by power entry (two) and input | 0 V |
+
+Probing notes:
+
+- The scope ground clip is earthed, so it goes only on a GND loop. To set
+  the bias, read TP19 to TP20 with a floating multimeter (8 to 10 mV), or
+  use two scope channels and subtract.
+- Use the x10 probe setting. TP1, TP3 and TP5 are high-impedance nodes; a
+  x1 probe (about 100 pF) rolls off the treble there, and even a x10 probe
+  loads TP5 slightly.
+
+### Bench fixtures on the preamp board
+
+- **Test input (J9, R35 6.8 k, C25 560 p).** The input jack's switch contact
+  no longer grounds the tip directly; with nothing plugged in it joins the
+  tip to this network, the RC stand-in for a guitar's source impedance
+  (RCGUITAR in sim/sources.lib). Clip the generator to J9 (pin 1 signal,
+  pin 2 ground) with the jack empty. For normal use fit a shunt on J9, which
+  grounds the unplugged input through 6.8 k. Plugging in a guitar
+  disconnects the network. TP1 is for probing: with the jack empty it is the
+  amplifier side of the network, so a generator clipped there bypasses the
+  6.8 k and sees the 560 p.
+- **Test load (JP1, R36 56 k).** A shunt on JP1 puts 56 k across the output,
+  equal to the power amp input (its 130 k and 100 k bias resistors in
+  parallel). Fit it only when the power amp is not connected.
+- The preamp netlist used a 22 k stand-in for the power amp input. It is now
+  56 k, which raises the simulated preamp gain by 1.7 dB (17.9 to 19.6 dB at
+  1 kHz, gain pot at 0.2, tone controls centred). Level tables earlier in
+  this plan were made with 22 k and have not been rerun.
+
+### Files per board
+
+Simulations, measurements and figures are kept per board: `sim/<board>/`,
+`data/<board>/` and `plots/<board>/`, with `tillman`, `preamp` and
+`poweramp` as the boards. Shared models stay in `sim/`.
+
+### Board legend
+
+There is no etched component labelling. `kicad/legend/` has a top legend per
+board (outlines, references, polarity marks, test point names), written by
+`pcbgen.py` at full size: `<board>_top_legend.pdf` as seen from the top, and
+`<board>_top_legend_mirrored.pdf` to iron onto the bare top copper as toner.
+Print at 100 % scale. The method is untried here; test adhesion on scrap.
+
+## Possible future directions
+
+### Sag (noted 24 December 2026)
+
+Three approaches:
+
+1. **Supply sag in the power amp.** Now on the board; see "Sag and insert
+   points" below. It acts only when the power amp is driven near clipping,
+   so only at high master settings.
+2. **Sag at any volume, with a SAG knob.** The effect has to happen before
+   the master volume, and the preamp stages draw constant current, so a
+   supply resistor does nothing there. It needs an envelope follower on the
+   pre-master signal (rectifier, attack about 10 to 50 ms, release about 100
+   to 300 ms) controlling either a gain element (LED and LDR, or a JFET
+   shunt) or the supply voltage of the clipping stage. The knob sets depth.
+   Roughly one op amp or two or three transistors plus about ten passives,
+   and another panel hole. Best as a small add-on board inserted between the
+   recovery stage output (C12) and the master pot; a later preamp revision
+   could add an insert header there.
+3. **Output attenuator.** Designed, not built; see "Speaker attenuator"
+   below.
+
+## Sag and insert points (24 December 2026)
+
+Added to the boards so that later experiments need no trace cutting. None of
+this has been built.
+
+**Supply sag (power amp).** R37 (10 ohm, 10 W) feeds the amplifier rail,
+now called VCC, from +36V, with C26 (4700 uF) as reservoir. A shunt on JP2
+bypasses R37 for a stiff supply; remove it for sag. The preamp feed (J8)
+stays on +36V. TP27 is on VCC. Simulated in sim/poweramp/poweramp_sag.cir
+with a 400 ms burst driven well into clipping:
+
+| R37 | Rail idle | after 50 ms | after 400 ms | 50 ms after burst | Peak out, start | Peak out, end |
+|---|---|---|---|---|---|---|
+| bypassed | 36.0 V | 36.0 V | 36.0 V | 36.0 V | +16.1 / -16.3 V | +15.9 / -16.5 V |
+| 4.7 ohm | 35.7 V | 32.9 V | 32.6 V | 35.4 V | +15.7 / -16.2 V | +14.1 / -15.1 V |
+| 10 ohm | 35.4 V | 31.2 V | 29.4 V | 33.3 V | +15.5 / -16.1 V | +12.3 / -13.8 V |
+
+The amplifier stays stable and a quiet signal after the burst is within 6 %
+of its level before. The midpoint follows the rail down slowly, so clipping
+during the sag is somewhat asymmetric. R37 dissipates about 5 W in sustained
+overdrive; mount it clear of the board. JP2's shunt carries the full supply
+current (2.2 A peaks): use one rated 3 A.
+
+**Insert points (preamp).** Each is a two-pin header in series with the
+signal, with a shunt fitted for normal use:
+
+- JP4, "Insert A": between stage 2's coupling capacitor and the tone stack
+  (after the overdrive, before the EQ). Source impedance about 22 k.
+- JP3, "Insert B": between the recovery stage and the master volume (after
+  the EQ, before the volume control). Source impedance about 10 k.
+- The preamp-to-power-amp wires (J4 to J6) are a third insert, after the
+  master volume.
+- J10, "Aux power": +36 V, +24 V, +12 V and ground for add-on circuits. The
+  24 V and 12 V rails can spare about 20 mA together before the 220 ohm
+  dropper starves the 24 V regulator.
+
+A missing shunt on JP3 or JP4 means no sound: check them first.
+
+**Feedback return (power amp).** JP5 (shunt fitted) returns the feedback
+capacitor C19 to ground. Moving the shunt to JP6 returns it to the speaker
+return instead, for current feedback; R38 in the speaker return is then
+0.33 ohm 3 W rather than a wire link. With neither shunt fitted the gain
+falls to one, which is safe. Current feedback has not been simulated.
+
+## Speaker attenuator (24 December 2026, designed, not built)
+
+A switched resistive attenuator between the speaker terminal (J2) and the
+speaker, so the power amp can be driven into sag and clipping at low volume.
+No board change. Drawing: `attenuator.svg` (from `kicad/gen/attenuator.py`).
+
+**Circuit.** Rs 6.8 ohm in series; Rp1 3.3 ohm across the speaker; Rp2
+1.5 ohm switched in parallel with Rp1. S1 (DPDT) selects FULL or QUIET and
+disconnects both ends of Rs in FULL. S2 (SPST) selects LOW or LOWER.
+Simulated with the speaker model (sim/attenuator/attenuator.cir):
+
+| Setting | Level at 400 Hz | at 110 Hz | at 5 kHz | Lowest load on the amp |
+|---|---|---|---|---|
+| QUIET, LOW | -12.1 dB | -10.2 dB | -10.2 dB | 9.0 ohm |
+| QUIET, LOWER | -18.7 dB | -17.8 dB | -17.8 dB | 7.7 ohm |
+
+15 W becomes about 1 W and 0.2 W. The speaker is driven from 2.2 ohm or
+0.9 ohm rather than from the amp's near-zero output impedance, which lifts
+the bass resonance and the treble by 1 to 2 dB.
+
+**Heat.** Almost all the power goes into Rs: about 11 W at 15 W clean, and
+an estimated 20 to 30 W with the amp hard clipped (square wave). Rs is a
+50 W metal-clad resistor, Rp1 and Rp2 25 W, all on an aluminium plate.
+Estimated plate temperature rise for the 240 x 62 mm plate in free air:
+about 35 K at 10 W, about 85 K at 25 W. That is fine for normal playing and
+too hot for sustained full clipping; for that, use a finned heatsink of
+2 K/W or better in place of the plate. Estimates, not measured.
+
+**Where.** On the cabinet, not the amp panel: the top strip of the back
+frame, above the open-back port (347.9 x 75.1 mm clear). The plate stands
+10 mm off the inside of the wood on four M4 screws with spacers, and the two
+toggles go through the wood beside it; everything fits with 14.9 mm to
+spare at the side wall and 6.6 mm above and below the plate. On the amp
+panel the only free area is under the two boards, where the heat would rise
+into them, and the panel is 3 mm sheet rather than metal.
+
+**To check when buying.** Resistor body sizes on the drawing are nominal.
+The toggles need a threaded bushing long enough for 6 mm wood plus a nut.
+The amp's behaviour hard clipped into this load has not been simulated.

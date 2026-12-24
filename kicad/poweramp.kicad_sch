@@ -212,6 +212,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -1389,6 +1512,338 @@
 					(at 3.81 0 180)
 					(length 2.54)
 					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:Jumper_2_Bridged"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Bridged"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, closed/bridged"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Bridged_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Bridged_0_1"
+				(arc
+					(start -1.524 0.254)
+					(mid 0 0.762)
+					(end 1.524 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Bridged_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:Jumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Jumper_2_Open"
+				(at 0 -2.286 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Jumper, 2-pole, open"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_0"
+				(circle
+					(center -2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 0)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_0_1"
+				(arc
+					(start -1.524 1.27)
+					(mid 0 1.778)
+					(end 1.524 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Jumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3312,6 +3767,148 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:VCC"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "VCC"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VCC\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "VCC_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VCC_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(junction
 		(at 60.96 91.44)
@@ -3342,6 +3939,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e3ba7678-109f-5bd6-84cb-8b97d20b782a")
+	)
+	(junction
+		(at 106.68 133.35)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d44a7a62-f45d-5e68-a611-e49369f1bd8a")
 	)
 	(junction
 		(at 121.92 172.72)
@@ -3440,16 +4043,40 @@
 		(uuid "3d931724-544b-57ad-8f53-6fa2dabf1f7f")
 	)
 	(junction
+		(at 289.56 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4a228500-054f-5459-a4a7-6c5f574c2729")
+	)
+	(junction
 		(at 304.8 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c20b5c01-8c9b-58cd-b211-fb0adf083d8a")
 	)
 	(junction
+		(at 309.88 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bbebe436-cdcb-5839-aa10-99ff14ceba86")
+	)
+	(junction
+		(at 314.96 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2ea687cc-1104-5d50-a0da-548af4cf9259")
+	)
+	(junction
 		(at 314.96 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eccd9f07-8337-507c-bc65-c7a089ed68cd")
+	)
+	(junction
+		(at 320.04 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5322dfae-6a0f-524c-8231-bac6bea04ac1")
 	)
 	(junction
 		(at 327.66 93.98)
@@ -4270,13 +4897,244 @@
 	(wire
 		(pts
 			(xy 292.1 149.86)
-			(xy 292.1 154.94)
+			(xy 292.1 153.67)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "08b3c7b3-348a-516e-ac5d-9ad02e23e157")
+		(uuid "362ff834-c430-5b33-8849-9bfdc5336996")
+	)
+	(wire
+		(pts
+			(xy 284.48 187.96)
+			(xy 284.48 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1001a5f4-bd45-5f01-9641-3fb533463240")
+	)
+	(wire
+		(pts
+			(xy 284.48 190.5)
+			(xy 285.75 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d46e0c0-dd1d-5aff-8d0e-7a9440d46731")
+	)
+	(wire
+		(pts
+			(xy 299.72 187.96)
+			(xy 299.72 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae681214-2a3f-5316-b7ff-75703607cf45")
+	)
+	(wire
+		(pts
+			(xy 299.72 190.5)
+			(xy 300.99 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc07f921-0b52-509b-8265-1cffcb48f209")
+	)
+	(wire
+		(pts
+			(xy 314.96 187.96)
+			(xy 314.96 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f677283b-523d-51e2-b4d8-0cc510c08ac5")
+	)
+	(wire
+		(pts
+			(xy 314.96 190.5)
+			(xy 316.23 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f2ebc00-c25c-54ef-97c7-021ad71698aa")
+	)
+	(wire
+		(pts
+			(xy 330.2 187.96)
+			(xy 330.2 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfd1225b-9932-5376-9034-60d8fad62cfd")
+	)
+	(wire
+		(pts
+			(xy 330.2 190.5)
+			(xy 331.47 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9329aa7-1634-57aa-88a4-44b2eddf95e4")
+	)
+	(wire
+		(pts
+			(xy 345.44 187.96)
+			(xy 345.44 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19aa136b-4444-501e-94d0-d31896a0aff2")
+	)
+	(wire
+		(pts
+			(xy 345.44 190.5)
+			(xy 346.71 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5408db10-f9a6-5271-ae29-94d0952f0f4d")
+	)
+	(wire
+		(pts
+			(xy 360.68 187.96)
+			(xy 360.68 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75a90f4e-6ea2-5945-8290-d73cd5ca06a9")
+	)
+	(wire
+		(pts
+			(xy 360.68 190.5)
+			(xy 361.95 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1898121b-4bb6-5b98-8cf8-a0be700ee633")
+	)
+	(wire
+		(pts
+			(xy 375.92 187.96)
+			(xy 375.92 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19977bcb-29aa-5490-b4d5-d78d30d889fb")
+	)
+	(wire
+		(pts
+			(xy 375.92 190.5)
+			(xy 377.19 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1fd9fcc-07fe-578c-9e44-fa7405296505")
+	)
+	(wire
+		(pts
+			(xy 284.48 205.74)
+			(xy 284.48 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5efd280a-c1db-5341-963d-6cfdd060542b")
+	)
+	(wire
+		(pts
+			(xy 284.48 208.28)
+			(xy 285.75 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f27a23bb-34c9-5ebe-9f25-8a31014a0d39")
+	)
+	(wire
+		(pts
+			(xy 299.72 205.74)
+			(xy 299.72 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f27776d-bd84-5f16-8a25-03efcc070d55")
+	)
+	(wire
+		(pts
+			(xy 314.96 205.74)
+			(xy 314.96 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5739ea9-028d-5da4-a827-6fc3b92950cb")
+	)
+	(wire
+		(pts
+			(xy 330.2 205.74)
+			(xy 330.2 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18f41791-89d6-580c-81ef-fb79542825b6")
+	)
+	(wire
+		(pts
+			(xy 345.44 205.74)
+			(xy 345.44 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50a419d0-68f9-520e-bf7c-67dc593a93fc")
+	)
+	(wire
+		(pts
+			(xy 360.68 205.74)
+			(xy 360.68 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3af5dba5-c943-5e66-a142-907739adb504")
 	)
 	(wire
 		(pts
@@ -4287,7 +5145,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2d6a13d1-a8d7-5fb2-8e97-bbf2d3331495")
+		(uuid "174b7a70-941c-5e3c-8cda-8e8f8347e735")
 	)
 	(wire
 		(pts
@@ -4298,7 +5156,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b22a6bf-8a17-59cf-8437-1124186f3eb0")
+		(uuid "b9010db3-2cb8-58b0-b1d6-714bbd2c112c")
 	)
 	(wire
 		(pts
@@ -4309,7 +5167,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f0873f1d-31d2-5aad-84a2-fa01a4f11ea3")
+		(uuid "0d9be6c8-3c70-55ab-a519-48605983eddb")
 	)
 	(wire
 		(pts
@@ -4320,7 +5178,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f20e5a17-d9af-547d-ae2a-9ea17411f0fd")
+		(uuid "a1af5d3c-09be-5918-84b3-10fc340a9e4c")
 	)
 	(wire
 		(pts
@@ -4331,7 +5189,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "382074d6-8f46-549c-b9f6-dd7458f875af")
+		(uuid "2ec131d6-fa33-5e2d-8410-4d435d0e5dbf")
 	)
 	(wire
 		(pts
@@ -4342,7 +5200,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e65c11d5-2d25-54f1-acbc-3f2112d5e869")
+		(uuid "5c620341-668d-5950-a7c8-54a777463a0e")
 	)
 	(wire
 		(pts
@@ -4353,7 +5211,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "44956452-ae36-5793-80d0-ec781d0fa697")
+		(uuid "f1472caf-6d03-5d05-81a8-48e8813803db")
 	)
 	(wire
 		(pts
@@ -4364,7 +5222,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e93871e2-1839-5def-9d34-e83ed1c3f504")
+		(uuid "2501bec4-85d4-518d-afe4-587030002a80")
 	)
 	(wire
 		(pts
@@ -4375,7 +5233,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "499c8a33-f50c-55e1-aefb-8c624be8c99d")
+		(uuid "abf3507f-a0b4-5a32-a192-23df62eaa791")
 	)
 	(wire
 		(pts
@@ -4386,7 +5244,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7456502-a55d-50f3-aa64-0f79b7f30d6e")
+		(uuid "6927919f-ad34-5f1b-bfd5-383e0403d2f9")
 	)
 	(wire
 		(pts
@@ -4397,7 +5255,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "562a9f7e-97b7-560b-8b6a-7573641f6e0a")
+		(uuid "03ac130b-ef6c-5ca0-bb08-28e8da630760")
 	)
 	(wire
 		(pts
@@ -4408,7 +5266,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f2fc66f7-cfff-56e1-b93a-a9ea325428ef")
+		(uuid "ce2b10c8-300b-596b-a500-6cf59dd65814")
 	)
 	(wire
 		(pts
@@ -4419,7 +5277,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b40193d-4977-5143-a11d-9d746774d8f9")
+		(uuid "ee8f6bc6-b828-549e-b48c-1e13a73d66ee")
 	)
 	(wire
 		(pts
@@ -4430,7 +5288,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb7cdc63-d169-51c9-b270-e6bbfb6d09bd")
+		(uuid "50d82b15-5a41-5b80-8df8-2ea665d8ab88")
 	)
 	(wire
 		(pts
@@ -4441,7 +5299,106 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "061fd21b-12d7-53e8-85d8-4abda73fbaf0")
+		(uuid "2fd18992-bd5d-5b09-86d1-62f3a51f970c")
+	)
+	(wire
+		(pts
+			(xy 284.48 50.8)
+			(xy 284.48 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0669336a-10ce-52fc-8cc7-ea0146c6d571")
+	)
+	(wire
+		(pts
+			(xy 284.48 55.88)
+			(xy 295.91 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97825215-66e6-5397-95bd-ebbbeb671793")
+	)
+	(wire
+		(pts
+			(xy 303.53 55.88)
+			(xy 320.04 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53a9a451-4634-544e-ab86-ded63dd5bf1d")
+	)
+	(wire
+		(pts
+			(xy 320.04 55.88)
+			(xy 320.04 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ae542b0-477d-5ef6-a4a4-bf511d069b6a")
+	)
+	(wire
+		(pts
+			(xy 320.04 55.88)
+			(xy 320.04 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "538cdd5e-d78c-5d2c-a194-bb58767f66eb")
+	)
+	(wire
+		(pts
+			(xy 289.56 55.88)
+			(xy 289.56 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f22d2846-8d9c-5128-a40a-736be27882fd")
+	)
+	(wire
+		(pts
+			(xy 289.56 45.72)
+			(xy 294.64 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5178629e-abbc-580c-a789-dda8003887f2")
+	)
+	(wire
+		(pts
+			(xy 304.8 45.72)
+			(xy 309.88 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d43236fc-5bde-5675-bfbf-f3f08364e4aa")
+	)
+	(wire
+		(pts
+			(xy 309.88 45.72)
+			(xy 309.88 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8e96e9a-1a7d-5cb6-ac28-8273609cf480")
 	)
 	(text "MIDPOINT"
 		(exclude_from_sim no)
@@ -4464,6 +5421,105 @@
 			(justify left bottom)
 		)
 		(uuid "d51c2015-e258-5b1c-be65-6cd0b82655e7")
+	)
+	(text "0 V"
+		(exclude_from_sim no)
+		(at 285.75 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba634b2b-0826-5b22-9525-b807416da1e2")
+	)
+	(text "15 V"
+		(exclude_from_sim no)
+		(at 300.99 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "603f26c4-b0a9-5cb2-8fae-9e843d6a4243")
+	)
+	(text "MID + 1.3 V"
+		(exclude_from_sim no)
+		(at 316.23 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0d5ebb9-f9b7-5542-9d62-05b48ac8d5d3")
+	)
+	(text "MID - 1.3 V"
+		(exclude_from_sim no)
+		(at 331.47 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8cf3c88-fcee-5df1-bbf7-4312aad04325")
+	)
+	(text "MID + 8 mV"
+		(exclude_from_sim no)
+		(at 346.71 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6dced792-0f73-5936-aebd-3ffe17ce1d44")
+	)
+	(text "18 V"
+		(exclude_from_sim no)
+		(at 361.95 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3e7c4b5-d51d-5e76-989c-574f814b337e")
+	)
+	(text "MID - 8 mV"
+		(exclude_from_sim no)
+		(at 377.19 192.786 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ccefadd2-71e4-54e2-8762-59a6e5a05b3c")
+	)
+	(text "0 V"
+		(exclude_from_sim no)
+		(at 285.75 210.566 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c712ff5-ff22-58d6-8eaa-316f64402503")
+	)
+	(text "Test points"
+		(exclude_from_sim no)
+		(at 279.4 172.72 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "d72bd11a-784f-51af-8219-8dce849314a6")
 	)
 	(text "Input and half-rail bias"
 		(exclude_from_sim no)
@@ -4498,7 +5554,7 @@
 		)
 		(uuid "2ab489ce-2910-5dd6-9c7d-1b0546a4b52a")
 	)
-	(text "Q7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up, then adjust\nfor 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\nthe output midpoint. Simulation netlist: sim/poweramp.cir.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor."
+	(text "Q7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up, then adjust\nfor 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\nthe output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 3 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
 		(exclude_from_sim no)
 		(at 30.48 218.44 0)
 		(effects
@@ -4507,7 +5563,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bfc45f89-7d98-5d05-8dca-20e70a80a4f8")
+		(uuid "d409b841-ec67-51f0-bfcd-a508ab92887f")
 	)
 	(text "Power entry"
 		(exclude_from_sim no)
@@ -4520,6 +5576,17 @@
 		)
 		(uuid "1eb86ad4-1870-5657-a83e-af2bfdaa09cb")
 	)
+	(text "Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board."
+		(exclude_from_sim no)
+		(at 330.2 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "764483ad-470e-5e8f-8a11-3fb12214c1d0")
+	)
 	(text "J7, F1, SW2 and H1 are on the panel and wired to J3.\nD1 blows the fuse if the supply is reversed."
 		(exclude_from_sim no)
 		(at 279.4 121.92 0)
@@ -4530,6 +5597,186 @@
 			(justify left bottom)
 		)
 		(uuid "e55ac05a-d3dc-58de-b406-4c35eeac058b")
+	)
+	(label "SPK_RTN"
+		(at 96.52 133.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3da84c00-0ab5-5d3d-bd11-d3932de945dc")
+	)
+	(label "SPK_RTN"
+		(at 292.1 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "df63b063-dfec-58d2-bce6-de6551bc938c")
+	)
+	(label "IN"
+		(at 27.94 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0dcd3502-7741-55e4-9199-7e9db8035a41")
+	)
+	(label "Q5_B"
+		(at 66.04 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fed78188-2664-59d1-bbde-21c8e5bb244d")
+	)
+	(label "BIAS_T"
+		(at 160.02 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "080635e4-74de-5e7b-af96-ab2487d50013")
+	)
+	(label "BIAS_B"
+		(at 154.94 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f31c5e8f-ea15-526d-9133-5ef417f7ab40")
+	)
+	(label "Q10_E"
+		(at 220.98 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddb4215b-4829-56c8-b9e3-95de163740d3")
+	)
+	(label "MID"
+		(at 223.52 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e68a36c-9125-5825-840f-9d17dde71d57")
+	)
+	(label "Q11_E"
+		(at 220.98 165.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "977ddab6-40c5-5911-ac69-da65bb6b1b71")
+	)
+	(label "SPK"
+		(at 279.4 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0139621-3eb3-52c7-b556-076ba63986d0")
+	)
+	(label "IN"
+		(at 285.75 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f9c575a-bf45-53dd-9b3f-ee74f9b73922")
+	)
+	(label "Q5_B"
+		(at 300.99 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "84ca0dcb-19c7-5162-8235-4037b4b33773")
+	)
+	(label "BIAS_T"
+		(at 316.23 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b64208ae-36a5-5cfc-a6dc-c4e11f03e76e")
+	)
+	(label "BIAS_B"
+		(at 331.47 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "36746abb-da62-53dc-9942-16a7101c30a9")
+	)
+	(label "Q10_E"
+		(at 346.71 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb31c1fb-aa19-591f-972e-67878883a7af")
+	)
+	(label "MID"
+		(at 361.95 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c76e72cf-890c-5c95-9ec7-03c5ee44ea1d")
+	)
+	(label "Q11_E"
+		(at 377.19 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1192dc90-b98a-5476-8f6b-5947fc994aed")
+	)
+	(label "SPK"
+		(at 285.75 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b40d3954-44b0-5af4-bb1e-edf8d0ae4b77")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -4767,7 +6014,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+36V")
+		(lib_id "power:VCC")
 		(at 60.96 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4784,7 +6031,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "VCC"
 			(at 60.96 72.644 0)
 			(effects
 				(font
@@ -5699,33 +6946,34 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 106.68 133.35 0)
+		(lib_id "Jumper:Jumper_2_Bridged")
+		(at 106.68 138.43 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "febb4a9d-a9b3-5efc-bd37-08bda2d81ecd")
-		(property "Reference" "#PWRPO05"
-			(at 106.68 133.35 0)
-			(hide yes)
+		(uuid "50901ca5-d366-5d3a-b3b1-aa21a5392c9f")
+		(property "Reference" "JP5"
+			(at 109.22 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 106.68 137.16 0)
+		(property "Value" "FB gnd"
+			(at 109.22 139.446 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 106.68 133.35 0)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 106.68 138.43 0)
 			(hide yes)
 			(effects
 				(font
@@ -5734,7 +6982,93 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 133.35 0)
+			(at 106.68 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: feedback capacitor to ground (normal)"
+			(at 106.68 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 106.68 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 106.68 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05f31941-14b9-5f20-ac9d-45265ee38969")
+		)
+		(pin "2"
+			(uuid "43887d82-577d-5d1e-92bf-198339f6ca11")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "JP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 106.68 143.51 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "febb4a9d-a9b3-5efc-bd37-08bda2d81ecd")
+		(property "Reference" "#PWRPO05"
+			(at 106.68 143.51 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 143.51 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 143.51 0)
 			(hide yes)
 			(effects
 				(font
@@ -5749,6 +7083,93 @@
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
 					(reference "#PWRPO05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Open")
+		(at 101.6 133.35 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b022403d-4be8-5e4f-b347-b4f8d1aaf596")
+		(property "Reference" "JP6"
+			(at 99.568 136.398 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "FB current"
+			(at 99.568 138.684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 101.6 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker return (current feedback); move the shunt here from JP5"
+			(at 101.6 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 101.6 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 101.6 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "84138cfb-d55c-5c47-b6ae-5fbc994cdcc8")
+		)
+		(pin "2"
+			(uuid "68b62754-92a9-5533-8046-534995a2e45f")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "JP6")
 					(unit 1)
 				)
 			)
@@ -6731,7 +8152,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+36V")
+		(lib_id "power:VCC")
 		(at 139.7 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6748,7 +8169,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "VCC"
 			(at 139.7 72.644 0)
 			(effects
 				(font
@@ -7076,7 +8497,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+36V")
+		(lib_id "power:VCC")
 		(at 185.42 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7093,7 +8514,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "VCC"
 			(at 185.42 98.044 0)
 			(effects
 				(font
@@ -7483,7 +8904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+36V")
+		(lib_id "power:VCC")
 		(at 220.98 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7500,7 +8921,7 @@
 				)
 			)
 		)
-		(property "Value" "+36V"
+		(property "Value" "VCC"
 			(at 220.98 108.204 0)
 			(effects
 				(font
@@ -8408,33 +9829,34 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 292.1 154.94 0)
+		(lib_id "Device:R")
+		(at 292.1 157.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fbd1e806-a6f9-50f1-bdd6-d6478c29f93a")
-		(property "Reference" "#PWRPO14"
-			(at 292.1 154.94 0)
-			(hide yes)
+		(uuid "1c748fd8-96c6-51f8-b264-9c6e65c72810")
+		(property "Reference" "R38"
+			(at 294.4 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "GND"
-			(at 292.1 158.75 0)
+		(property "Value" "link"
+			(at 294.4 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 292.1 154.94 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
+			(at 292.1 157.48 0)
 			(hide yes)
 			(effects
 				(font
@@ -8443,7 +9865,93 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 292.1 154.94 0)
+			(at 292.1 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Wire link; 0.33 ohm 3 W here for current feedback"
+			(at 292.1 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 292.1 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 292.1 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3e868198-0005-5913-a043-fc659e57a990")
+		)
+		(pin "2"
+			(uuid "cd51428a-e463-590b-9543-ce749d498962")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 292.1 161.29 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fbd1e806-a6f9-50f1-bdd6-d6478c29f93a")
+		(property "Reference" "#PWRPO14"
+			(at 292.1 161.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 292.1 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.1 161.29 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.1 161.29 0)
 			(hide yes)
 			(effects
 				(font
@@ -8458,6 +9966,1378 @@
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
 					(reference "#PWRPO14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 284.48 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "506c32f8-cf6d-56a0-8302-58f9ed57ddfc")
+		(property "Reference" "TP15"
+			(at 286.004 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IN"
+			(at 286.004 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 284.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+			(at 284.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 284.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 284.48 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e0089410-4b90-50bd-96b8-a736243c3cc8")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 299.72 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d9072a73-9585-5e36-bd68-4f8436dc1ab8")
+		(property "Reference" "TP16"
+			(at 301.244 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q5 B"
+			(at 301.244 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 299.72 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 15 V. A loop of component lead also works"
+			(at 299.72 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 299.72 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 299.72 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "76d8f884-0fa2-5406-9048-8adff4f51a80")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 314.96 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "563fb5fa-ee30-5c15-867d-00b35e64514d")
+		(property "Reference" "TP17"
+			(at 316.484 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BIAS T"
+			(at 316.484 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 314.96 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level MID + 1.3 V. A loop of component lead also works"
+			(at 314.96 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 314.96 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 314.96 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a9ea65b9-5a6c-5dc7-b8bf-62f7090cd293")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 330.2 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "972c3ee6-bd6a-5ce4-81e5-7c49f3af32c1")
+		(property "Reference" "TP18"
+			(at 331.724 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BIAS B"
+			(at 331.724 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 330.2 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level MID - 1.3 V. A loop of component lead also works"
+			(at 330.2 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 330.2 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 330.2 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "313ccc67-92fd-57a3-8bb0-83808e4ab3ee")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 345.44 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a3126e68-e4b1-5019-a5fb-2bbd2c0aceb7")
+		(property "Reference" "TP19"
+			(at 346.964 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q10 E"
+			(at 346.964 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 345.44 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level MID + 8 mV. A loop of component lead also works"
+			(at 345.44 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 345.44 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 345.44 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6869f928-0240-5726-a4c0-5b7108ae9c9f")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 360.68 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c945bfb8-bdf0-526c-ae07-860ae39ea3d1")
+		(property "Reference" "TP20"
+			(at 362.204 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MID"
+			(at 362.204 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 360.68 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 18 V. A loop of component lead also works"
+			(at 360.68 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 360.68 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 360.68 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7edb0831-77b4-5e75-839c-22aeab35f1ee")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 375.92 187.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0f54f94e-fbfa-55f7-9ea2-f01ba5057f9f")
+		(property "Reference" "TP21"
+			(at 377.444 183.134 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q11 E"
+			(at 377.444 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 375.92 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level MID - 8 mV. A loop of component lead also works"
+			(at 375.92 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 375.92 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 375.92 187.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7ad0a797-cfa8-50cc-bba5-0ae0d7172264")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 284.48 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1d186ec2-f938-5599-b8bc-80809bc20fd1")
+		(property "Reference" "TP22"
+			(at 286.004 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SPK"
+			(at 286.004 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 284.48 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+			(at 284.48 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 284.48 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 284.48 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4b714505-7d41-5b66-b668-7ad1615e79b1")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 299.72 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "40fe832d-6577-590d-882e-4b3bcbdb96ca")
+		(property "Reference" "TP23"
+			(at 301.244 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+36V"
+			(at 301.244 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 299.72 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 36 V. A loop of component lead also works"
+			(at 299.72 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 299.72 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 299.72 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2d368333-86b4-522e-8cc0-d820e17f8f6d")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+36V")
+		(at 299.72 208.28 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "da675ccf-1874-5e7a-a29f-ce78b7c777da")
+		(property "Reference" "#PWRPO15"
+			(at 299.72 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+36V"
+			(at 299.72 211.836 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "516816f3-b0f7-5bbd-87ad-9c3f59cf7764")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 314.96 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aa18a0d8-4c3b-5377-8a57-22e9837033e2")
+		(property "Reference" "TP24"
+			(at 316.484 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 316.484 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 314.96 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+			(at 314.96 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 314.96 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5001"
+			(at 314.96 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1d4cd62-9dbf-5c6b-a973-c9af3cfab4c4")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 314.96 208.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eea83245-6a9c-5c20-90c2-258e9fd987d8")
+		(property "Reference" "#PWRPO16"
+			(at 314.96 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33b61645-99da-5107-a0fb-d9c84f4f50cb")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 330.2 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "87921093-a15a-53b1-ae97-56687b61ac8a")
+		(property "Reference" "TP25"
+			(at 331.724 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 331.724 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 330.2 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+			(at 330.2 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 330.2 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5001"
+			(at 330.2 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e2d70086-06d5-5bf4-ac0d-2de239730d30")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 330.2 208.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2204539d-9798-525f-a35e-4585eebef125")
+		(property "Reference" "#PWRPO17"
+			(at 330.2 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 330.2 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 330.2 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a657d48d-b03e-5ea4-8ec0-0777a6b6a969")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 345.44 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "71915951-f1a1-591e-9d40-fbbca0e3046c")
+		(property "Reference" "TP26"
+			(at 346.964 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 346.964 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 345.44 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+			(at 345.44 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 345.44 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5001"
+			(at 345.44 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6a028cec-74b0-5d9d-9709-86c1d319aa48")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 345.44 208.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f4488930-e921-57a5-b802-03fd6ed2ebf4")
+		(property "Reference" "#PWRPO18"
+			(at 345.44 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 345.44 212.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 345.44 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d7b386ad-f093-554f-b62a-94c84fe25510")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 360.68 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "55346a1f-8172-5d9d-b9aa-59244feaf667")
+		(property "Reference" "TP27"
+			(at 362.204 200.914 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "VCC"
+			(at 362.204 203.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 360.68 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 36 V. A loop of component lead also works"
+			(at 360.68 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 360.68 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 360.68 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2474ad4f-dc03-5e57-995f-0358d0005c1e")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "TP27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 360.68 208.28 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb970acb-eea7-56ef-b26f-1b64843b7aea")
+		(property "Reference" "#PWRPO19"
+			(at 360.68 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 360.68 211.836 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 360.68 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 360.68 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c449b909-686b-521d-9e4c-6c828c69cda4")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO19")
 					(unit 1)
 				)
 			)
@@ -8811,8 +11691,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "da675ccf-1874-5e7a-a29f-ce78b7c777da")
-		(property "Reference" "#PWRPO15"
+		(uuid "be06d811-f0dd-5174-b902-67a5a272d5ce")
+		(property "Reference" "#PWRPO20"
 			(at 332.74 86.36 0)
 			(hide yes)
 			(effects
@@ -8848,12 +11728,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "516816f3-b0f7-5bbd-87ad-9c3f59cf7764")
+			(uuid "8033566b-3b42-5d30-9e4e-ed56450e0940")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#PWRPO15")
+					(reference "#PWRPO20")
 					(unit 1)
 				)
 			)
@@ -8867,8 +11747,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "50dda5c8-7e2d-5f76-a980-822357cdcbc0")
-		(property "Reference" "#FLGPO16"
+		(uuid "b5f53523-605c-584c-a9ca-10cf722571ff")
+		(property "Reference" "#FLGPO21"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(effects
@@ -8904,12 +11784,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7fcc9711-a610-5dda-93a7-ab1a0484ee47")
+			(uuid "b9734196-3f78-5275-b626-8d72dfe8938e")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#FLGPO16")
+					(reference "#FLGPO21")
 					(unit 1)
 				)
 			)
@@ -9010,8 +11890,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2204539d-9798-525f-a35e-4585eebef125")
-		(property "Reference" "#PWRPO17"
+		(uuid "7ea2d44b-f700-53ff-910c-e5e1a10f0daf")
+		(property "Reference" "#PWRPO22"
 			(at 314.96 111.76 0)
 			(hide yes)
 			(effects
@@ -9047,12 +11927,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a657d48d-b03e-5ea4-8ec0-0777a6b6a969")
+			(uuid "aedbd755-43e1-576b-af33-63107d8dfa97")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#PWRPO17")
+					(reference "#PWRPO22")
 					(unit 1)
 				)
 			)
@@ -9066,8 +11946,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3688e537-c638-5372-8482-25562db42206")
-		(property "Reference" "#FLGPO18"
+		(uuid "04444b1c-8f55-5b2b-8001-8ccb4d7dd73d")
+		(property "Reference" "#FLGPO23"
 			(at 304.8 111.76 0)
 			(hide yes)
 			(effects
@@ -9103,12 +11983,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90b2ef93-9cae-55e9-828f-688214e1ce6b")
+			(uuid "433b929d-3654-5753-9979-89eda1fdb31f")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#FLGPO18")
+					(reference "#FLGPO23")
 					(unit 1)
 				)
 			)
@@ -9291,8 +12171,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eb970acb-eea7-56ef-b26f-1b64843b7aea")
-		(property "Reference" "#PWRPO19"
+		(uuid "c0219697-08a1-50cc-98ce-79c7da811346")
+		(property "Reference" "#PWRPO24"
 			(at 386.08 86.36 0)
 			(hide yes)
 			(effects
@@ -9328,12 +12208,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c449b909-686b-521d-9e4c-6c828c69cda4")
+			(uuid "dc48a968-2e5b-53d4-96b4-a0bc50805007")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#PWRPO19")
+					(reference "#PWRPO24")
 					(unit 1)
 				)
 			)
@@ -9347,8 +12227,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "be06d811-f0dd-5174-b902-67a5a272d5ce")
-		(property "Reference" "#PWRPO20"
+		(uuid "f2be6421-7da4-5122-87c5-2bbc73b03c87")
+		(property "Reference" "#PWRPO25"
 			(at 386.08 104.14 0)
 			(hide yes)
 			(effects
@@ -9384,12 +12264,493 @@
 			)
 		)
 		(pin "1"
-			(uuid "8033566b-3b42-5d30-9e4e-ed56450e0940")
+			(uuid "ec542137-c498-5d24-ab2d-e121770953df")
 		)
 		(instances
 			(project "poweramp"
 				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
-					(reference "#PWRPO20")
+					(reference "#PWRPO25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+36V")
+		(at 284.48 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7b3b3e99-b97b-59a6-a9e0-edcb72abe965")
+		(property "Reference" "#PWRPO26"
+			(at 284.48 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+36V"
+			(at 284.48 47.244 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "936d9c1a-5fd7-5e62-87ac-16b0df6c8a49")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 299.72 55.88 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d5921490-e5f8-5f1c-9ce0-2b5842532643")
+		(property "Reference" "R37"
+			(at 299.72 53.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10 10W"
+			(at 299.72 58.58 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm"
+			(at 299.72 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body size against the part"
+			(at 299.72 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 299.72 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 299.72 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8b21884f-b590-54e7-a409-76604c998f78")
+		)
+		(pin "2"
+			(uuid "5dbe6944-1fc0-5328-9c72-aa6925717118")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "R37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 320.04 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "75988e1f-cc7d-5fe3-962d-3418463e9ad0")
+		(property "Reference" "#PWRPO27"
+			(at 320.04 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 320.04 47.244 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.04 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 50.8 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9380ff12-4a4e-5310-aed2-d30a1e6a5b6d")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 314.96 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0af7676a-bb1e-5ecc-b890-827428ce54e7")
+		(property "Reference" "#FLGPO28"
+			(at 314.96 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 314.96 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7166052c-00e7-5510-b120-321efd9fa5d3")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#FLGPO28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 320.04 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "99614841-f6cf-57e0-9472-99852cfad1e7")
+		(property "Reference" "C26"
+			(at 323.34 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4700u 50V"
+			(at 323.34 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm"
+			(at 320.04 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Aluminium electrolytic, 4700 uF 50 V, 18 mm dia, 7.5 mm pitch (sag reservoir); check the diameter against the part"
+			(at 320.04 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 320.04 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 320.04 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b22634ca-c126-524e-bc29-f15887325a63")
+		)
+		(pin "2"
+			(uuid "4bb8022d-6ca5-55ed-b394-017ebe441634")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "C26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 320.04 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7290d5d4-3081-5b5f-866b-0796411099ce")
+		(property "Reference" "#PWRPO29"
+			(at 320.04 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 320.04 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 320.04 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 320.04 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "21ed6fa5-530f-5996-8fd4-f4523bd72a81")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "#PWRPO29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Bridged")
+		(at 299.72 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e020bf16-5bfb-5ff3-8811-17bba4ea3c74")
+		(property "Reference" "JP2"
+			(at 299.72 39.624 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Sag off"
+			(at 299.72 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 299.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt rated 3 A: fitted for a stiff supply, removed for sag"
+			(at 299.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 299.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 299.72 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f19a11d4-2f3f-5bec-b197-ff5f86535202")
+		)
+		(pin "2"
+			(uuid "d303a8d5-14f8-52da-a2f2-302d4414164f")
+		)
+		(instances
+			(project "poweramp"
+				(path "/e1bb03f5-7a6e-5434-bbd6-4e698239ee54"
+					(reference "JP2")
 					(unit 1)
 				)
 			)
