@@ -148,6 +148,25 @@ def rework_pads(board):
                 pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(w), mm(h)))
 
 
+def terminal_labels(board, spec):
+    """Top silkscreen beside each screw terminal: what it is for, with + over pin 1 and - over pin 2."""
+    for fp in board.GetFootprints():
+        name = spec.get('terminals', {}).get(fp.GetReference())
+        if not name:
+            continue
+        pads = sorted(fp.Pads(), key=lambda p: int(p.GetNumber()))
+        a, b = pads[0].GetPosition(), pads[1].GetPosition()
+        y = a.y - mm(8.6)                           # just clear of the terminal body, on the side away from the wires
+        for text, x, size, thick in (('+', a.x, 1.5, 0.25), ('-', b.x, 1.5, 0.25), (name, (a.x + b.x) // 2, 1.0, 0.15)):
+            t = pcbnew.PCB_TEXT(board)
+            t.SetText(text)
+            t.SetLayer(pcbnew.F_SilkS)
+            t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+            t.SetTextThickness(mm(thick))
+            t.SetPosition(pcbnew.VECTOR2I(x, y))
+            board.Add(t)
+
+
 def tidy_silk(board):
     """Move each top-side reference or test point name to a clear spot beside its part:
     level, one size, and off pads, other parts, other text and the board edge."""
@@ -414,6 +433,8 @@ def build(spec):
             s = shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (cx, y), (cx + CHECK, y + CHECK), 0.1)
             s.SetFilled(True)
             top_text(cap, cx, y + CHECK + 0.6, 0.85)
+
+    terminal_labels(board, spec)
 
     # ground zones on both layers, with thermal spokes so ground pads solder
     # and desolder easily. Traces go on the bottom, so the top stays whole.

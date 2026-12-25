@@ -29118,6 +29118,28 @@
 			(justify left top)
 		)
 	)
+	(gr_text "SPK"
+		(at 55.5 132.4 0)
+		(layer "F.SilkS")
+		(uuid "bee21648-6ad8-4fe2-b0e5-39ceb35fbcdb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "36V"
+		(at 67 132.4 0)
+		(layer "F.SilkS")
+		(uuid "2976a235-b6c2-40bb-b546-dcdb8b6e0f54")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "POWER AMP   REV A"
 		(at 90.5 101.6 0)
 		(layer "F.SilkS")
@@ -29128,6 +29150,50 @@
 				(thickness 0.154)
 			)
 			(justify left top)
+		)
+	)
+	(gr_text "+"
+		(at 53 132.4 0)
+		(layer "F.SilkS")
+		(uuid "4a9f8ae1-31cf-42f2-8f09-b014c74ccab0")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 58 132.4 0)
+		(layer "F.SilkS")
+		(uuid "21d179ba-39bd-46af-86ec-94886d04e64a")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 64.5 132.4 0)
+		(layer "F.SilkS")
+		(uuid "c1afc476-1e1b-4532-ad20-8b41fc053f6c")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 69.5 132.4 0)
+		(layer "F.SilkS")
+		(uuid "fb6eaa3e-89a7-4e25-9ad4-8c2320dfcbbd")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
 		)
 	)
 	(gr_text "DISCRETE 15"

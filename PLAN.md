@@ -1088,6 +1088,11 @@ key `marks`):
 The bottom silkscreen repeats the name, board, revision, author and date in
 one line, mirrored, so the board can be identified from either side.
 
+The power amp's two screw terminals are labelled on the top side, on the
+side away from the wire entry: `+ SPK -` at J2 and `+ 36V -` at J3, with +
+over pin 1 (the speaker's hot side, and +36 V). Key `terminals` in
+`layout.py`. The bottom silkscreen already names each pin.
+
 Revisions are letters: REV A is the first board sent for fabrication, and
 the letter goes up whenever the copper, holes or outline change. `REV` is in
 `pcbgen.py` and `build.py` (schematic title block).

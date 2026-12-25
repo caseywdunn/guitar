@@ -101,6 +101,7 @@ POWERAMP = {
     'title': 'DISCRETE 15 POWER AMP',
     'board': 'POWER AMP',
     'marks': {'name': (50.5, 57.3), 'serial': (75.5, 57.3), 'checks': (8.0, 74.5)},
+    'terminals': {'J2': 'SPK', 'J3': '36V'},   # label, with + at pin 1 and - at pin 2
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
     'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks

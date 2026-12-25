@@ -517,8 +517,13 @@ if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[2] == 'silk':     # redo the labels on the routed board
         p = os.path.join(OUT, board_name + '.kicad_pcb')
         b = pcbnew.LoadBoard(p)
+        spec = {'preamp': layout.PREAMP, 'poweramp': layout.POWERAMP}[board_name]
+        if not any(d.GetLayer() == pcbnew.F_SilkS and getattr(d, 'GetText', lambda: '')() in spec.get('terminals', {}).values()
+                   for d in b.GetDrawings()):
+            pcbgen.terminal_labels(b, spec)       # boards routed before these labels existed
         pcbgen.tidy_silk(b)
         pcbnew.SaveBoard(p, b)
     else:
         main(board_name)
+    pcbgen.export_legend(board_name)      # from the finished board, so it shows the final labels
     fab(board_name)
