@@ -71,13 +71,18 @@ and small-room volume with a single-coil guitar:
 
 ```
 Guitar -> Stage 1 (JFET, clean, 4.3x)
+       -> [Insert A]
        -> GAIN pot, with BRIGHT switch
        -> Stage 2 (JFET, the overdrive stage, 15x)
-       -> [Insert A]
-       -> Tone stack (BASS, TREBLE; loses about 16 dB)
-       -> Recovery (BJT follower, then BJT gain stage)
        -> [Insert B]
+       -> Tone stack (BASS, TREBLE; loses about 16 dB)
+       -> [Insert C]
+       -> Recovery follower (BJT)
+       -> [Insert D]
+       -> Recovery gain stage (BJT)
+       -> [Insert E]
        -> MASTER pot
+       -> [Insert F]
        -> Power amp (seven transistors, Class AB, 22x)
        -> 2200 uF output capacitor -> [attenuator] -> 8 ohm speaker
 ```
@@ -157,7 +162,7 @@ Two trimmers set it up: RV5 for the midpoint and RV6 for the idle current
 | JFETs for the gain stages | High input impedance, and soft, asymmetric clipping that leans to second harmonic | JFETs vary widely, so each drain resistor is selected or trimmed |
 | Unbypassed source in stage 1, partly bypassed in stage 2 | Stage 1 stays clean and predictable; stage 2 gets its gain and its bass cut | Stage 1 gain is modest |
 | Gain pot between the stages | It controls drive into the clipping stage directly | Noise from stage 2 is not turned down with the gain |
-| Tone stack after the overdrive | The controls shape the distorted tone, and the stack's loss follows the stage that has signal to spare | Insert A allows the other order to be tried |
+| Tone stack after the overdrive | The controls shape the distorted tone, and the stack's loss follows the stage that has signal to spare | Insert B allows the other order to be tried |
 | Fender two-knob stack, unscaled | The classic scooped voicing with two knobs; values proven with a 22 k source | Needs a buffer after it (one extra transistor) |
 | 200 k tone pots, not 250 k | The board-mount pot range has no 250 k; simulated response is within 1.4 dB | A small shift from the Fender curve |
 | JFET stages on 12 V, recovery on 24 V | A J201 sets its own current, so a higher rail adds no swing to the JFET stages. The recovery stage is where headroom is needed | Two regulators |
@@ -176,8 +181,13 @@ build works. Each is a jumper or a header.
 
 | Hook | Where | What it is for |
 |---|---|---|
-| Insert A (JP4) | Between stage 2 and the tone stack | Clipping or filtering after the overdrive, or moving the tone stack |
-| Insert B (JP3) | Between the recovery stage and the master | A sag or compressor board, or an effects loop |
+| Insert A (JP7) | Between stage 1 and the gain control | Anything that should see the clean signal before the overdrive |
+| Insert B (JP4) | Between stage 2 and the tone stack | Clipping or filtering after the overdrive, or moving the tone stack |
+| Insert C (JP8) | Between the tone stack and the recovery stage | A different recovery or buffer circuit; needs a 1 M or higher input |
+| Insert D (JP9) | Between the two recovery transistors | A buffered point for filters or clipping; sits at 9.6 V DC |
+| Insert E (JP3) | Between the recovery stage and the master | A sag or compressor board, or an effects loop |
+| Insert F (JP10) | Power amp input | An add-on built on the power amp's patch area |
+| Insert G (JP11) | Power amp feedback leg to ground | Presence or a lower gain; opening it drops the gain to 1 |
 | Aux power (J10) | Preamp | 36 V, 24 V, 12 V and ground for add-on boards |
 | Sag (JP2, R37, C26) | Power amp supply | Remove the shunt for supply sag |
 | Current feedback (JP5, JP6, R38) | Power amp feedback | Softer speaker damping |
@@ -188,7 +198,7 @@ build works. Each is a jumper or a header.
 ## Construction
 
 - Two boards, [preamp](../kicad/render/preamp_3d.png) (150 x 70 mm) and
-  [power amp](../kicad/render/poweramp_3d.png) (125 x 95 mm), stand behind
+  [power amp](../kicad/render/poweramp_3d.png) (125 x 110 mm), stand behind
   the rear [amp panel](../amp_panel.svg). The pots and input jack are
   board-mounted on the preamp's front edge and hold it to the panel.
 - Power comes in on the panel through a DC jack, a fuse and a switch, with a

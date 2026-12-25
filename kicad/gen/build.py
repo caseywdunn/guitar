@@ -131,7 +131,9 @@ s.wire((34, 46), a)
 # gain pot and bright switch
 rv1 = s.part('RV1', POT, '500k log', 46, Y, simref='Rpa,Rpb')
 rv1.val_at, rv1.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
-s.wire(b, (46, 46), rv1.pin(1))
+_, ja, jb = jumper(s, 'JP7', 'Insert A', 43.5, 46)
+s.wire(b, ja)
+s.wire(jb, (46, 46), rv1.pin(1))
 s.wire(rv1.pin(3), (46, 53))
 s.power('GND', (46, 53))
 s.text('GAIN', (41.5, 52.3))
@@ -163,7 +165,7 @@ s.wire((72, 46), a)
 
 # tone stack
 TS = (84, 46)
-_, ja, jb = jumper(s, 'JP4', 'Insert A', 81.5, 46)
+_, ja, jb = jumper(s, 'JP4', 'Insert B', 81.5, 46)
 s.wire(b, ja)
 s.wire(jb, TS)
 _, a, b = two(s, C, '250p', 89, 40, horiz=True, simref='Ct')
@@ -195,7 +197,9 @@ s.power('GND', b)
 
 # recovery: Q3 follower
 _, a, b = two(s, C, '22n', 103, 45, horiz=True, simref='C3')
-s.wire(rv2.pin(2), a)
+_, ja, jb = jumper(s, 'JP8', 'Insert C', 99.5, 45)
+s.wire(rv2.pin(2), ja)
+s.wire(jb, a)
 q3 = s.part('Q3', 'Transistor_BJT:2N3904', '2N3904', 113, 45, simref='Q3')
 s.wire(b, q3.pin(2))
 _, a, b = two(s, R, '220k', 108, 41, simref='Rbb')
@@ -211,7 +215,8 @@ s.wire(M3, (108, 32), a)
 _, a, b = two(s, CP, '10u', 120, 39, simref='Cbs')
 s.wire((108, 32), (120, 32), a)
 E3 = (114, 49)
-s.wire(b, (120, 49), E3)
+s.wire(b, (120, 49), (119.5, 49))
+s.wire((119.5, 49), E3)
 s.wire(q3.pin(3), (114, 36))
 s.power('+24V', (114, 36))
 _, a, b = two(s, R, '10k', 114, 53, simref='Re3')
@@ -220,7 +225,7 @@ s.power('GND', b)
 
 # recovery: Q4 gain stage
 _, a, b = two(s, C, '1u', 125, 49, horiz=True, simref='C4')
-s.wire((120, 49), a)
+jumper(s, 'JP9', 'Insert D', 121.5, 49)    # its ends land on the wire's end and on C4
 q4 = s.part('Q4', 'Transistor_BJT:2N3904', '2N3904', 136, 49, simref='Q4')
 s.wire(b, q4.pin(2))
 _, a, b = two(s, R, '220k', 131, 43, simref='Rb4a')
@@ -249,7 +254,7 @@ s.wire((137, 45), a)
 # master volume
 rv4 = s.part('RV4', POT, '100k log', 150, 49, simref='Rma,Rmb')
 rv4.val_at, rv4.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
-_, ja, jb = jumper(s, 'JP3', 'Insert B', 148, 45)
+_, ja, jb = jumper(s, 'JP3', 'Insert E', 148, 45)
 s.wire(b, ja)
 s.wire(jb, (150, 45), rv4.pin(1))
 s.wire(rv4.pin(3), (150, 52))
@@ -287,8 +292,8 @@ s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: 
        'board hangs from the panel by their nuts. SW1 is on the panel, on two wires.\n'
        'JP1 connects a 56k load in place of the power amp input: fit its shunt only when\n'
        'the power amp is not connected.\n'
-       'JP3 and JP4 are insert points: shunt fitted for normal use, or removed with an\n'
-       'add-on circuit wired across the two pins. J10 powers add-ons (20 mA at most\n'
+       'JP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\n'
+       'with an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\n'
        'from the 24 V and 12 V rails together).',
        (12, 78.5))
 
@@ -341,13 +346,14 @@ for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('+12V', 75), ('GND',
     s.power(rail, (x, py))
 s.text('Supply: 36 V in, 24 V and 12 V regulators', (12, 84), 1.8)
 # a ground pin beside each insert point, for the add-on circuit's ground
-for n, (ref, x) in enumerate((('J12', 24), ('J13', 34))):
+for n, (ref, x) in enumerate((('J12', 24), ('J13', 34), ('J14', 44), ('J15', 54), ('J16', 64))):
     j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', x, 30)
     j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 1.6, None)
     px, py = j.pin(1)
     s.wire((px, py), (px - 2, py), (px - 2, py + 2))
     s.power('GND', (px - 2, py + 2))
-s.text('Insert grounds: J12 is beside JP4 (insert A), J13 beside JP3 (insert B)', (12, 26))
+s.text('Insert grounds: J14 is beside JP7 (insert A), J12 beside JP4 (B), J15 beside JP8 (C),\n'
+       'J16 beside JP9 (D), J13 beside JP3 (E)', (12, 25))
 
 # surface-mount alternates for the JFETs, on the bottom of the board and
 # joined to the through-hole positions by net labels: fit one or the other
@@ -377,11 +383,12 @@ Y = 50
 
 j = s.part('J6', 'Connector_Generic:Conn_01x02', 'From preamp', 6, Y, rot=180)
 j.ref_at, j.val_at = (0, -3.0, None), (0, 2.6, None)
-_, a, b = two(s, C, '1u', 16, Y, horiz=True, simref='Cin')
+_, a, b = two(s, C, '1u', 19.5, Y, horiz=True, simref='Cin')
 # rework position: series link and unfitted shunt, an RF filter if one is needed
 _, ra, rb = two(s, R, 'link', 12.5, Y, horiz=True, ref='R40')
 s.wire(j.pin(1), ra)
-s.wire(rb, a)
+_, ja, jb = jumper(s, 'JP10', 'Insert F', 16, Y)
+assert ja == rb and jb == a, (ja, rb, jb, a)
 _, ca, cb = two(s, C, 'n.f.', 14, 53, ref='C27')
 s.wire((14, Y), ca)
 s.power('GND', cb)
@@ -414,13 +421,16 @@ E1 = (33, 40)
 s.wire(q5.pin(1), E1)
 _, a, b = two(s, R, '220', 37.5, 40, horiz=True, simref='Rg')
 s.wire(E1, a)
-_, ca, cb = two(s, CP, '220u', 42, 43, simref='Cg')
-s.wire(b, (42, 40), ca)
-jp, ja, jb = jumper(s, 'JP5', 'FB gnd', 42, 46.5, vertical=True)
-jp.ref_at, jp.val_at = (1.0, -0.5, 'left'), (1.0, 0.4, 'left')
+jp, ja, jb = jumper(s, 'JP11', 'Insert G', 42, 42, vertical=True)
+jp.ref_at, jp.val_at = (2.6, -0.9, 'left'), (2.6, 0.0, 'left')
+s.wire(b, ja)
+_, ca, cb = two(s, CP, '220u', 42, 45.5, simref='Cg')
+assert jb == ca, (jb, ca)
+jp, ja, jb = jumper(s, 'JP5', 'FB gnd', 42, 49, vertical=True)
+jp.ref_at, jp.val_at = (2.6, -0.9, 'left'), (2.6, 0.0, 'left')
 assert ja == cb, (ja, cb)
 s.power('GND', jb)
-jp, ja, jb = jumper(s, 'JP6', 'FB current', 40, 44.5, fitted=False)
+jp, ja, jb = jumper(s, 'JP6', 'FB current', 40, 47, fitted=False)
 jp.ref_at, jp.val_at = (-0.8, 1.2, 'right'), (-0.8, 2.1, 'right')
 assert jb == cb, (jb, cb)
 s.label('SPK_RTN', ja, rot=180, justify='right bottom')
@@ -607,6 +617,17 @@ s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply.
 s.text('J7, F1, SW2 and H1 are on the panel and wired to J3.\n'
        'D1 blows the fuse if the supply is reversed.', (110, 40))
 
+# a ground pin beside each insert point
+for ref, y in (('J17', 60), ('J18', 65)):
+    j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', 17, y)
+    j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 1.6, None)
+    px, py = j.pin(1)
+    s.wire((px, py), (px - 2, py), (px - 2, py + 2))
+    s.power('GND', (px - 2, py + 2))
+s.text('Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\n'
+       'JP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.',
+       (12, 71.5))
+
 # power light: the resistor is on the board, the LED is on the panel on two wires
 s.power('+36V', (112, 80))
 _, a, b = two(s, R, '15k', 118, 82, horiz=True, ref='R39')
@@ -712,10 +733,30 @@ OTHER = {
             'ground (normal)', '', ''),
     'JP6': (HDR2, 'Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker '
             'return (current feedback); move the shunt here from JP5', '', ''),
-    'J12': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+    'JP10': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point at the '
+             'power amp input, before the input capacitor', '', ''),
+    'JP11': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point in the '
+             'feedback leg to ground, between the 220 ohm resistor and its capacitor', '', ''),
+    'J17': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert F', '', ''),
+    'J18': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert G', '', ''),
+    'JP7': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between '
+            'stage 1 and the gain control', '', ''),
+    'JP8': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between '
+            'the tone stack and the recovery stage', '', ''),
+    'JP9': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between '
+            'Q3 and Q4 (9.6 V DC on both pins)', '', ''),
+    'J14': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
             'Pin header, 1 way, 2.54 mm: ground for a circuit on insert A', '', ''),
-    'J13': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+    'J15': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert C', '', ''),
+    'J16': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert D', '', ''),
+    'J12': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
             'Pin header, 1 way, 2.54 mm: ground for a circuit on insert B', '', ''),
+    'J13': ('Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical',
+            'Pin header, 1 way, 2.54 mm: ground for a circuit on insert E', '', ''),
     'J10': ('Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
             'Pin header, 4 way, 2.54 mm: 36 V, 24 V, 12 V, ground for add-on circuits', '', ''),
     'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',

@@ -48,6 +48,8 @@ PREAMP = {
     'name': 'preamp',
     'title': 'GUITAR AMP PREAMP',
     'label_at': (75, 67.3),       # centre of the label, in free copper
+    'patch': [(31, 4, 30.0, 55.5)],
+    'patch_rails': [{0: 'GND', 1: 'GND', 29: '+12V', 30: '+24V'}],   # column: net
     'size': (PRE_W, PRE_D),
     'fixed': [
         ('RV4', pre_x('RV4'), POT_FACE_TO_PINS, 0),
@@ -57,6 +59,8 @@ PREAMP = {
         ('J1', pre_x('J1') - JACK_AXIS_OFFSET, JACK_FACE_TO_ORIGIN, 90),
         # wire pads to the power amp, on the edge that faces it; LINK_Y is shared
         ('J4', 3.5, LINK_Y['signal'], 270), ('J5', 3.5, LINK_Y['power'], 270),
+        # insert E and its ground pin, in the gap between the recovery stage and the regulators
+        ('JP9', 43.7, 38.0, 0), ('J16', 43.7, 45.5, 0),
     ],
     # rear corners rest on the laser-cut ribs; the pots and jack hold the front
     'holes': [(3.5, PRE_D - 3.5), (PRE_W - 3.5, PRE_D - 3.5)],
@@ -67,9 +71,9 @@ PREAMP = {
         (7, 10, 35, ['JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
                      'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
         # tone stack
-        (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13']),
+        (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13', 'JP8', 'J15']),
         # bright switch pads and capacitor, then stage 2
-        (82, 10, 40, ['SW1', 'C2', 'C1', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'TP4', 'C3', 'C4']),
+        (82, 10, 40, ['SW1', 'C2', 'C1', 'JP7', 'J14', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'TP4', 'C3', 'C4']),
         # stage 1, behind the input jack
         (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
         # supply regulators, along the back
@@ -78,12 +82,12 @@ PREAMP = {
 }
 
 # ---- power amp board ---------------------------------------------------
-PA_W, PA_D = 125.0, 95.0
+PA_W, PA_D = 125.0, 110.0
 PA_PX0 = 142.0                # panel position of the board's x = 0 edge
 # Heatsinks: two Fischer SK 129 38,1 STS (42 x 25 mm, 38.1 mm tall, 6.5 K/W), one per
 # output transistor. The transistor bolts to the centre web; these are the web centres.
 HS = 'Heatsink:Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm'
-HS_A, HS_B, HS_Y = 54.5, 97.5, 71.5
+HS_A, HS_B, HS_Y = 50.5, 99.0, 79.0
 HS_WEB, HS_PAD = 1.11, 0.2                     # half web thickness; insulating pad
 TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
@@ -93,8 +97,10 @@ POWERAMP = {
     'title': 'GUITAR AMP POWER AMP',
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
-    'patch': [(32, 3, 36.0, 87.0),     # along the back edge, behind the heatsinks
-              (7, 5, 3.5, 61.0)],      # on the side, between the capacitors and the terminals
+    'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks
+              (7, 5, 3.5, 61.0)],          # on the side, between the capacitors and the terminals
+    # column: net. Square holes tied to ground and the supply, labelled on both sides
+    'patch_rails': [{0: 'GND', 1: 'GND', 30: '+36V', 31: 'VCC'}, {0: 'GND', 6: 'VCC'}],
     # board-only parts: (footprint, reference, x, y, rotation)
     'extras': [(HS, 'HS1', HS_A, HS_Y, 0), (HS, 'HS2', HS_B, HS_Y, 0)],
     'size': (PA_W, PA_D),
@@ -110,7 +116,11 @@ POWERAMP = {
         ('R37', 66, 48, 0),          # sag resistor
         ('C26', 7.3, 48.5, 0),       # sag reservoir, behind C24
         ('JP2', 72, 37.5, 90), ('TP27', 67, 37.5, 0),
-        ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),   # feedback return selector
+        ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),
+        # insert G in the feedback leg, and its ground pin
+        ('JP11', 54.3, 32.5, 90), ('J18', 55.5, 37.0, 0),
+        # insert F at the input, beside the IN and GND test points, and its ground pin
+        ('JP10', 114.5, 34.5, 90), ('J17', 116.0, 38.8, 0),   # feedback return selector
         ('C23', 23.5, 61, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
         ('R39', 33.5, 11.5, 270), ('J11', 28.5, 36, 0),   # power light resistor and wire pads
         # wire pads to the preamp, on the edge that faces it

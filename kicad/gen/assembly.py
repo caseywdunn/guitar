@@ -40,6 +40,13 @@ class Mesh:
         f = [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
         self._add(p, f, color)
 
+    def prism(self, a, b, color):
+        """Convex outline a (3D points) joined to its copy b."""
+        n = len(a)
+        f = [tuple(range(n)), tuple(range(n, 2 * n))]
+        f += [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        self._add(list(a) + list(b), f, color)
+
     def cyl(self, axis, start, length, d, color, n=28):
         """Cylinder of diameter d from `start` along axis 'x', 'y' or 'z'."""
         r = d / 2.0
@@ -147,13 +154,14 @@ def hardware(tmp):
             m.cyl('z', (sx, sz, 0), 1.8, 8.0, BLACK)
     # board support ribs (brackets.svg), drawn as stepped blocks
     for name, board, px, depth, screws in L.RIBS:
-        x0, x1, n = px - L.RIB_T / 2, px + L.RIB_T / 2, 14
+        x0, x1 = px - L.RIB_T / 2, px + L.RIB_T / 2
         depth += L.RIB_OVER
-        for i in range(n):
-            u0, u1 = depth * i / n, depth * (i + 1) / n
-            low = L.RIB_FRONT + (L.RIB_REAR - L.RIB_FRONT) * (u0 + u1) / 2 / depth
-            land = any(abs((u0 + u1) / 2 - s) <= L.RIB_LAND for s in screws)
-            m.box((x0, L.BOARD_Z - low, -T - u1), (x1, L.BOARD_Z - (0 if land else L.RIB_DROP), -T - u0), PLY)
+        body = [(0, L.RIB_DROP), (depth, L.RIB_DROP), (depth, L.RIB_REAR), (0, L.RIB_FRONT)]
+        m.prism([(x0, L.BOARD_Z - v, -T - u) for u, v in body],
+                [(x1, L.BOARD_Z - v, -T - u) for u, v in body], PLY)
+        for sc in screws:                                  # lands the board rests on
+            m.box((x0, L.BOARD_Z - L.RIB_DROP, -T - min(sc + L.RIB_LAND, depth)),
+                  (x1, L.BOARD_Z, -T - max(sc - L.RIB_LAND, 0)), PLY)
         for v0, v1 in L.RIB_TABS:
             m.box((x0, L.BOARD_Z - v1, -T), (x1, L.BOARD_Z - v0, 0.0), PLY)
         m.cyl('z', (px, L.BOARD_Z - L.RIB_SCREW, 0), 1.8, 5.5, STEEL)
@@ -212,6 +220,54 @@ def assembly(tmp, board_rot, board_sign, extra=()):
     return path
 
 
+def stand(tmp):
+    """The two bench test stand feet (test_stand.svg), as stepped blocks."""
+    import teststand as S
+    T, half = L.PANEL_T, L.PANEL_H / 2
+    base = -half - S.LIFT
+    m = Mesh()
+    for sx in (-L.SCREW_DX, L.SCREW_DX):
+        x0, x1 = sx - 1.5, sx + 1.5
+
+        def blk(u0, u1, v0, v1):
+            m.box((x0, v0, -T - u1), (x1, v1, -T - u0), PLY)
+        blk(0, S.HEEL, base, base + 18)                       # rail along the bench
+        blk(-T - S.TOE, 0, base, -half - 1.0)                 # toe and the ledge under the panel
+        blk(0, 24, base + 18, half)                           # post against the panel
+        brace = [(24, base + 18), (75, base + 18), (24, 5)]
+        m.prism([(x0, v, -T - u) for u, v in brace], [(x1, v, -T - u) for u, v in brace], PLY)
+    vb = -L.SCREW_DY / 2                                      # front brace, flat behind the panel
+    m.box((-L.SCREW_DX + 1.5, vb - 1.5, -T - S.BRACE_D), (L.SCREW_DX - 1.5, vb + 1.5, -T), PLY)
+    m.box((-L.SCREW_DX - 1.5, vb - 1.5, -T - S.BRACE_TAB[1]), (L.SCREW_DX + 1.5, vb + 1.5, -T - S.BRACE_TAB[0]), PLY)
+    m.box((-S.RAIL_L / 2, base, -T - S.RAIL_U - 1.5), (S.RAIL_L / 2, base + 18, -T - S.RAIL_U + 1.5), PLY)
+    return m.write(os.path.join(tmp, 'stand.wrl'))
+
+
+def stand_only(tmp):
+    """The stand alone. KiCad needs a board to render, so one is hidden inside the cross rail."""
+    import teststand as S
+    b = pcbnew.NewBoard(os.path.join(tmp, 'stand.kicad_pcb'))
+    b.GetDesignSettings().SetBoardThickness(mm(1.6))
+    cx, cy = 200.0, 120.0
+    base = -L.PANEL_H / 2 - S.LIFT
+    r = pcbnew.PCB_SHAPE(b)
+    r.SetShape(pcbnew.SHAPE_T_RECT)
+    r.SetStart(pcbnew.VECTOR2I(mm(cx - 150), mm(cy - base - 16)))
+    r.SetEnd(pcbnew.VECTOR2I(mm(cx + 150), mm(cy - base - 2)))
+    r.SetLayer(pcbnew.Edge_Cuts)
+    r.SetWidth(mm(0.1))
+    b.Add(r)
+    fp = pcbnew.FOOTPRINT(b)
+    fp.SetReference('STAND')
+    fp.Reference().SetVisible(False)
+    fp.SetPosition(pcbnew.VECTOR2I(mm(cx), mm(cy)))
+    add_model(fp, stand(tmp), offset=(0, 0, L.PANEL_T + S.RAIL_U - 0.8))
+    b.Add(fp)
+    path = os.path.join(tmp, 'stand.kicad_pcb')
+    pcbnew.SaveBoard(path, b)
+    return path
+
+
 def render(pcb, out, rotate, zoom=1.0, side='top'):
     subprocess.run(['kicad-cli', 'pcb', 'render', '--side', side, '--rotate', rotate,
                     '--perspective', '--zoom', str(zoom), '--background', 'opaque',
@@ -228,3 +284,8 @@ if __name__ == '__main__':
     pcb = assembly(tmp, rot, 1)
     render(pcb, os.path.join(REND, 'assembly_front.png'), '-25,0,20', 0.9)
     render(pcb, os.path.join(REND, 'assembly_rear.png'), os.environ.get('REAR', '40,0,-25'), 0.8, side='bottom')
+    # bench test stand: the feet alone, then holding the panel
+    render(stand_only(tmp), os.path.join(REND, 'test_stand_3d.png'), '20,210,0', 0.85)
+    pcb = assembly(tmp, rot, 1, extra=[(stand(tmp), (0, 0, 0))])
+    render(pcb, os.path.join(REND, 'test_stand_panel_rear.png'), '20,210,0', 0.75)
+    render(pcb, os.path.join(REND, 'test_stand_panel_front.png'), os.environ.get('FRONT', '20,30,0'), 0.75)

@@ -701,12 +701,34 @@ current (2.2 A peaks): use one rated 3 A.
 **Insert points (preamp).** Each is a two-pin header in series with the
 signal, with a shunt fitted for normal use:
 
-- JP4, "Insert A": between stage 2's coupling capacitor and the tone stack
-  (after the overdrive, before the EQ). Source impedance about 22 k.
-- JP3, "Insert B": between the recovery stage and the master volume (after
-  the EQ, before the volume control). Source impedance about 10 k.
-- The preamp-to-power-amp wires (J4 to J6) are a third insert, after the
-  master volume.
+Lettered in signal order (relettered 25 December 2026; the reference
+numbers did not change). Each has a ground pin beside it:
+
+| Insert | Header | Ground | Where | Signal there |
+|---|---|---|---|---|
+| A | JP7 | J14 | Preamp: stage 1's coupling capacitor to the gain control | About 15 k source, 0 V DC |
+| B | JP4 | J12 | Preamp: stage 2's coupling capacitor to the tone stack | About 22 k source, 0 V DC |
+| C | JP8 | J15 | Preamp: tone stack output to the recovery stage's input capacitor | High source impedance, 0 V DC |
+| D | JP9 | J16 | Preamp: Q3's emitter to the capacitor into Q4 | Low source impedance, 9.6 V DC |
+| E | JP3 | J13 | Preamp: recovery stage to the master volume | About 10 k source, 0 V DC |
+| F | JP10 | J17 | Power amp: input, before the input capacitor | The master volume's output, 0 V DC |
+| G | JP11 | J18 | Power amp: feedback leg to ground, between the 220 ohm resistor and its 220 uF capacitor | Sets the gain; about 16 V DC (my estimate from the 15 V base bias) |
+
+- Insert C: the tone stack's output impedance is my estimate at tens to
+  hundreds of kilohms depending on the controls, so an add-on there needs
+  an input of 1 M or more.
+- Insert D: an add-on needs its own input capacitor; its output goes into
+  the existing capacitor C10.
+- Insert F: the preamp-to-power-amp wires (J4 to J6) reach the same
+  point, but F is a header beside the power amp's patch areas.
+- Insert G: the closed-loop gain is 1 + 4.7k / (impedance of this leg).
+  With the shunt out and nothing fitted the gain falls to 1 and the DC
+  conditions do not move, so it is safe to open. An impedance added in
+  series lowers the gain; a resistor with a capacitor across it lowers
+  the gain at low frequencies only, which acts as a presence control.
+  It cannot raise the gain above 22. Not simulated with an add-on.
+- The feedback resistor itself is not broken out: opening that path
+  removes the DC feedback and the output goes to a rail.
 - J10, "Aux power": +36 V, +24 V, +12 V and ground for add-on circuits. The
   24 V and 12 V rails can spare about 20 mA together before the 220 ohm
   dropper starves the 24 V regulator.
@@ -834,11 +856,11 @@ fabrication files. The same command gives the same board every time.
 
 | Item | Value |
 |---|---|
-| Board | 125 x 95 mm, two layers, 1.6 mm, 1 oz |
+| Board | 125 x 110 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
-| Vias | 27, 1.2 mm pad, 0.6 mm hole |
-| Trace length | 1422 mm on the bottom, 309 mm on top |
+| Vias | 33, 1.2 mm pad, 0.6 mm hole |
+| Trace length | 1712 mm on the bottom, 414 mm on top |
 | Ground | Zones on both layers, joined at every ground pad; thermal spokes |
 | Patch area | 32 x 3 holes along the back edge and 7 x 5 on the side, 2.54 mm pitch |
 | Files | `kicad/poweramp.kicad_pcb` (upload this to OSH Park), Gerbers and drill files in `kicad/fab/poweramp.zip` |
@@ -1017,13 +1039,26 @@ to the board by their two pins.
 - The taller SK 129 50,8 STS has the same footprint and would lower the
   rise, with under 2 mm to spare through the panel opening.
 
-The board grew from 125 x 80 to 125 x 95 mm to take them:
+The board grew from 125 x 80 to 125 x 110 mm to take them (95 mm at first,
+then 110 mm to open up the spacing). It cannot grow wider: the two boards
+and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
+
+- Heatsink spacing: 8 mm from the emitter resistors R31 and R32, 11.7 mm
+  from the sag resistor R37, 5.9 mm between the two heatsinks, 3.4 mm from
+  J3, 8.8 mm from the back patch area and 4.7 mm from the board edge.
+- In the cabinet the back of the board is 8 mm behind the speaker magnet
+  and the heatsink tops are 34 mm below it, from the block model.
 
 - C24 (2200 uF) moved to the front corner, just behind the light and earth
   stud; C26 (sag reservoir) sits behind it. Both are away from the
   heatsinks and the sag resistor.
 - Patch areas: 32 x 3 holes along the back edge behind the heatsinks, and
   7 x 5 on the side between the capacitors and the terminals. 131 holes.
+- Rail holes: in each patch area some columns are square pads tied to a
+  rail and labelled on both sides. Back area: two columns of GND, one of
+  +36V (before the sag resistor) and one of VCC (after it). Side area: one
+  column of GND and one of VCC. Preamp area (31 x 4, 124 holes, along the back
+  of the board): two columns of GND, one of +12V and one of +24V. The router connects them like any other pad.
 - J2 and J3 stay together at the back edge.
 - The heatsinks and their hardware are not in `kicad/bom.csv`: 2 heatsinks,
   3 insulating pads, 2 bushes, 2 M3 x 12 screws with nuts.
@@ -1036,9 +1071,21 @@ screws through the panel's own corner mounting holes into captive nuts.
 The panel stands upright 15 mm above the bench with the boards level
 behind it; the feet are outside the boards and low at the back, so both
 board faces, the sides and the back edge stay open. Nothing on the panel
-changes. 4 M4 x 12 screws, 4 M4 nuts. Not built; the slot fit needs the
-same test cut as the ribs.
+changes. A cross rail drops into half-depth slots at the back of the feet,
+130 mm behind the panel, and holds them square and 310 mm apart. The
+screw slots are open on both faces of the sheet, so sideways the feet
+are held to the panel only by the clamped screws; the rail is what stops
+them folding over. A front brace lies flat behind the bottom of the panel,
+34 mm deep, with a tab through each foot and a T-slot for the panel's
+bottom centre screw. That slot's walls are either side of the screw, so
+the panel cannot move sideways on the stand. Fit the brace between the
+feet first, then the rail. 5 M4 x 12 screws, 5 M4 nuts. Not built; the slot fit needs the
+same test cut as the ribs. Renders from `kicad/gen/assembly.py`:
+`kicad/render/test_stand_3d.png` (feet alone),
+`test_stand_panel_rear.png` and `test_stand_panel_front.png` (holding
+the panel).
 
-Both boards rerouted with no connection missing: power amp 1422 mm on the
-bottom, 309 mm on top, 27 vias; preamp 1389 mm, 136 mm, 17 vias. The design
+Both boards rerouted with no connection missing: power amp 1712 mm on the
+bottom, 414 mm on top, 33 vias (27 nets); preamp 1407 mm, 182 mm, 17 vias
+(38 nets), with the added inserts. The design
 rule check shows no clearance, short, hole or unconnected errors.

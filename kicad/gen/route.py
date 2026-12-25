@@ -233,6 +233,53 @@ def stranded(path):
     return out
 
 
+def add_patch(board, k_patch, cols, rows, x0, y0, rails=None):
+    """Spare plated holes on a 2.54 mm grid. rails maps a column to a net: those
+    holes are square, tied to that net and labelled on both sides."""
+    rails = rails or {}
+    netinfo = board.GetNetInfo()
+    fp = pcbnew.FOOTPRINT(board)
+    fp.SetReference('PATCH%d' % (k_patch + 1))
+    fp.SetValue('patch area')
+    fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+    fp.SetPosition(pcbnew.VECTOR2I(mm(OX + x0), mm(OY + y0)))
+    fp.Reference().SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + (cols - 1) * 1.27), mm(OY + y0 - 2.0)))
+    fp.Reference().SetText('PATCH')
+    fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
+    fp.Reference().SetTextThickness(mm(0.15))
+    fp.Value().SetVisible(False)
+    k = 0
+    for r in range(rows):
+        for c in range(cols):
+            k += 1
+            pad = pcbnew.PAD(fp)
+            pad.SetNumber(str(k))
+            pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
+            pad.SetShape(pcbnew.F_Cu, pcbnew.PAD_SHAPE_RECT if c in rails else pcbnew.PAD_SHAPE_CIRCLE)
+            pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(1.8), mm(1.8)))
+            pad.SetDrillSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+            pad.SetLayerSet(pad.PTHMask())
+            pad.SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + c * 2.54), mm(OY + y0 + r * 2.54)))
+            if c in rails:
+                pad.SetNet(netinfo.GetNetItem(rails[c]))
+            fp.Add(pad)
+    for c, net in rails.items():                   # rail names, reading up the board, on both sides
+        for layer in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            t = pcbnew.PCB_TEXT(fp)
+            t.SetText(net.lstrip('/'))
+            t.SetLayer(layer)
+            t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+            t.SetTextThickness(mm(0.13))
+            t.SetTextAngle(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
+            t.SetMirrored(layer == pcbnew.B_SilkS)
+            t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT if layer == pcbnew.B_SilkS else pcbnew.GR_TEXT_H_ALIGN_LEFT)
+            t.SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + c * 2.54), mm(OY + y0 - 1.5)))
+            fp.Add(t)
+    board.Add(fp)
+    print('patch area: %d x %d holes at x %.1f, y %.1f%s' % (
+        cols, rows, x0, y0, ', rails ' + ', '.join(sorted(set(rails.values()))) if rails else ''))
+
+
 def main(name):
     # start from a fresh placement, so that a rerun never builds on old tracks
     spec = {'preamp': layout.PREAMP, 'poweramp': layout.POWERAMP}[name]
@@ -242,6 +289,9 @@ def main(name):
     box = board.GetBoardEdgesBoundingBox()
     w, h = round(to_mm(box.GetWidth()), 1), round(to_mm(box.GetHeight()), 1)
     grid = Grid(w, h)
+    rails = spec.get('patch_rails', [])
+    for k_patch, (pc, pr, pxx, pyy) in enumerate(spec.get('patch', [])):
+        add_patch(board, k_patch, pc, pr, pxx, pyy, rails[k_patch] if k_patch < len(rails) else None)
 
     ids, pads_of, centre, on = {}, {}, {}, {}
     lx, ly = spec['label_at']                     # the board title on the bottom silkscreen
@@ -272,6 +322,8 @@ def main(name):
             if drill > 0:
                 grid.hole(x, y, drill)
             layers = tuple(l for l in (B, F) if pad.IsOnLayer(LAYER[l]))
+            if not n and ref.startswith('PATCH'):  # blocked as a whole below
+                continue
             if not n:                              # mounting holes and unused pads
                 grid.disc((B, F), x, y, max(SCREW_R, to_mm(pad.GetBoundingBox().GetWidth()) / 2), -1)
                 continue
@@ -284,9 +336,12 @@ def main(name):
             on[(n, cell)] = layers
             centre[(n, cell)] = (x, y)
 
-    if 'patch' in spec:                            # a fixed patch area: keep tracks out of it
-        for pc, pr, pxx, pyy in spec['patch']:
-            grid.rect((B, F), pxx - 0.9, pyy - 0.9, pxx + (pc - 1) * 2.54 + 0.9, pyy + (pr - 1) * 2.54 + 0.9, -1)
+    for k_patch, (pc, pr, pxx, pyy) in enumerate(spec.get('patch', [])):
+        # keep tracks out of the spare holes; rail columns stay open so they can be reached
+        rl = rails[k_patch] if k_patch < len(rails) else {}
+        for c in range(pc):
+            if c not in rl:
+                grid.rect((B, F), pxx + c * 2.54 - 0.9, pyy - 0.9, pxx + c * 2.54 + 0.9, pyy + (pr - 1) * 2.54 + 0.9, -1)
 
     nets = {n: (ids[n], 'pwr' if n in POWER else 'sig', pads_of[n])
             for n in pads_of if n != 'GND' and len(pads_of[n]) > 1}
@@ -355,8 +410,8 @@ def main(name):
     for x0, y0, x1, y1 in court + access + [tuple(v for p in z for v in p) for z in NOTES.get(name, [])]:
         free[max(0, int((y0 - 1) / G)):int((y1 + 1) / G) + 1, max(0, int((x0 - 1) / G)):int((x1 + 1) / G) + 1] = False
     step = int(round(2.54 / G))                    # 2.54 mm is not a whole number of cells: 10 cells = 2.5 mm
-    fixed_patch = list(spec.get('patch', []))
-    placed = fixed_patch.pop(0) if fixed_patch else None
+    fixed_patch_all = spec.get('patch', [])
+    placed = fixed_patch_all[0] if fixed_patch_all else None
     for cols, rows in ([] if placed else PATCH):
         for j in range(8, grid.ny - 8, 2):
             for i in range(8, grid.nx - 8, 2):
@@ -371,33 +426,8 @@ def main(name):
                 break
         if placed:
             break
-    for k_patch, placed in enumerate(([placed] if placed else []) + fixed_patch):
-        cols, rows, x0, y0 = placed
-        fp = pcbnew.FOOTPRINT(board)
-        fp.SetReference('PATCH%d' % (k_patch + 1))
-        fp.SetValue('patch area')
-        fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
-        fp.SetPosition(pcbnew.VECTOR2I(mm(OX + x0), mm(OY + y0)))
-        fp.Reference().SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + (cols - 1) * 1.27), mm(OY + y0 - 2.0)))
-        fp.Reference().SetText('PATCH')
-        fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.9), mm(0.9)))
-        fp.Reference().SetTextThickness(mm(0.15))
-        fp.Value().SetVisible(False)
-        k = 0
-        for r in range(rows):
-            for c in range(cols):
-                k += 1
-                pad = pcbnew.PAD(fp)
-                pad.SetNumber(str(k))
-                pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH)
-                pad.SetShape(pcbnew.F_Cu, pcbnew.PAD_SHAPE_CIRCLE)
-                pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(1.8), mm(1.8)))
-                pad.SetDrillSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
-                pad.SetLayerSet(pad.PTHMask())
-                pad.SetPosition(pcbnew.VECTOR2I(mm(OX + x0 + c * 2.54), mm(OY + y0 + r * 2.54)))
-                fp.Add(pad)
-        board.Add(fp)
-        print('patch area: %d x %d holes at x %.1f, y %.1f' % (cols, rows, x0, y0))
+    if placed and not fixed_patch_all:
+        add_patch(board, 0, *placed)
     if not placed:
         print('patch area: no free space found')
 

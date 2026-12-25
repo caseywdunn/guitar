@@ -42,7 +42,7 @@ Bill of materials for both boards: [kicad/bom.csv](kicad/bom.csv).
   [from the front](kicad/render/cabinet_exploded_front.png).
 - Amp panel: [cut file](amp_panel.svg), [preview](kicad/render/amp_panel.png).
 - Board supports: [cut file](brackets.svg), [preview](kicad/render/brackets.png). Four laser-cut ribs that hold the boards to the panel.
-- Bench test stand: [cut file](test_stand.svg), [preview](kicad/render/test_stand.png). Two feet that hold the panel upright on the bench.
+- Bench test stand: [cut file](test_stand.svg), [preview](kicad/render/test_stand.png). Two feet that hold the panel upright on the bench. Renders: [feet alone](kicad/render/test_stand_3d.png), [with the panel, from behind](kicad/render/test_stand_panel_rear.png), [from the front](kicad/render/test_stand_panel_front.png).
 - Speaker attenuator: [drawing](attenuator.svg), [preview](kicad/render/attenuator.png),
   [netlist](sim/attenuator/attenuator.cir).
 - Cabinet: [cut file](cabinet.svg).

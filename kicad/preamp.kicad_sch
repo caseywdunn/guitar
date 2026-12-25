@@ -3656,10 +3656,10 @@
 		(uuid "85d7bbd6-85cd-5adf-9809-1f365fab896d")
 	)
 	(junction
-		(at 304.8 154.94)
+		(at 303.53 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9892b6b3-81c3-55c6-a834-363832f5fcc3")
+		(uuid "ef3e91bf-3bfb-5765-bd6a-8560e44d0330")
 	)
 	(junction
 		(at 332.74 154.94)
@@ -3792,14 +3792,14 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 147.32)
+			(xy 115.57 147.32)
 			(xy 116.84 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f965a9a6-0bee-58e0-955f-b5300548bc56")
+		(uuid "456c0564-1067-5a5d-a3a8-db30bd596553")
 	)
 	(wire
 		(pts
@@ -4200,13 +4200,13 @@
 	(wire
 		(pts
 			(xy 245.11 144.78)
-			(xy 257.81 144.78)
+			(xy 247.65 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "654cc826-e347-53c1-af0c-a647e8eb68d6")
+		(uuid "185c04dd-76eb-5ba1-b576-38604a03eb92")
 	)
 	(wire
 		(pts
@@ -4310,13 +4310,24 @@
 	(wire
 		(pts
 			(xy 304.8 154.94)
+			(xy 303.53 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3e5c94f-bef4-59ea-b32a-d09cd6446672")
+	)
+	(wire
+		(pts
+			(xy 303.53 154.94)
 			(xy 289.56 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "83673c98-9594-515c-b640-16a7bb5f8e20")
+		(uuid "30424ee6-4311-5eb3-844b-1bdb32c9e3fc")
 	)
 	(wire
 		(pts
@@ -4327,7 +4338,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "25fe5ebe-0ea8-5a83-b72a-cd8218e2ae6b")
+		(uuid "4a93e40d-0a80-5f21-8e23-b2af361ec849")
 	)
 	(wire
 		(pts
@@ -4338,18 +4349,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9452c0a-eb15-5673-8f2c-a9aa1509f4af")
-	)
-	(wire
-		(pts
-			(xy 304.8 154.94)
-			(xy 313.69 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "682629aa-8295-506d-9f39-23368ca93206")
+		(uuid "7b0a29f5-e26c-5fd5-bf2e-ba8ec8ee0731")
 	)
 	(wire
 		(pts
@@ -5156,6 +5156,72 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 106.68)
+			(xy 101.6 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ba50e78-40cd-5161-99e8-0da51833e7aa")
+	)
+	(wire
+		(pts
+			(xy 101.6 106.68)
+			(xy 101.6 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef84fed0-9eaf-5d8b-a804-7b699a76e889")
+	)
+	(wire
+		(pts
+			(xy 132.08 106.68)
+			(xy 127 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9edb3691-5c6d-526a-b094-d14a66925381")
+	)
+	(wire
+		(pts
+			(xy 127 106.68)
+			(xy 127 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30083d85-7eff-5531-b731-3c6f7c2dc259")
+	)
+	(wire
+		(pts
+			(xy 157.48 106.68)
+			(xy 152.4 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94b0ac00-d7d4-5a25-9237-958c5794b657")
+	)
+	(wire
+		(pts
+			(xy 152.4 106.68)
+			(xy 152.4 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36513ec8-c861-5fbf-b337-18d38a58da69")
+	)
+	(wire
+		(pts
 			(xy 236.22 254)
 			(xy 236.22 248.92)
 		)
@@ -5163,7 +5229,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c65f3505-16db-5255-b861-8987a12a7e16")
+		(uuid "388d23aa-0041-5669-9420-2a38b5ab0ffb")
 	)
 	(wire
 		(pts
@@ -5174,7 +5240,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0a48aaae-883b-5345-a25d-1d78288161ce")
+		(uuid "13b62621-8019-5b72-84d2-1e5368c84cf1")
 	)
 	(wire
 		(pts
@@ -5185,7 +5251,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e58962c-c6f8-5280-a547-58ed63d76a52")
+		(uuid "18c4b2c6-c786-5fa2-b9f0-b0c8e1d71ddc")
 	)
 	(wire
 		(pts
@@ -5196,7 +5262,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2bb534a2-d1fe-56b2-b853-5dbaad7625f0")
+		(uuid "bd2c0a60-7410-5932-ae91-879582d1e208")
 	)
 	(wire
 		(pts
@@ -5207,7 +5273,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "445f9e6d-7f46-5ef7-818a-8a6e69543d1a")
+		(uuid "9de2b49a-21f6-5364-9378-ee5351c8e6d4")
 	)
 	(wire
 		(pts
@@ -5218,7 +5284,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "57bd69de-b4c7-5ff9-8c85-e306b21c63aa")
+		(uuid "17007e33-b28a-583d-a188-639ddb326575")
 	)
 	(wire
 		(pts
@@ -5229,7 +5295,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d273aca-42f0-5cd7-a164-b73f436365d2")
+		(uuid "ed93f958-f2d9-588b-99c2-65ed7fcc69b1")
 	)
 	(wire
 		(pts
@@ -5240,7 +5306,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7da44486-f043-5aae-b76a-f2ee86b960e5")
+		(uuid "b8d99b07-c881-52ac-9e82-5c9a4211d5be")
 	)
 	(wire
 		(pts
@@ -5251,7 +5317,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1b6839f5-7fae-5e7d-946f-75a0d4573f9b")
+		(uuid "be1459dc-0315-5757-acbb-56b707e013b5")
 	)
 	(wire
 		(pts
@@ -5262,7 +5328,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c261190-8263-59e7-9059-a68903d6a1b0")
+		(uuid "0b095a78-1a22-50d9-ae3c-677bf3c04892")
 	)
 	(wire
 		(pts
@@ -5273,7 +5339,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5e99a1df-c863-51b2-a74a-f99ebc6bb0f5")
+		(uuid "f5cb5e7a-4bbe-504d-9957-e02f120a7d01")
 	)
 	(wire
 		(pts
@@ -5284,7 +5350,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c0ac3337-97b1-53d7-8744-008c76afe73b")
+		(uuid "eb7364c8-e220-5185-8db3-b908e5a5937e")
 	)
 	(wire
 		(pts
@@ -5295,7 +5361,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d1a645d4-8b79-5170-88b1-b3ff7b41a97c")
+		(uuid "e7f1fbae-d1e9-5f2a-911d-4a759b388f5a")
 	)
 	(wire
 		(pts
@@ -5306,7 +5372,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "89e30c1c-275c-56bb-ba5a-8510fdc05b03")
+		(uuid "48d98746-568b-54c0-bbce-9a5e14a6dbeb")
 	)
 	(text "GAIN"
 		(exclude_from_sim no)
@@ -5495,7 +5561,7 @@
 		)
 		(uuid "3d4d1341-a06f-513a-b730-6163503a1604")
 	)
-	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir. Q1 and Q2 drain resistors are selected or\ntrimmed for 8.3 V and 6.6 V at the drains.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP3 and JP4 are insert points: shunt fitted for normal use, or removed with an\nadd-on circuit wired across the two pins. J10 powers add-ons (20 mA at most\nfrom the 24 V and 12 V rails together)."
+	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir. Q1 and Q2 drain resistors are selected or\ntrimmed for 8.3 V and 6.6 V at the drains.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\nfrom the 24 V and 12 V rails together)."
 		(exclude_from_sim no)
 		(at 30.48 229.87 0)
 		(effects
@@ -5504,7 +5570,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3d94b632-4f18-5e37-b6ff-eeda114ad948")
+		(uuid "9c0d7c45-df8f-5f92-acae-ad2bdf627dd8")
 	)
 	(text "Supply: 36 V in, 24 V and 12 V regulators"
 		(exclude_from_sim no)
@@ -5517,16 +5583,16 @@
 		)
 		(uuid "c5463a10-a371-5cd6-aa35-9fb540440cb2")
 	)
-	(text "Insert grounds: J12 is beside JP4 (insert A), J13 beside JP3 (insert B)"
+	(text "Insert grounds: J14 is beside JP7 (insert A), J12 beside JP4 (B), J15 beside JP8 (C),\nJ16 beside JP9 (D), J13 beside JP3 (E)"
 		(exclude_from_sim no)
-		(at 30.48 96.52 0)
+		(at 30.48 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "2e345661-daae-574a-ab7d-5bfc9ec56c24")
+		(uuid "e5bb6b77-dd5e-5dfc-9bf6-3fe6f849608b")
 	)
 	(text "SMD alternates for Q1 and Q2"
 		(exclude_from_sim no)
@@ -6808,6 +6874,91 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:Jumper_2_Bridged")
+		(at 110.49 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9701ca08-b396-50ce-a87e-dd94d2c11f22")
+		(property "Reference" "JP7"
+			(at 110.49 141.224 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Insert A"
+			(at 110.49 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 110.49 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between stage 1 and the gain control"
+			(at 110.49 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 110.49 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 110.49 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "00333881-02b9-58b8-a601-4d0146ee1f9e")
+		)
+		(pin "2"
+			(uuid "6597c736-5b88-5820-8ee7-c2ffa6a29722")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "JP7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 116.84 165.1 0)
 		(unit 1)
@@ -7737,7 +7888,7 @@
 				)
 			)
 		)
-		(property "Value" "Insert A"
+		(property "Value" "Insert B"
 			(at 207.01 143.51 0)
 			(effects
 				(font
@@ -8622,6 +8773,91 @@
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
 					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Bridged")
+		(at 252.73 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c7900485-a432-53ae-ad50-299332b4589b")
+		(property "Reference" "JP8"
+			(at 252.73 138.684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Insert C"
+			(at 252.73 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 252.73 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 252.73 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between the tone stack and the recovery stage"
+			(at 252.73 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 252.73 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 252.73 144.78 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "651e715c-55f6-577f-8654-cc789d1e0506")
+		)
+		(pin "2"
+			(uuid "ffe9aee6-d54b-55f2-a1cb-689f7e3c19d9")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "JP8")
 					(unit 1)
 				)
 			)
@@ -9519,6 +9755,91 @@
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:Jumper_2_Bridged")
+		(at 308.61 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "edfb82b2-b41a-5d77-b3ae-362a57895c09")
+		(property "Reference" "JP9"
+			(at 308.61 148.844 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Insert D"
+			(at 308.61 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+			(at 308.61 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 308.61 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point between Q3 and Q4 (9.6 V DC on both pins)"
+			(at 308.61 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 308.61 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 308.61 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0439164e-8d0d-5b5b-8468-08412f255f5c")
+		)
+		(pin "2"
+			(uuid "c18f22e8-af97-58f4-9c29-e1c592b0ff79")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "JP9")
 					(unit 1)
 				)
 			)
@@ -10633,7 +10954,7 @@
 				)
 			)
 		)
-		(property "Value" "Insert B"
+		(property "Value" "Insert E"
 			(at 375.92 140.97 0)
 			(effects
 				(font
@@ -13995,7 +14316,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert A"
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert B"
 			(at 60.96 106.68 0)
 			(hide yes)
 			(effects
@@ -14133,7 +14454,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert B"
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert E"
 			(at 86.36 106.68 0)
 			(hide yes)
 			(effects
@@ -14223,6 +14544,420 @@
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
 					(reference "#PWRPR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 111.76 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8ea8c31e-3ece-558b-8bf5-dbd8b2f71847")
+		(property "Reference" "J14"
+			(at 112.776 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 112.776 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 111.76 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert A"
+			(at 111.76 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 111.76 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 111.76 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "03742d12-331d-59c2-98d6-f7884128851d")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 101.6 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
+		(property "Reference" "#PWRPR39"
+			(at 101.6 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 101.6 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 137.16 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8be5cd83-90c4-5bf5-be7a-3d1174768cef")
+		(property "Reference" "J15"
+			(at 138.176 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 138.176 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 137.16 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert C"
+			(at 137.16 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 137.16 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 137.16 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f067465e-e95c-5fd5-952f-da31db65d1fa")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "J15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5ed1824-6ed3-5e96-b38f-ab14e80a7a59")
+		(property "Reference" "#PWRPR40"
+			(at 127 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "efdd400e-c907-5a28-b3cf-6bacd8c47cc3")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR40")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 162.56 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3ffa07db-8f36-5e8b-82d2-61b24df5818d")
+		(property "Reference" "J16"
+			(at 163.576 102.616 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 163.576 110.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
+			(at 162.56 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert D"
+			(at 162.56 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 162.56 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" ""
+			(at 162.56 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "728db6a8-af70-5d09-af1e-ad29c5082bb6")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "J16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e32d77cc-89fa-5ca8-a3b6-5962287d3b15")
+		(property "Reference" "#PWRPR41"
+			(at 152.4 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1a1a5653-c581-577e-a0e4-1f3605db9893")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR41")
 					(unit 1)
 				)
 			)
@@ -14588,8 +15323,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
-		(property "Reference" "#PWRPR39"
+		(uuid "ce24ecde-e6c3-50fb-b1ac-4f4f261f0533")
+		(property "Reference" "#PWRPR42"
 			(at 35.56 199.39 0)
 			(hide yes)
 			(effects
@@ -14625,12 +15360,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
+			(uuid "c3475faf-1ebe-5508-866c-abf08c1492d2")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR39")
+					(reference "#PWRPR42")
 					(unit 1)
 				)
 			)
@@ -14729,8 +15464,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5ed1824-6ed3-5e96-b38f-ab14e80a7a59")
-		(property "Reference" "#PWRPR40"
+		(uuid "314cf374-2b10-5ad7-b5bd-46e67aed2ed3")
+		(property "Reference" "#PWRPR43"
 			(at 58.42 195.58 0)
 			(hide yes)
 			(effects
@@ -14766,12 +15501,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "efdd400e-c907-5a28-b3cf-6bacd8c47cc3")
+			(uuid "53f162b3-3cb2-5cf8-9a52-e912104b15c3")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR40")
+					(reference "#PWRPR43")
 					(unit 1)
 				)
 			)
@@ -14957,8 +15692,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e32d77cc-89fa-5ca8-a3b6-5962287d3b15")
-		(property "Reference" "#PWRPR41"
+		(uuid "378642d7-39db-5ddd-8e37-3e035532e283")
+		(property "Reference" "#PWRPR44"
 			(at 401.32 143.51 0)
 			(hide yes)
 			(effects
@@ -14994,12 +15729,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a1a5653-c581-577e-a0e4-1f3605db9893")
+			(uuid "8483908b-2651-5642-bc01-b19f4c0a4557")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR41")
+					(reference "#PWRPR44")
 					(unit 1)
 				)
 			)
