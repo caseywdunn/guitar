@@ -34,7 +34,8 @@ GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
 VERSION, AUTHOR, DATE = '0.2', 'Casey Dunn', '2026-12-24'
 RING = 0.5                   # least annular ring on two-lead parts, for rework
-MODELS = {'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
+MODELS = {'Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm': 'sk129.wrl',
+          'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
           'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}
 
 
@@ -261,6 +262,15 @@ def build(spec):
     legend(board)
     rework_pads(board)
     bottom_silk(board)
+
+    for fpid, ref, ex, ey, erot in spec.get('extras', []):      # heatsinks: on the board, not in the schematic
+        e = load(fpid)
+        e.SetReference(ref)
+        e.Value().SetVisible(False)
+        e.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+        e.SetPosition(P(ex, ey))
+        e.SetOrientationDegrees(erot)
+        board.Add(e)
 
     w, d = spec['size']
     for hx, hy in spec.get('holes', []):

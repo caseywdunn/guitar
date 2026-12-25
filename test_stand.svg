@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214mm" height="310mm" viewBox="0 0 214 310">
+<style>path{fill:none;stroke:#ff0000;stroke-width:0.2}.ref{stroke:#0000ff;stroke-dasharray:2 1}.lbl{font-family:sans-serif;fill:#0000ff}</style>
+<path d="M7.937,141.064 L206.064,141.064 L206.064,122.936 L131.030,122.936 L80.064,60.977 L80.064,5.937 L55.937,5.937 L55.937,10.963 L60.563,10.963 L60.563,9.463 L63.837,9.463 L63.837,10.963 L68.936,10.963 L68.936,15.037 L63.837,15.037 L63.837,16.537 L60.563,16.537 L60.563,15.037 L55.937,15.037 L55.937,116.963 L60.563,116.963 L60.563,115.463 L63.837,115.463 L63.837,116.963 L68.936,116.963 L68.936,121.037 L63.837,121.037 L63.837,122.537 L60.563,122.537 L60.563,121.037 L55.937,121.037 L55.937,126.936 L7.937,126.936 Z"/>
+<text x="86.0" y="96.0" class="lbl" style="font-size:4px">test stand foot 1 of 2</text>
+<path class="ref" d="M56.000,6.000 v120.000 h-3.000 v-120.000"/>
+<text x="16.0" y="46.0" class="lbl" style="font-size:3px">panel (reference)</text>
+<path d="M7.937,288.063 L206.064,288.063 L206.064,269.937 L131.030,269.937 L80.064,207.977 L80.064,152.936 L55.937,152.936 L55.937,157.964 L60.563,157.964 L60.563,156.464 L63.837,156.464 L63.837,157.964 L68.936,157.964 L68.936,162.036 L63.837,162.036 L63.837,163.536 L60.563,163.536 L60.563,162.036 L55.937,162.036 L55.937,263.964 L60.563,263.964 L60.563,262.464 L63.837,262.464 L63.837,263.964 L68.936,263.964 L68.936,268.036 L63.837,268.036 L63.837,269.536 L60.563,269.536 L60.563,268.036 L55.937,268.036 L55.937,273.937 L7.937,273.937 Z"/>
+<text x="86.0" y="243.0" class="lbl" style="font-size:4px">test stand foot 2 of 2</text>
+<path class="ref" d="M56.000,153.000 v120.000 h-3.000 v-120.000"/>
+<text x="16.0" y="193.0" class="lbl" style="font-size:3px">panel (reference)</text>
+<text x="8" y="300.0" class="lbl" style="font-size:3.5px">3 mm sheet. One foot behind each end of the panel, on the corner screw holes.</text>
+<text x="8" y="305.0" class="lbl" style="font-size:3.5px">4 M4 x 12 screws and 4 M4 nuts. The panel sits 15 mm above the bench.</text>
+</svg>

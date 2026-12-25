@@ -42,6 +42,7 @@ Bill of materials for both boards: [kicad/bom.csv](kicad/bom.csv).
   [from the front](kicad/render/cabinet_exploded_front.png).
 - Amp panel: [cut file](amp_panel.svg), [preview](kicad/render/amp_panel.png).
 - Board supports: [cut file](brackets.svg), [preview](kicad/render/brackets.png). Four laser-cut ribs that hold the boards to the panel.
+- Bench test stand: [cut file](test_stand.svg), [preview](kicad/render/test_stand.png). Two feet that hold the panel upright on the bench.
 - Speaker attenuator: [drawing](attenuator.svg), [preview](kicad/render/attenuator.png),
   [netlist](sim/attenuator/attenuator.cir).
 - Cabinet: [cut file](cabinet.svg).
@@ -104,7 +105,7 @@ Numbers: [preamp](data/preamp/sim_summary.json), [power amp](data/poweramp/sim_s
   in `kicad/gen/`: `build.py` (schematics), `check.py` (compares connections with the
   netlists in `sim/`), `pcbgen.py` (board placement; run with `/usr/bin/python3`, which
   has KiCad's `pcbnew` module), `route.py` (places and routes a board and writes its fabrication files to `kicad/fab/`),
-  `bom.py` (BOM and PDFs), `panel.py` (panel cut file), `brackets.py` (board support cut file), `wiring.py` (wiring diagram),
+  `bom.py` (BOM and PDFs), `panel.py` (panel cut file), `brackets.py` (board support cut file), `teststand.py` (test stand cut file), `wiring.py` (wiring diagram),
   `assembly.py` and `cabinet.py` (renders).
   Regenerating overwrites edits made in the KiCad GUI.
   `kicad/legend/` holds a top-side legend for each board at full size, as seen and

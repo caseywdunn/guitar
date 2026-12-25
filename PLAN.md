@@ -834,13 +834,13 @@ fabrication files. The same command gives the same board every time.
 
 | Item | Value |
 |---|---|
-| Board | 125 x 80 mm, two layers, 1.6 mm, 1 oz |
+| Board | 125 x 95 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
-| Vias | 23, 1.2 mm pad, 0.6 mm hole |
-| Trace length | 1286 mm on the bottom, 282 mm on top |
+| Vias | 27, 1.2 mm pad, 0.6 mm hole |
+| Trace length | 1422 mm on the bottom, 309 mm on top |
 | Ground | Zones on both layers, joined at every ground pad; thermal spokes |
-| Patch area | 4 x 2 plated holes, 2.54 mm pitch, on the panel edge, clear of connectors and panel parts |
+| Patch area | 32 x 3 holes along the back edge and 7 x 5 on the side, 2.54 mm pitch |
 | Files | `kicad/poweramp.kicad_pcb` (upload this to OSH Park), Gerbers and drill files in `kicad/fab/poweramp.zip` |
 
 **Rework and prototype features on this board.**
@@ -849,7 +849,7 @@ fabrication files. The same command gives the same board every time.
 - Thermal spokes on every ground pad.
 - R40 (wire link) and C27 (not fitted) at the input: 1 k and 220 pF there
   make an RF filter if the amp picks up radio.
-- Patch area of 8 spare holes; GND, +36V and VCC test loops are close by.
+- Patch areas of 131 spare holes; GND, +36V and VCC test loops are close by.
 - Silkscreen on both sides. Top: references, test point names. Bottom:
   reference and value of each part, connector pin names, name, version, date.
 - Mounting holes kept clear of traces for M3 screw heads.
@@ -952,7 +952,7 @@ Changes after a look at the routed layouts.
 |---|---|---|
 | J4 / J6, signal | Facing edges of the two boards, both 13 mm behind the panel | 17 mm straight across the gap |
 | J5 / J8, 36 V | Facing edges, both 30 mm behind the panel | 17 mm straight across the gap |
-| J3, power in | Front corner of the power amp, wire entry toward the back, 14 mm kept clear behind it | From the power switch, 27 mm along the panel |
+| J3, power in | Back edge of the power amp beside J2, wire entry at the back edge | About 85 mm from the power switch, reachable with the board on the panel |
 | J2, speaker | Back corner of the power amp, wire entry at the back edge | Straight into the cabinet |
 | J11, power light | Power amp, 36 mm behind the panel | 9 mm sideways from the light |
 | SW1 pads, bright | Preamp, front edge | 6 mm sideways from the switch |
@@ -962,8 +962,11 @@ Changes after a look at the routed layouts.
   wire ran jack, back to the fuse, back to the switch, then across to J3.
 - C23 no longer sits between J2 and the back edge. TP27 moved off JP2.
 - The patch area stays 6 mm from every connector, jumper and trimmer, off
-  the board title, and out from under the panel parts. On the power amp it
-  shrank to 4 x 2 holes on the panel edge; the preamp has 12 x 3.
+  the board title, and out from under the panel parts. The power amp has
+  two fixed areas (see "Heatsinks and power amp layout"); the preamp has
+  12 x 3 near its back edge.
+- J2 and J3 are the same part side by side. Swapping the plugs' wires
+  would put 36 V on the speaker; they need clear top labels.
 - The link pads J4, J5, J6, J8 sit over ribs B and C. The rib top is 5 mm
   below the board there, so trimmed leads clear it, but solder those wires
   before the board goes on the ribs, or from the top.
@@ -987,8 +990,55 @@ Four laser-cut ribs replace the angle brackets (`brackets.svg`, drawn by
 - Not checked on real parts: slot fit depends on the sheet's true thickness
   and the cutter's kerf (0.127 mm assumed, as in `cabinet.svg`). Cut one
   rib and one slot as a test first.
-- Still open: the heatsink for Q7, Q10 and Q11 and how it is held.
 
-Both boards rerouted with no connection missing: power amp 1286 mm on the
-bottom, 282 mm on top, 23 vias; preamp 1389 mm, 136 mm, 17 vias. The design
+### Heatsinks and power amp layout
+
+Two Fischer SK 129 38,1 STS heatsinks, one per output transistor, soldered
+to the board by their two pins.
+
+| | |
+|---|---|
+| Size | 42 x 25 mm on the board, 38.1 mm tall |
+| Thermal resistance | 6.5 K/W in still air (distributor listings) |
+| Load | about 4 W each at worst-case sine drive |
+| Estimated rise | about 26 K on the heatsink; junction near 80 C in a 40 C cabinet, with 1.9 K/W junction to case and about 1 K/W for the insulator |
+| Fit | 38 mm above the board; the panel opening leaves 52 mm |
+
+- Q11 (TIP42C) bolts to the web of heatsink HS1, Q10 (TIP41C) to HS2.
+- Q7, the bias transistor, bolts to the other face of HS2's web, behind
+  Q10, so one screw can pass through both and it follows Q10's temperature.
+- Each transistor needs an insulating pad and bush: the two heatsinks'
+  pins are soldered to unconnected pads, but Q7 and Q10 share one.
+- Footprint: KiCad's library footprint for this heatsink. The transistor
+  rows are set from the KiCad transistor outlines plus 0.2 mm for the pad;
+  leads may need a slight bend. Not checked on real parts.
+- Not confirmed: whether this version comes with a hole in the web. If
+  not, drill 3.2 mm at the transistor's tab height.
+- The taller SK 129 50,8 STS has the same footprint and would lower the
+  rise, with under 2 mm to spare through the panel opening.
+
+The board grew from 125 x 80 to 125 x 95 mm to take them:
+
+- C24 (2200 uF) moved to the front corner, just behind the light and earth
+  stud; C26 (sag reservoir) sits behind it. Both are away from the
+  heatsinks and the sag resistor.
+- Patch areas: 32 x 3 holes along the back edge behind the heatsinks, and
+  7 x 5 on the side between the capacitors and the terminals. 131 holes.
+- J2 and J3 stay together at the back edge.
+- The heatsinks and their hardware are not in `kicad/bom.csv`: 2 heatsinks,
+  3 insulating pads, 2 bushes, 2 M3 x 12 screws with nuts.
+
+### Bench test stand
+
+`test_stand.svg` (from `kicad/gen/teststand.py`): two identical feet in
+3 mm sheet. Each stands behind one end of the panel and takes two M4 x 12
+screws through the panel's own corner mounting holes into captive nuts.
+The panel stands upright 15 mm above the bench with the boards level
+behind it; the feet are outside the boards and low at the back, so both
+board faces, the sides and the back edge stay open. Nothing on the panel
+changes. 4 M4 x 12 screws, 4 M4 nuts. Not built; the slot fit needs the
+same test cut as the ribs.
+
+Both boards rerouted with no connection missing: power amp 1422 mm on the
+bottom, 309 mm on top, 27 vias; preamp 1389 mm, 136 mm, 17 vias. The design
 rule check shows no clearance, short, hole or unconnected errors.

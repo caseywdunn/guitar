@@ -78,37 +78,50 @@ PREAMP = {
 }
 
 # ---- power amp board ---------------------------------------------------
-PA_W, PA_D = 125.0, 80.0
+PA_W, PA_D = 125.0, 95.0
 PA_PX0 = 142.0                # panel position of the board's x = 0 edge
-HS_Y = 60.0                   # pin row of the heatsink transistors
+# Heatsinks: two Fischer SK 129 38,1 STS (42 x 25 mm, 38.1 mm tall, 6.5 K/W), one per
+# output transistor. The transistor bolts to the centre web; these are the web centres.
+HS = 'Heatsink:Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm'
+HS_A, HS_B, HS_Y = 54.5, 97.5, 71.5
+HS_WEB, HS_PAD = 1.11, 0.2                     # half web thickness; insulating pad
+TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
+TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
 
 POWERAMP = {
     'name': 'poweramp',
     'title': 'GUITAR AMP POWER AMP',
-    'label_at': (64, 76.5),       # under the heatsink area, clear of parts
+    'label_at': (62, 4.0),        # front strip, clear of parts
+    # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
+    'patch': [(32, 3, 36.0, 87.0),     # along the back edge, behind the heatsinks
+              (7, 5, 3.5, 61.0)],      # on the side, between the capacitors and the terminals
+    # board-only parts: (footprint, reference, x, y, rotation)
+    'extras': [(HS, 'HS1', HS_A, HS_Y, 0), (HS, 'HS2', HS_B, HS_Y, 0)],
     'size': (PA_W, PA_D),
     'fixed': [
-        # on the heatsink, metal faces toward the back edge
-        ('Q11', 44, HS_Y, 180), ('Q7', 68, HS_Y, 180), ('Q10', 92, HS_Y, 180),
-        ('C24', 10, 44, 0),           # 2200 uF, clear of the panel hardware
-        ('J2', 13, 71, 0),           # speaker terminal, wire entry facing the back edge
-        ('J3', 11.0, 15, 0),         # power terminal, wire entry facing the back; keep y 20 to 30 behind it clear
-        ('R38', 9, 58, 0),          # speaker return link or current-sense resistor
+        # Q11 on heatsink A; Q10 on heatsink B with the bias transistor Q7 on the
+        # other face of the same web, so it follows the output stage's temperature
+        ('Q11', HS_A + 2.54, TO220_Y, 180), ('Q10', HS_B + 2.54, TO220_Y, 180),
+        ('Q7', HS_B - 2.28, TO126_Y, 0),
+        ('C24', 7.3, 28.5, 0),        # 2200 uF, just behind the light and earth stud
+        ('J2', 13, PA_D - 9, 0),           # speaker terminal, wire entry facing the back edge
+        ('J3', 24.5, PA_D - 9, 0),         # power terminal, beside J2, wire entry facing the back edge
+        ('R38', 24.5, 40, 270),        # speaker return link or current-sense resistor
         ('R37', 66, 48, 0),          # sag resistor
-        ('C26', 109.25, 65, 0),      # sag reservoir
+        ('C26', 7.3, 48.5, 0),       # sag reservoir, behind C24
         ('JP2', 72, 37.5, 90), ('TP27', 67, 37.5, 0),
         ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),   # feedback return selector
-        ('C23', 24.2, 53, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
+        ('C23', 23.5, 61, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
         ('R39', 33.5, 11.5, 270), ('J11', 28.5, 36, 0),   # power light resistor and wire pads
         # wire pads to the preamp, on the edge that faces it
         ('J6', PA_W - 3.5, LINK_Y['signal'], 270), ('J8', PA_W - 3.5, LINK_Y['power'], 270),
-        ('R34', 24.5, 62.4, 270),    # Zobel resistor, beside its capacitor and the speaker terminal
-        ('TP22', 4.5, 66, 0),        # speaker test point, beside the terminal
+        ('R34', 29.6, 42, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
+        ('TP22', 4.5, 78, 0),        # speaker test point, beside the terminal
         ('R25', 41, 31.5, 0),        # Q5 collector load, beside Q6
     ],
     'groups': [
         # power entry
-        (21, 10, 11, ['D1', 'TP23', 'TP24', 'TP26']),
+        (21.5, 10, 11, ['D1', 'TP23', 'TP24', 'TP26']),
         # voltage amplifier, bias and drivers
         (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
@@ -119,14 +132,12 @@ POWERAMP = {
         (32, 40, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
     ],
     'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
-    # heatsink zone behind the transistors
-    'notes': [((28, HS_Y + 4.5), (100, PA_D))],
 }
 
 # ---- panel parts on wires (panel position, height above the knob line) --
 WIRED = {
     'SW1': (-81.0, 22.0),     # bright, directly above its pads on the preamp board
-    # Power entry, in wiring order toward the power terminal J3 (panel x 126 to 131):
+    # Power entry, in wiring order; the switch's wires run back to J3 at the board's back edge:
     'J7': (40.0, 22.0),       # DC input
     'F1': (72.0, 22.0),       # fuse holder
     'SW2': (104.0, 22.0),     # power switch

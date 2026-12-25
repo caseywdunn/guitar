@@ -81,6 +81,14 @@ def part_models():
     m.box((-3.91, -17.215, 0), (16.7, 0.985, 15.67), BLACK)
     m.cyl('x', (16.7, -L.JACK_AXIS_OFFSET, L.JACK_AXIS), 3.0, 11.0, BLACK)
     m.write(os.path.join(M3D, 'nmj4hcd2.wrl'))
+    m = Mesh()                                 # Fischer SK 129, 38.1 mm: web and finned sides
+    m.box((-8.4, -1.11, 0), (8.4, 1.11, 38.1), BLACK)
+    for sx in (-1, 1):
+        m.box((sx * 8.4, -1.5, 0), (sx * 20.9, 1.5, 38.1), BLACK)
+        for fx in (8.4, 12.0, 16.0, 19.9):
+            x0, x1 = sorted((sx * fx, sx * (fx + 1.0)))
+            m.box((x0, -12.5, 0), (x1, 12.5, 38.1), BLACK)
+    m.write(os.path.join(M3D, 'sk129.wrl'))
 
 
 def add_model(fp, path, offset=(0, 0, 0), rot=(0, 0, 0), s=1 / 2.54):

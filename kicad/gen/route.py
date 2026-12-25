@@ -284,6 +284,10 @@ def main(name):
             on[(n, cell)] = layers
             centre[(n, cell)] = (x, y)
 
+    if 'patch' in spec:                            # a fixed patch area: keep tracks out of it
+        for pc, pr, pxx, pyy in spec['patch']:
+            grid.rect((B, F), pxx - 0.9, pyy - 0.9, pxx + (pc - 1) * 2.54 + 0.9, pyy + (pr - 1) * 2.54 + 0.9, -1)
+
     nets = {n: (ids[n], 'pwr' if n in POWER else 'sig', pads_of[n])
             for n in pads_of if n != 'GND' and len(pads_of[n]) > 1}
 
@@ -351,8 +355,9 @@ def main(name):
     for x0, y0, x1, y1 in court + access + [tuple(v for p in z for v in p) for z in NOTES.get(name, [])]:
         free[max(0, int((y0 - 1) / G)):int((y1 + 1) / G) + 1, max(0, int((x0 - 1) / G)):int((x1 + 1) / G) + 1] = False
     step = int(round(2.54 / G))                    # 2.54 mm is not a whole number of cells: 10 cells = 2.5 mm
-    placed = None
-    for cols, rows in PATCH:
+    fixed_patch = list(spec.get('patch', []))
+    placed = fixed_patch.pop(0) if fixed_patch else None
+    for cols, rows in ([] if placed else PATCH):
         for j in range(8, grid.ny - 8, 2):
             for i in range(8, grid.nx - 8, 2):
                 js = [int(round((j * G + r * 2.54) / G)) for r in range(rows)]
@@ -366,10 +371,10 @@ def main(name):
                 break
         if placed:
             break
-    if placed:
+    for k_patch, placed in enumerate(([placed] if placed else []) + fixed_patch):
         cols, rows, x0, y0 = placed
         fp = pcbnew.FOOTPRINT(board)
-        fp.SetReference('PATCH1')
+        fp.SetReference('PATCH%d' % (k_patch + 1))
         fp.SetValue('patch area')
         fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         fp.SetPosition(pcbnew.VECTOR2I(mm(OX + x0), mm(OY + y0)))
@@ -393,7 +398,7 @@ def main(name):
                 fp.Add(pad)
         board.Add(fp)
         print('patch area: %d x %d holes at x %.1f, y %.1f' % (cols, rows, x0, y0))
-    else:
+    if not placed:
         print('patch area: no free space found')
 
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
@@ -474,7 +479,7 @@ def fab(name):
 
 
 # areas besides part courtyards that the patch holes must stay out of (board mm)
-NOTES = {'poweramp': [((28, 59), (100, 80)), ((5, 20), (20, 34))]}   # heatsink; wire run into J3
+NOTES = {}
 
 if __name__ == '__main__':
     board_name = sys.argv[1] if len(sys.argv) > 1 else 'poweramp'
