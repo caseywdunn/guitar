@@ -122,14 +122,14 @@ details li { margin: 4px 0; max-width: 80ch; }
     <div class="ctl"><div class="stud"></div><span class="lbl">EARTH</span><span class="sub"></span></div>
   </div>
 </section>
-<p class="hint" id="hint">Switch POWER on to hear it. Drag a knob up or down, or use the arrow keys; double-click resets it.</p>
+<p class="hint" id="hint">Pick a riff or a note, or switch POWER on, to hear it. Drag a knob up or down, or use the arrow keys; double-click resets it.</p>
 
 <h2>What the guitar plays</h2>
 <div class="cols">
   <div class="card">
     <h3>Riffs</h3>
     <div class="row" id="riffs"></div>
-    <p>Plucked-string synthesis of a single-coil guitar, looped.</p>
+    <p>Plucked-string synthesis of a single-coil guitar, looped. Click the active riff again to stop it.</p>
   </div>
   <div class="card">
     <h3>Steady notes</h3>
@@ -435,7 +435,7 @@ var Amp = (function () {
   var $ = function (id) { return document.getElementById(id); };
   var P = { gain: 0.5, treble: 0.5, bass: 0.5, master: 0.6, bright: false, sag: false, damping: false, atten: 0, level: 0.25 };
   var FS = 48000, ctx = null, monGain = null, playing = null, powered = false;
-  var mode = 'riff', riffId = 'shuffle', noteSet = {}, out = null, srcKey = '', srcCache = {};
+  var mode = 'off', riffId = '', noteSet = {}, out = null, srcKey = '', srcCache = {};
   var VFULL = 18;                                // volts at the speaker for digital full scale
 
   // ---- riffs: [beat, beats, [midi notes], velocity, strum ms] ----
@@ -458,7 +458,10 @@ var Amp = (function () {
 
   function source() {
     var key, s;
-    if (mode === 'riff') {
+    if (mode === 'off') {
+      key = 'off' + FS;
+      if (!srcCache[key]) srcCache[key] = { buf: new Float32Array(FS), skip: 0 };
+    } else if (mode === 'riff') {
       key = 'r' + riffId + FS;
       if (!srcCache[key]) {
         var r = RIFFS[riffId], spb = 60 / r.bpm;
@@ -524,7 +527,7 @@ var Amp = (function () {
       }
       ctx.resume(); update();
       $('hint').textContent = 'Playing. Every control acts on the sound and on the traces below.';
-    } else { stop(0.05); $('hint').textContent = 'Switch POWER on to hear it.'; }
+    } else { stop(0.05); $('hint').textContent = 'Pick a riff or a note, or switch POWER on, to hear it.'; }
   }
   function setMon() { var v = +$('mon').value / 100; $('o-mon').textContent = Math.round(v * 100) + ' %'; if (monGain) monGain.gain.value = v * v * 2; }
 
@@ -552,6 +555,7 @@ var Amp = (function () {
     if (cp) s += '<b class="w">The power amp is clipping' + (w > 15 && !P.atten ? ' and putting more than the speaker\'s 15 W rating into it' : '') + '.</b> ';
     else if (c2) s += 'Stage 2 is overdriving; the power amp is clean. ';
     else s += 'Every stage is within its limits. ';
+    if (mode === 'off') s = 'Nothing is playing. Pick a riff or a steady note.';
     $('status').innerHTML = s;
     var foot = {};
     if (out.freqs && out.freqs.length === 1) {
@@ -587,7 +591,7 @@ var Amp = (function () {
     if (!out) return;
     var css = getComputedStyle(document.documentElement), colT = css.getPropertyValue('--trace'), colG = css.getPropertyValue('--grid'), colM = css.getPropertyValue('--muted');
     var n = out.n, W = Math.round(+$('tb').value / 1000 * FS), start;
-    if (mode === 'notes') start = 0;
+    if (mode !== 'riff') start = 0;
     else {
       var pos = playing ? Math.floor(((ctx.currentTime - playing.t0) % playing.dur) * FS) : out.loud + Math.round(0.15 * FS);
       start = pos - W;
@@ -639,13 +643,15 @@ var Amp = (function () {
     NOTES.forEach(function (n) { h += '<button class="chip" data-note="' + n[1] + '" aria-pressed="false">' + (n[1] === 1000 ? n[0] : n[0] + ' ' + n[1] + ' Hz') + '</button>'; });
     $('notes').innerHTML = h;
     paint();
-    $('riffs').addEventListener('click', function (e) { var id = e.target.dataset.riff; if (!id) return; mode = 'riff'; riffId = id; paint(); update(); });
+    $('riffs').addEventListener('click', function (e) { var id = e.target.dataset.riff; if (!id) return;
+      if (powered && mode === 'riff' && riffId === id) mode = 'off'; else { mode = 'riff'; riffId = id; }
+      paint(); if (powered) update(); else setPower(true); });
     $('notes').addEventListener('click', function (e) {
       var f = e.target.dataset.note; if (!f) return;
       if (mode !== 'notes') { mode = 'notes'; noteSet = {}; }
-      noteSet[f] = !noteSet[f];
-      if (!NOTES.some(function (n) { return noteSet[n[1]]; })) { mode = 'riff'; }
-      paint(); update();
+      noteSet[f] = powered ? !noteSet[f] : true;
+      if (!NOTES.some(function (n) { return noteSet[n[1]]; })) mode = 'off';
+      paint(); if (powered) update(); else setPower(true);
     });
   }
   function paint() {
