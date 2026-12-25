@@ -76,6 +76,10 @@ for ref, px in L.PX.items():
         hole(px, 0, 7.2)
     text(px, 15, L.LEGEND[ref])
 
+# the amp's name, upper left, inside the cabinet opening
+el.append('<text x="%.3f" y="%.3f" class="lbl" text-anchor="start" '
+          'style="font-size:7px;font-weight:bold;letter-spacing:1px">DISCRETE 15</text>' % (X(-142), Y(37)))
+
 # parts on wires
 px, pz = L.WIRED['SW1']
 hole(px, pz, 6.5)

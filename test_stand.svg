@@ -1,19 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="356mm" height="374mm" viewBox="0 0 356 374">
+<svg xmlns="http://www.w3.org/2000/svg" width="356.8mm" height="385mm" viewBox="0 0 356.8 385">
 <style>path{fill:none;stroke:#ff0000;stroke-width:0.2}.ref{stroke:#0000ff;stroke-dasharray:2 1}.lbl{font-family:sans-serif;fill:#0000ff}</style>
-<path d="M7.937,141.064 L206.064,141.064 L206.064,122.936 L187.436,122.936 L187.436,131.936 L184.564,131.936 L184.564,122.936 L131.030,122.936 L80.064,60.977 L80.064,5.937 L55.937,5.937 L55.937,10.963 L60.563,10.963 L60.563,9.463 L63.837,9.463 L63.837,10.963 L68.936,10.963 L68.936,15.037 L63.837,15.037 L63.837,16.537 L60.563,16.537 L60.563,15.037 L55.937,15.037 L55.937,116.963 L60.563,116.963 L60.563,115.463 L63.837,115.463 L63.837,116.963 L68.936,116.963 L68.936,121.037 L63.837,121.037 L63.837,122.537 L60.563,122.537 L60.563,121.037 L55.937,121.037 L55.937,126.936 L7.937,126.936 Z"/>
-<path d="M76.064,117.564 H85.936 V120.436 H76.064 Z"/>
+<path d="M7.937,146.064 L206.064,146.064 L206.064,127.936 L187.436,127.936 L187.436,136.936 L184.564,136.936 L184.564,127.936 L131.031,127.936 L80.064,60.979 L80.064,5.937 L55.937,5.937 L55.937,10.963 L60.563,10.963 L60.563,9.463 L63.837,9.463 L63.837,10.963 L68.936,10.963 L68.936,15.037 L63.837,15.037 L63.837,16.537 L60.563,16.537 L60.563,15.037 L55.937,15.037 L55.937,135.936 L52.813,135.936 L52.813,85.936 L40.716,85.936 L7.937,135.981 Z"/>
 <text x="86.0" y="96.0" class="lbl" style="font-size:4px">test stand foot 1 of 2</text>
 <path class="ref" d="M56.000,6.000 v120.000 h-3.000 v-120.000"/>
 <text x="16.0" y="46.0" class="lbl" style="font-size:3px">panel (reference)</text>
-<path d="M7.937,288.063 L206.064,288.063 L206.064,269.937 L187.436,269.937 L187.436,278.937 L184.564,278.937 L184.564,269.937 L131.030,269.937 L80.064,207.977 L80.064,152.936 L55.937,152.936 L55.937,157.964 L60.563,157.964 L60.563,156.464 L63.837,156.464 L63.837,157.964 L68.936,157.964 L68.936,162.036 L63.837,162.036 L63.837,163.536 L60.563,163.536 L60.563,162.036 L55.937,162.036 L55.937,263.964 L60.563,263.964 L60.563,262.464 L63.837,262.464 L63.837,263.964 L68.936,263.964 L68.936,268.036 L63.837,268.036 L63.837,269.536 L60.563,269.536 L60.563,268.036 L55.937,268.036 L55.937,273.937 L7.937,273.937 Z"/>
-<path d="M76.064,264.563 H85.936 V267.437 H76.064 Z"/>
-<text x="86.0" y="243.0" class="lbl" style="font-size:4px">test stand foot 2 of 2</text>
-<path class="ref" d="M56.000,153.000 v120.000 h-3.000 v-120.000"/>
-<text x="16.0" y="193.0" class="lbl" style="font-size:3px">panel (reference)</text>
-<path d="M7.936,297.937 L348.063,297.937 L348.063,316.063 L334.437,316.063 L334.437,307.063 L331.563,307.063 L331.563,316.063 L24.436,316.063 L24.436,307.063 L21.564,307.063 L21.564,316.063 L7.936,316.063 Z"/>
-<text x="118.0" y="307.0" class="lbl" style="font-size:4px">cross rail: slots down, into the slots in the feet</text>
-<path d="M24.436,321.937 L175.964,321.937 L175.964,326.563 L174.464,326.563 L174.464,329.837 L175.964,329.837 L175.964,334.937 L180.036,334.937 L180.036,329.837 L181.536,329.837 L181.536,326.563 L180.036,326.563 L180.036,321.937 L331.563,321.937 L331.563,341.937 L334.563,341.937 L334.563,352.063 L331.563,352.063 L331.563,356.063 L24.436,356.063 L24.436,352.063 L21.436,352.063 L21.436,341.937 L24.436,341.937 Z"/>
-<text x="58.0" y="346.0" class="lbl" style="font-size:4px">front brace: slotted edge against the panel, tabs through the feet</text>
-<text x="8" y="364.0" class="lbl" style="font-size:3.5px">3 mm sheet. One foot behind each end of the panel, on the corner screw holes. Fit the brace between the feet first, then the rail.</text>
-<text x="8" y="369.0" class="lbl" style="font-size:3.5px">5 M4 x 12 screws and 5 M4 nuts. The panel sits 15 mm above the bench.</text>
+<path d="M7.937,298.063 L206.064,298.063 L206.064,279.937 L187.436,279.937 L187.436,288.937 L184.564,288.937 L184.564,279.937 L131.031,279.937 L80.064,212.979 L80.064,157.936 L55.937,157.936 L55.937,162.964 L60.563,162.964 L60.563,161.464 L63.837,161.464 L63.837,162.964 L68.936,162.964 L68.936,167.036 L63.837,167.036 L63.837,168.536 L60.563,168.536 L60.563,167.036 L55.937,167.036 L55.937,287.937 L52.813,287.937 L52.813,237.936 L40.716,237.936 L7.937,287.981 Z"/>
+<text x="86.0" y="248.0" class="lbl" style="font-size:4px">test stand foot 2 of 2</text>
+<path class="ref" d="M56.000,158.000 v120.000 h-3.000 v-120.000"/>
+<text x="16.0" y="198.0" class="lbl" style="font-size:3px">panel (reference)</text>
+<path d="M8.337,307.937 L348.464,307.937 L348.464,326.063 L334.837,326.063 L334.837,317.063 L331.964,317.063 L331.964,326.063 L24.837,326.063 L24.837,317.063 L21.964,317.063 L21.964,326.063 L8.337,326.063 Z"/>
+<text x="118.4" y="317.0" class="lbl" style="font-size:4px">cross rail: slots down, into the slots in the feet</text>
+<path d="M7.936,331.937 L16.064,331.937 L16.064,346.937 L340.736,346.937 L340.736,331.937 L348.864,331.937 L348.864,367.063 L334.837,367.063 L334.837,357.063 L331.964,357.063 L331.964,367.063 L24.837,367.063 L24.837,357.063 L21.964,357.063 L21.964,367.063 L7.936,367.063 Z"/>
+<text x="68.4" y="356.0" class="lbl" style="font-size:4px">sill: slots down, into the grooves in the feet; the panel rests on it between the ears</text>
+<text x="8" y="375.0" class="lbl" style="font-size:3.5px">3 mm sheet. Free standing: drop the sill and the rail into the feet, then set the panel in the grooves.</text>
+<text x="8" y="380.0" class="lbl" style="font-size:3.5px">Optional: an M4 x 12 screw and nut through each upper corner hole of the panel. The panel sits 20 mm above the bench.</text>
 </svg>

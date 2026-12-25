@@ -574,7 +574,7 @@ simulated THD as a lower bound.
 - Both boards stand perpendicular to the panel, component side up,
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
-  150 x 70 mm (60 mm before the bench fixtures and insert points were added) and the power amp on 125 x 80 mm.
+  150 x 76 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
 - Still open: the heatsink and how it is fixed, the angle brackets (since replaced by laser-cut ribs, see "Board supports")
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
@@ -901,7 +901,7 @@ C26 especially).
 
 ## Preamp board, routed (24 December 2026)
 
-`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 70 mm, same board
+`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 76 mm, same board
 rules as the power amp. 35 nets, 1244 mm of trace on the bottom, 184 mm on
 top, 16 vias, patch area of 12 x 4 holes. The input jack and stage 1 are at
 one end and the output pads at the other. Design rule check with zones
@@ -1063,29 +1063,68 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 - The heatsinks and their hardware are not in `kicad/bom.csv`: 2 heatsinks,
   3 insulating pads, 2 bushes, 2 M3 x 12 screws with nuts.
 
+### Name and board markings
+
+The amp is the **Discrete 15**. The name is on the panel (upper left, inside
+the cabinet opening) and on both boards.
+
+Top silkscreen of each board, from `pcbgen.py` (positions in `layout.py`,
+key `marks`):
+
+- Name in bold, with the board's function, revision and date under it:
+  `PREAMP  REV A  2026-12-25`.
+- An outlined box, 45 x 7.5 mm, marked S/N, for a printed serial number
+  label (a 1/4 inch label is 6.35 mm tall).
+- Two solid 6.35 mm squares, captioned BUILT and TEST, to mark with a pen.
+- The preamp carries all of this in a 12 mm strip along its back edge, which
+  is why the board grew from 70 to 76 mm deep. On the power amp the name and
+  serial box sit in front of the heatsinks and the two squares are beside
+  the small patch area.
+
+The bottom silkscreen repeats the name, board, revision, author and date in
+one line, mirrored, so the board can be identified from either side.
+
+Revisions are letters: REV A is the first board sent for fabrication, and
+the letter goes up whenever the copper, holes or outline change. `REV` is in
+`pcbgen.py` and `build.py` (schematic title block).
+
+`pcbgen.tidy_silk()` then places every top-side reference and test point
+name level, at one size, beside its part and clear of pads, other parts,
+other text and the board edge. Three references stay where they were (Q7,
+Q10, Q11, under the heatsinks). `route.py <board> silk` reruns only this
+step on a routed board.
+
 ### Bench test stand
 
-`test_stand.svg` (from `kicad/gen/teststand.py`): two identical feet in
-3 mm sheet. Each stands behind one end of the panel and takes two M4 x 12
-screws through the panel's own corner mounting holes into captive nuts.
-The panel stands upright 15 mm above the bench with the boards level
-behind it; the feet are outside the boards and low at the back, so both
-board faces, the sides and the back edge stay open. Nothing on the panel
-changes. A cross rail drops into half-depth slots at the back of the feet,
-130 mm behind the panel, and holds them square and 310 mm apart. The
-screw slots are open on both faces of the sheet, so sideways the feet
-are held to the panel only by the clamped screws; the rail is what stops
-them folding over. A front brace lies flat behind the bottom of the panel,
-34 mm deep, with a tab through each foot and a T-slot for the panel's
-bottom centre screw. That slot's walls are either side of the screw, so
-the panel cannot move sideways on the stand. Fit the brace between the
-feet first, then the rail. 5 M4 x 12 screws, 5 M4 nuts. Not built; the slot fit needs the
-same test cut as the ribs. Renders from `kicad/gen/assembly.py`:
+`test_stand.svg` (from `kicad/gen/teststand.py`): a free-standing cradle
+in 3 mm sheet, made of two identical feet, a sill and a cross rail. Nothing
+has to be screwed; the panel is lifted in and out.
+
+- Each foot has a 3.25 mm groove that the panel drops into, between a
+  finger in front of the panel (40 mm up from its bottom edge) and a
+  full-height post behind it. The foot reaches 45 mm in front of the panel
+  and 150 mm behind it.
+- The sill stands on edge in the bottom of both grooves, half-lapped into
+  the feet. The panel's bottom edge rests on it along its whole length,
+  20 mm above the bench. An ear at each end of the sill, 0.4 mm clear of
+  the panel's end, stops the panel sliding sideways.
+- The cross rail drops into half-depth slots at the back of the feet,
+  130 mm behind the panel. Sill and rail hold the feet square and 310 mm
+  apart.
+- Optional, for longer use: an M4 x 12 screw through each upper corner
+  hole of the panel into a captive nut in the post. The finger covers the
+  lower corner holes.
+- The feet are outside the boards and low at the back, so both board
+  faces, the sides and the back edge stay open. Nothing on the panel
+  changes.
+
+Not built; the groove and lap fits need the same test cut as the ribs.
+Renders from `kicad/gen/assembly.py`:
 `kicad/render/test_stand_3d.png` (feet alone),
 `test_stand_panel_rear.png` and `test_stand_panel_front.png` (holding
 the panel).
 
 Both boards rerouted with no connection missing: power amp 1712 mm on the
-bottom, 414 mm on top, 33 vias (27 nets); preamp 1407 mm, 182 mm, 17 vias
+bottom, 414 mm on top, 33 vias (27 nets); preamp 1488 mm, 160 mm, 15 vias
 (38 nets), with the added inserts. The design
 rule check shows no clearance, short, hole or unconnected errors.

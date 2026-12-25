@@ -17,6 +17,7 @@
 <text x="133.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">BASS</text>
 <circle cx="163.064" cy="65.064" r="3.537"/>
 <text x="163.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">MASTER</text>
+<text x="25.064" y="28.064" class="lbl" text-anchor="start" style="font-size:7px;font-weight:bold;letter-spacing:1px">DISCRETE 15</text>
 <circle cx="86.064" cy="43.064" r="3.187"/>
 <text x="86.064" y="35.064" class="lbl" text-anchor="middle" style="font-size:4px">BRIGHT</text>
 <circle cx="289.063" cy="43.064" r="3.137"/>

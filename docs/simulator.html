@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete 15 amp simulator</title>
+<style>
+:root {
+  --bg: #f4f2ee; --card: #ffffff; --ink: #1d1f23; --muted: #62666f; --line: #d9d5cc;
+  --trace: #1f5fbf; --grid: #e6e2da; --accent: #1f5fbf; --warn: #a65300; --warn-bg: #fff1dd;
+  --panel: #17181b; --panel-ink: #ece7da; --panel-line: #3a3c42;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131417; --card: #1c1e22; --ink: #e9e7e2; --muted: #a0a4ad; --line: #33363d;
+          --trace: #7fb2ff; --grid: #2a2d33; --accent: #7fb2ff; --warn: #ffb866; --warn-bg: #3a2a12;
+          --panel: #0b0c0e; --panel-line: #33363d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: 0.02em; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 26px 0 10px; font-weight: 600; }
+p.lead { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
+button { font: inherit; color: inherit; }
+
+/* amp panel */
+.panel { background: var(--panel); color: var(--panel-ink); border-radius: 10px; padding: 18px 26px 16px; position: relative;
+         border: 1px solid var(--panel-line); box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.panel::before, .panel::after { content: ""; position: absolute; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: #6d7078; box-shadow: inset 0 0 0 2px #2a2b2f; }
+.panel::before { left: 9px; } .panel::after { right: 9px; }
+.brand { font-weight: 700; font-size: 21px; letter-spacing: 0.22em; margin: 0 0 10px 6px; }
+.brand small { font-weight: 400; font-size: 11px; letter-spacing: 0.14em; color: #9d9a90; margin-left: 12px; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 22px; }
+.ctl { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 62px; }
+.ctl .lbl { font-size: 11px; letter-spacing: 0.14em; font-weight: 600; }
+.ctl .sub { font-size: 10px; color: #9d9a90; letter-spacing: 0.06em; min-height: 13px; }
+.spacer { flex: 1 1 30px; }
+.knob { width: 78px; height: 78px; cursor: ns-resize; touch-action: none; border-radius: 50%; outline: none; }
+.knob:focus-visible { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #8fb8ff; }
+.knob svg { display: block; width: 100%; height: 100%; }
+.jack { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #000 0 34%, #b9bcc4 36% 62%, #70737b 64%); margin: 22px 0; }
+.jack.small { width: 26px; height: 26px; margin: 26px 0; }
+.fuse { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, #2b2c30 0 55%, #55585f 57%); margin: 24px 0; position: relative; }
+.fuse::after { content: ""; position: absolute; left: 6px; right: 6px; top: 13px; height: 3px; background: #0b0c0e; border-radius: 2px; }
+.stud { width: 14px; height: 14px; border-radius: 50%; background: #b9bcc4; margin: 32px 0; }
+.toggle { width: 34px; height: 52px; border-radius: 8px; border: 2px solid #70737b; background: #25262a; cursor: pointer; position: relative; padding: 0; margin: 13px 0; }
+.toggle::after { content: ""; position: absolute; left: 9px; width: 12px; height: 22px; border-radius: 6px; background: #d9dbe0; top: 22px; transition: top .12s; }
+.toggle[aria-pressed="true"]::after { top: 4px; }
+.toggle:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 2px; }
+.toggle.small { width: 28px; height: 40px; margin: 0; }
+.toggle.small::after { left: 6px; height: 16px; top: 18px; } .toggle.small[aria-pressed="true"]::after { top: 3px; }
+.lamp { width: 16px; height: 16px; border-radius: 50%; background: #4a1512; border: 2px solid #70737b; margin: 31px 0; }
+.lamp.on { background: #ff4b3a; box-shadow: 0 0 12px 3px rgba(255,75,58,.7); }
+.hint { margin: 10px 2px 0; font-size: 13px; color: var(--muted); min-height: 20px; }
+
+/* play controls */
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 14px; }
+.card p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 13px; cursor: pointer; font-size: 14px; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #0b1220; } }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.sl { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 13px; margin-top: 8px; }
+label.sl input { grid-column: 1 / 3; width: 100%; accent-color: var(--accent); }
+label.sl output { color: var(--muted); font-variant-numeric: tabular-nums; }
+label.ck { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin-top: 6px; cursor: pointer; }
+label.ck input { margin-top: 3px; accent-color: var(--accent); }
+label.ck small { display: block; color: var(--muted); font-size: 12.5px; }
+select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+
+/* block diagram */
+.chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 0; }
+.blk { border: 1.5px solid var(--ink); border-radius: 7px; padding: 6px 9px; background: var(--card); min-width: 86px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.blk b { font-size: 13px; display: block; }
+.blk span { font-size: 11.5px; color: var(--muted); display: block; }
+.blk em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--warn); display: none; letter-spacing: .04em; }
+.blk.clip { border-color: var(--warn); background: var(--warn-bg); }
+.blk.clip em { display: block; }
+.wire { display: flex; align-items: center; color: var(--muted); font-size: 12px; }
+.wire::before, .wire::after { content: ""; width: 9px; height: 1.5px; background: var(--ink); }
+.wire::after { width: 7px; height: 7px; background: none; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); transform: rotate(45deg); margin-left: -6px; margin-right: 3px; }
+.wire.plain::before { width: 14px; }
+.tp { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--trace); color: #fff; font-size: 11.5px; font-weight: 700; flex: none; }
+@media (prefers-color-scheme: dark) { .tp { color: #0b1220; } }
+.status { margin: 10px 2px 0; font-size: 14px; }
+.status b.w { color: var(--warn); }
+
+/* scopes */
+.scopes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.scope { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px 8px; }
+.scope header { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.scope header span.v { margin-left: auto; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.scope canvas { width: 100%; height: 120px; display: block; margin-top: 6px; }
+.scope footer { font-size: 12px; color: var(--muted); min-height: 17px; margin-top: 3px; }
+details { margin-top: 24px; } details summary { cursor: pointer; font-weight: 600; }
+details li { margin: 4px 0; max-width: 80ch; }
+</style>
+</head>
+<body>
+<main>
+<h1>Discrete 15 amp simulator</h1>
+<p class="lead">A model of the amplifier's circuit, stage by stage, with the sound it would make through an 8 inch guitar speaker. It is calculated from the design, not recorded from a built amp.</p>
+
+<section class="panel" aria-label="Amp panel">
+  <div class="brand">DISCRETE 15 <small>ALL-TRANSISTOR 15 WATT</small></div>
+  <div class="controls">
+    <div class="ctl"><div class="jack" title="Input"></div><span class="lbl">INPUT</span><span class="sub"></span></div>
+    <div class="ctl"><div class="knob" data-k="gain" data-def="5"></div><span class="lbl">GAIN</span><span class="sub" id="v-gain"></span></div>
+    <div class="ctl"><button class="toggle small" id="bright" aria-pressed="false" aria-label="Bright switch"></button><span class="lbl">BRIGHT</span><span class="sub"></span></div>
+    <div class="ctl"><div class="knob" data-k="treble" data-def="5"></div><span class="lbl">TREBLE</span><span class="sub" id="v-treble"></span></div>
+    <div class="ctl"><div class="knob" data-k="bass" data-def="5"></div><span class="lbl">BASS</span><span class="sub" id="v-bass"></span></div>
+    <div class="ctl"><div class="knob" data-k="master" data-def="6"></div><span class="lbl">MASTER</span><span class="sub" id="v-master"></span></div>
+    <div class="spacer"></div>
+    <div class="ctl"><div class="jack small"></div><span class="lbl">36 V DC</span><span class="sub">CENTRE +</span></div>
+    <div class="ctl"><div class="fuse"></div><span class="lbl">FUSE</span><span class="sub">T 3.15 A</span></div>
+    <div class="ctl"><button class="toggle" id="power" aria-pressed="false" aria-label="Power: turns the sound on and off"></button><span class="lbl">POWER</span><span class="sub"></span></div>
+    <div class="ctl"><div class="lamp" id="lamp"></div><span class="lbl">ON</span><span class="sub"></span></div>
+    <div class="ctl"><div class="stud"></div><span class="lbl">EARTH</span><span class="sub"></span></div>
+  </div>
+</section>
+<p class="hint" id="hint">Switch POWER on to hear it. Drag a knob up or down, or use the arrow keys; double-click resets it.</p>
+
+<h2>What the guitar plays</h2>
+<div class="cols">
+  <div class="card">
+    <h3>Riffs</h3>
+    <div class="row" id="riffs"></div>
+    <p>Plucked-string synthesis of a single-coil guitar, looped.</p>
+  </div>
+  <div class="card">
+    <h3>Steady notes</h3>
+    <div class="row" id="notes"></div>
+    <p>Pure tones that hold still on the traces. Switch on more than one to see how notes interact in the overdrive.</p>
+  </div>
+  <div class="card">
+    <h3>Playing and listening</h3>
+    <label class="sl">Guitar output, peak <output id="o-level"></output>
+      <input type="range" id="level" min="30" max="800" step="10" value="250"></label>
+    <label class="sl">Listening level <output id="o-mon"></output>
+      <input type="range" id="mon" min="0" max="100" step="1" value="70"></label>
+    <label class="ck"><input type="checkbox" id="direct"> <span>Leave out the speaker<small>Plays the voltage at the speaker terminals: harsher, and what a line output would carry.</small></span></label>
+  </div>
+</div>
+
+<h2>Options on the boards and the cabinet</h2>
+<div class="cols">
+  <div class="card"><label class="ck"><input type="checkbox" id="sag"> <span>Supply sag<small>Jumper JP2 off: loud passages pull the supply down, so the power amp clips earlier and softer. Only acts when it is working hard.</small></span></label></div>
+  <div class="card"><label class="ck"><input type="checkbox" id="damping"> <span>Current feedback<small>Jumpers JP5 and JP6: the speaker is less tightly controlled, which lifts its bass resonance and its treble by about 5 dB.</small></span></label></div>
+  <div class="card"><label class="sl" style="margin:0">Speaker attenuator
+      <select id="atten"><option value="0">Off: full power</option><option value="1">Low: about 1 W</option><option value="2">Lower: about 0.2 W</option></select></label>
+      <p>Lets the power amp be driven hard at room volume.</p></div>
+</div>
+
+<h2>Signal path</h2>
+<div class="chain" id="chain"></div>
+<p class="status" id="status"></p>
+
+<h2>Waveforms at the numbered points
+  <select id="tb" aria-label="Time across each trace" style="margin-left:10px;text-transform:none;letter-spacing:0">
+    <option value="5">5 ms across</option><option value="10">10 ms across</option><option value="20" selected>20 ms across</option><option value="50">50 ms across</option></select></h2>
+<div class="scopes" id="scopes"></div>
+
+<details>
+<summary>What the model includes, and what it leaves out</summary>
+<ul>
+<li>Component values are those of the schematic. The two JFET stages use the J201 model fitted to the earlier measured preamp. For a 0.3 V, 1 kHz input the model's distortion at each gain setting is within about a point of the SPICE simulation of the full circuit (2.4 % at 5 % of the gain pot's track, 18 % at 20 %, 53 % at half).</li>
+<li>Stage 2 is solved together with its real load: the drain resistor, coupling capacitor and tone stack. Its partly bypassed source and its gate conduction through the 47 k resistor are included, so it has the bass cut ahead of clipping and the bias shift under hard drive.</li>
+<li>The recovery stage and the power amp are a gain with limits: the power amp clips at +15.3 V and -17.3 V as in the SPICE result, with a short knee. Crossover distortion, slew rate and noise are left out.</li>
+<li>The speaker is a generic 8 inch guitar speaker in an open-back cabinet: a resonance near 105 Hz, a presence rise near 3 kHz and a steep fall above 5 kHz. It is not a measurement of the Celestion Eight 15, and there is no cone break-up, room or microphone.</li>
+<li>The guitar is a plucked-string synthesis through a model of a single-coil pickup and cable (resonance near 4 kHz). The riffs are short patterns written for this page.</li>
+<li>Loudness follows the master control, as on the amp: 15 W is close to full scale at the top listening level. The GAIN and MASTER knobs follow an audio taper; the figure under GAIN is the fraction of the pot's track, which is how the design notes state gain.</li>
+</ul>
+</details>
+</main>
+
+<script>
+// ---------------------------------------------------------------------------
+// Circuit model. Component values are those of the schematic and of the SPICE
+// netlists in sim/. Each stage is reduced to the simplest model that keeps its
+// character; see the notes at the foot of the page for what is left out.
+// ---------------------------------------------------------------------------
+var Amp = (function () {
+  'use strict';
+  var OS = 2;                                   // oversampling of the whole chain
+  // J201 fitted to the measured Tillman build (sim/models.lib)
+  var VTO = -1.11, BETA = 0.768e-3, LAMBDA = 2e-3, IS = 1e-14, VT = 0.02585;
+  var RS = 2200, RD1 = 15e3, RD2 = 22e3, VDD = 12, CS2 = 1e-6, C1 = 22e-9, RGATE2 = 47e3, POT = 500e3;
+
+  function jfet(vgs, vds) {                     // drain current
+    var ov = vgs - VTO;
+    if (ov <= 0 || vds <= 0) return 0;
+    if (vds >= ov) return BETA * ov * ov * (1 + LAMBDA * vds);
+    return BETA * vds * (2 * ov - vds) * (1 + LAMBDA * vds);
+  }
+  // common-source stage with an unbypassed source resistor: drain voltage for a gate voltage
+  function stageStatic(vg, rd) {
+    var lo = 0, hi = VDD / (rd + RS), i, id;
+    for (i = 0; i < 40; i++) {
+      id = (lo + hi) / 2;
+      if (jfet(vg - id * RS, VDD - id * (rd + RS)) > id) lo = id; else hi = id;
+    }
+    return { id: id, vd: VDD - id * rd };
+  }
+  var TAB_LO = -4, TAB_STEP = 0.004, TAB_N = 2001, tab1 = new Float64Array(TAB_N), VD1Q, IDQ2, VDQ2;
+  (function () {
+    for (var k = 0; k < TAB_N; k++) tab1[k] = stageStatic(TAB_LO + k * TAB_STEP, RD1).vd;
+    VD1Q = stageStatic(0, RD1).vd;
+    var q = stageStatic(0, RD2);                // stage 2 idles at the same current: its bypass capacitor is open at DC
+    IDQ2 = q.id; VDQ2 = q.vd;
+  })();
+
+  function taper(x) { return (Math.pow(10, 2 * x) - 1) / 99; }   // audio-taper pot: 9 % of its resistance at half rotation
+
+  // biquads (RBJ cookbook), direct form 1 coefficient sets [b0, b1, b2, a1, a2]
+  function biquad(type, fs, f0, q, dB) {
+    var w = 2 * Math.PI * f0 / fs, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), A = Math.pow(10, (dB || 0) / 40);
+    var b0, b1, b2, a0, a1, a2;
+    if (type === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = b0; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
+    else if (type === 'hp') { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = b0; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; }
+    else { b0 = 1 + al * A; b1 = -2 * c; b2 = 1 - al * A; a0 = 1 + al / A; a1 = -2 * c; a2 = 1 - al / A; }  // peak
+    return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+  }
+  // first-order section (1 + s/wz) / (1 + s/wp), bilinear
+  function shelf1(fs, fz, fp) {
+    var K = 2 * fs, wz = 2 * Math.PI * fz, wp = 2 * Math.PI * fp, d = 1 + K / wp;
+    return [(1 + K / wz) / d, (1 - K / wz) / d, 0, (1 - K / wp) / d, 0];
+  }
+  function hp1(fs, f) { var k = Math.exp(-2 * Math.PI * f / fs); return [(1 + k) / 2, -(1 + k) / 2, 0, -k, 0]; }
+  function Filt(co) { this.c = co; this.x1 = this.x2 = this.y1 = this.y2 = 0; }
+  Filt.prototype.run = function (x) {
+    var c = this.c, y = c[0] * x + c[1] * this.x1 + c[2] * this.x2 - c[3] * this.y1 - c[4] * this.y2;
+    this.x2 = this.x1; this.x1 = x; this.y2 = this.y1; this.y1 = y; return y;
+  };
+
+  function invert(m, n) {                       // Gauss-Jordan, m is n x n as an array of rows
+    var a = [], i, j, k, p, t, f;
+    for (i = 0; i < n; i++) { a[i] = m[i].slice(); for (j = 0; j < n; j++) a[i].push(i === j ? 1 : 0); }
+    for (i = 0; i < n; i++) {
+      p = i;
+      for (k = i + 1; k < n; k++) if (Math.abs(a[k][i]) > Math.abs(a[p][i])) p = k;
+      t = a[i]; a[i] = a[p]; a[p] = t;
+      f = a[i][i];
+      for (j = 0; j < 2 * n; j++) a[i][j] /= f;
+      for (k = 0; k < n; k++) if (k !== i) { f = a[k][i]; if (f) for (j = 0; j < 2 * n; j++) a[k][j] -= f * a[i][j]; }
+    }
+    return a.map(function (r) { return r.slice(n); });
+  }
+
+  // Stage 2's drain load: its 22 k drain resistor, the coupling capacitor and the
+  // Fender two-knob tone stack, solved as one linear network (trapezoidal rule).
+  // Nodes: 0 drain, 1 stack input, 2 treble cap, 3 output (treble wiper), 4 slope, 5 bass pot top, 6 mid
+  function toneNetwork(fs, treble, bass) {
+    var n = 7, G = [], C = [], i, j;
+    for (i = 0; i < n; i++) { G.push(new Array(n).fill(0)); C.push(new Array(n).fill(0)); }
+    function st(M, a, b, v) { if (a >= 0) M[a][a] += v; if (b >= 0) M[b][b] += v; if (a >= 0 && b >= 0) { M[a][b] -= v; M[b][a] -= v; } }
+    st(G, 0, -1, 1 / RD2);
+    st(C, 0, 1, 22e-9);
+    st(C, 1, 2, 250e-12);
+    st(G, 2, 3, 1 / (200e3 * (1 - treble) + 1));
+    st(G, 3, 5, 1 / (200e3 * treble + 1));
+    st(G, 1, 4, 1 / 100e3);
+    st(C, 4, 5, 100e-9);
+    st(C, 4, 6, 47e-9);
+    st(G, 5, 6, 1 / (200e3 * bass + 1));
+    st(G, 6, -1, 1 / 6800);
+    st(G, 3, -1, 1 / 2e6);                      // the bootstrapped follower's input
+    var M = [], N = [], k = 2 * fs;
+    for (i = 0; i < n; i++) { M.push([]); N.push([]); for (j = 0; j < n; j++) { M[i][j] = G[i][j] + k * C[i][j]; N[i][j] = k * C[i][j] - G[i][j]; } }
+    var Mi = invert(M, n), A = new Float64Array(n * n), B = new Float64Array(n), s;
+    for (i = 0; i < n; i++) {
+      B[i] = Mi[i][0];
+      for (j = 0; j < n; j++) { s = 0; for (var q = 0; q < n; q++) s += Mi[i][q] * N[q][j]; A[i * n + j] = s; }
+    }
+    return { A: A, B: B };
+  }
+
+  function softLimit(x, lim) {                  // straight to 90 % of the limit, then a short rounded knee
+    var r = x / lim;
+    return r < 0.9 ? x : lim * (0.9 + 0.1 * Math.tanh((r - 0.9) / 0.1));
+  }
+
+  var TP = ['guitar', 'stage1', 'wiper', 'stage2', 'tone', 'recovery', 'pain', 'speaker', 'sound'];
+
+  // src: pickup voltage before the guitar's own loading, in volts, at sample rate fs.
+  // skip: samples at the start to run but not keep (settling time for looped tones).
+  function render(src, fs, p, skip) {
+    var fo = fs * OS, dt = 1 / fo, nOut = src.length - (skip || 0), out = {}, i, k;
+    TP.forEach(function (t) { out[t] = new Float32Array(nOut); });
+    var g = p.gpos !== undefined ? p.gpos : taper(p.gain);
+    g = Math.min(0.999, Math.max(0.0005, g));
+    var Ra = POT * (1 - g), Rb = POT * g, Rtot = RD1 + Ra + Rb;
+    var kth = Rb / Rtot, Rth = Rb * (RD1 + Ra) / Rtot, Rg = Rth + RGATE2;
+    // pickup, cable and the amp's 1 M input: resonant low-pass (2.4 H, 600 pF, about 110 k of load)
+    var pick = new Filt(biquad('lp', fo, 4190, 1.5)), PICK_DC = 0.95;
+    var bright = p.bright ? new Filt(shelf1(fo, 1 / (2 * Math.PI * 220e-12 * Ra), 1 / (2 * Math.PI * 220e-12 * Ra * Rb / (Ra + Rb)))) : null;
+    var net = toneNetwork(fo, p.treble, p.bass), A = net.A, B = net.B, Bd = B[0];
+    var v = new Float64Array(7), hv = new Float64Array(7);
+    v[0] = VDQ2;
+    var I12 = VDD / RD2, uPrev = I12 - IDQ2, vs = IDQ2 * RS, vc1 = 0;
+    var recHp = new Filt(hp1(fo, 8)), recOut = new Filt(hp1(fo, 4.4)), GREC = 4.65;
+    var m = taper(p.master), mb = 100e3 * m, mbl = mb * 56e3 / (mb + 56e3), kMaster = mbl / (100e3 * (1 - m) + mbl);
+    var paHp = new Filt(hp1(fo, 9)), GPA = 22.2, sagV = 0, sagK = dt / (10 * 4700e-6);
+    var damp = p.damping ? [new Filt(biquad('peak', fo, 110, 1.4, 4.9)), new Filt(shelf1(fo, 2170, 4530))] : null;
+    var att = p.atten === 1 ? Math.pow(10, -11.9 / 20) : p.atten === 2 ? Math.pow(10, -18.6 / 20) : 1;
+    var attEq = p.atten ? [new Filt(biquad('peak', fo, 110, 1.4, 1.7)), new Filt(shelf1(fo, 2170, 2600))] : null;
+    // 8 inch guitar speaker in an open-back cabinet: generic, not a measurement of the Eight 15
+    var spk = [new Filt(biquad('hp', fo, 105, 1.2)), new Filt(biquad('hp', fo, 70, 0.7)), new Filt(biquad('peak', fo, 450, 1.0, -2)),
+               new Filt(biquad('peak', fo, 2800, 1.3, 4)), new Filt(biquad('lp', fo, 4800, 0.9)), new Filt(biquad('lp', fo, 6200, 0.7))];
+    var clip2 = 0, clipRec = 0, clipPa = 0, sq = 0, peakSpk = 0;
+    var total = src.length, sPrev = 0, sk = skip || 0;
+    for (i = 0; i < total; i++) {
+      var sNow = src[i] * p.level, o = i - sk;
+      for (k = 0; k < OS; k++) {
+        var x = sPrev + (sNow - sPrev) * (k + 1) / OS;
+        // guitar
+        var vin = PICK_DC * pick.run(x);
+        // stage 1: static curve of the degenerated JFET stage
+        var t = (vin - TAB_LO) / TAB_STEP, ti = t | 0;
+        if (ti < 0) { ti = 0; t = 0; } else if (ti > TAB_N - 2) { ti = TAB_N - 2; t = ti + 1; }
+        var v1 = tab1[ti] + (tab1[ti + 1] - tab1[ti]) * (t - ti) - VD1Q;
+        // coupling capacitor, gain pot and stage 2's gate, which conducts on large positive peaks
+        var vb = bright ? bright.run(v1) : v1;
+        var vth = (vb - vc1) * kth, xg = vth - vs, ig = 0;
+        if (xg > 0.3) {
+          var vd = xg < 0.72 ? xg : 0.72, e, it;
+          for (it = 0; it < 5; it++) {
+            e = IS * Math.exp(vd / VT);
+            vd -= (e - IS - (xg - vd) / Rg) / (e / VT + 1 / Rg);
+          }
+          ig = (xg - vd) / Rg; if (ig < 0) ig = 0;
+        }
+        var vw = vth - ig * Rth, vg = vth - ig * Rg;
+        vc1 += (vb - vc1 - vw) / (RD1 + Ra) * dt / C1;
+        // stage 2 working into the tone stack
+        var j, r, acc;
+        for (r = 0; r < 7; r++) {
+          acc = B[r] * uPrev; j = r * 7;
+          acc += A[j] * v[0] + A[j + 1] * v[1] + A[j + 2] * v[2] + A[j + 3] * v[3] + A[j + 4] * v[4] + A[j + 5] * v[5] + A[j + 6] * v[6];
+          hv[r] = acc;
+        }
+        var E = hv[0] + Bd * I12 - vs, ov = vg - vs - VTO, id = 0;
+        if (ov > 0 && E > 0) {
+          var bo = BETA * ov * ov;
+          id = bo * (1 + LAMBDA * E) / (1 + bo * LAMBDA * Bd);
+          if (E - Bd * id < ov) {               // triode region: the drain has come down to the knee
+            var bt = BETA * (1 + LAMBDA * ov), hb = 2 * bt * ov + 1 / Bd, disc = hb * hb - 4 * bt * E / Bd;
+            var vds = (hb - Math.sqrt(disc > 0 ? disc : 0)) / (2 * bt);
+            id = (E - vds) / Bd;
+          }
+        }
+        var u = I12 - id;
+        for (r = 0; r < 7; r++) v[r] = hv[r] + B[r] * u;
+        uPrev = u;
+        vs += (id + ig - vs / RS) * dt / CS2;
+        var v2 = v[0] - VDQ2;
+        // recovery: follower, then a common-emitter stage on 24 V idling near 14.6 V
+        var rec = -GREC * recHp.run(v[3]);
+        var recL = rec > 0 ? softLimit(rec, 7.3) : -softLimit(-rec, 9.6);   // cut-off above, saturation below
+        if (recL !== rec) clipRec++;
+        recL = recOut.run(recL);
+        // master and power amp
+        var pin = recL * kMaster;
+        var pa = paHp.run(GPA * pin), lim = p.sag ? 0.3 * sagV : 0;
+        var paL = pa > 0 ? softLimit(pa, 15.3 - lim) : -softLimit(-pa, 17.3 - lim);
+        if (paL !== pa) clipPa++;
+        if (p.sag) sagV += ((paL > 0 ? paL / 8 : 0) * 10 - sagV) * sagK;
+        var sp = paL;
+        if (damp) sp = damp[1].run(damp[0].run(sp));
+        if (attEq) sp = att * attEq[1].run(attEq[0].run(sp));
+        var snd = sp;
+        for (r = 0; r < 6; r++) snd = spk[r].run(snd);
+        if (v2 > 3.9 || v2 < -5.6) clip2++;
+        if (k === OS - 1 && o >= 0) {
+          out.guitar[o] = vin; out.stage1[o] = v1; out.wiper[o] = vw; out.stage2[o] = v2; out.tone[o] = v[3];
+          out.recovery[o] = recL; out.pain[o] = pin; out.speaker[o] = sp; out.sound[o] = snd;
+          sq += sp * sp; if (sp > peakSpk) peakSpk = sp; else if (-sp > peakSpk) peakSpk = -sp;
+        }
+      }
+      sPrev = sNow;
+    }
+    var nn = total * OS;
+    out.info = { gpos: g, clip2: clip2 / nn, clipRec: clipRec / nn, clipPa: clipPa / nn,
+                 watts: sq / nOut / 8, peakSpk: peakSpk };
+    return out;
+  }
+
+  // ---- guitar: plucked strings (Karplus-Strong), seeded so that every render is identical ----
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 - 0.5; }; }
+  function midiHz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  // notes: [start s, length s, midi, velocity 0..1]
+  function pluck(notes, fs, seconds) {
+    var n = Math.ceil(seconds * fs), out = new Float32Array(n), rnd = rng(7);
+    notes.forEach(function (nt) {
+      var f = midiHz(nt[2]), vel = nt[3], i;
+      var bright = 0.5 - 0.43 * Math.min(1, f / 500);                           // less loop damping on high strings
+      var D = fs / f - bright, L = Math.floor(D) + 1, fr = L - D;              // loop delay, with the filter's own delay taken off
+      var buf = new Float32Array(L), ex = new Float32Array(L), l1 = 0, l2 = 0, a = 0.06 + 0.3 * vel;
+      var pk = Math.max(1, Math.round(L * 0.17));
+      for (i = 0; i < L; i++) { l1 += a * (rnd() - l1); l2 += a * (l1 - l2); ex[i] = l2; }   // harder picking is brighter
+      for (i = 0; i < L; i++) buf[i] = ex[i] - ex[(i + pk) % L];                // pick position
+      var start = Math.round(nt[0] * fs), end = Math.round((nt[0] + nt[1]) * fs), pos = 0;
+      var decay = Math.pow(0.001, 1 / (f * (f < 200 ? 5.0 : 4.0))), prev = 0, damp = 1, pkv = 0;
+      for (i = 0; i < L; i++) if (Math.abs(buf[i]) > pkv) pkv = Math.abs(buf[i]);
+      for (i = start; i < n; i++) {
+        if (i >= end) { damp *= 0.9995; if (damp < 1e-3) break; }
+        var cur = buf[pos], nx = buf[(pos + 1) % L];
+        var y = cur * (1 - fr) + nx * fr;
+        buf[pos] = decay * ((1 - bright) * y + bright * prev); prev = y;
+        pos = (pos + 1) % L;
+        out[i] += y / pkv * vel * damp;
+      }
+    });
+    var peak = 0, i;
+    for (i = 0; i < n; i++) if (Math.abs(out[i]) > peak) peak = Math.abs(out[i]);
+    if (peak > 0) for (i = 0; i < n; i++) out[i] /= peak;
+    return out;
+  }
+  function tones(freqs, fs, seconds) {
+    var n = Math.round(seconds * fs), out = new Float32Array(n), a = 1 / Math.sqrt(Math.max(1, freqs.length)), i;
+    freqs.forEach(function (f) { var w = 2 * Math.PI * f / fs; for (i = 0; i < n; i++) out[i] += a * Math.sin(w * i); });
+    return out;
+  }
+
+  return { render: render, pluck: pluck, tones: tones, taper: taper, TP: TP, OS: OS };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var P = { gain: 0.5, treble: 0.5, bass: 0.5, master: 0.6, bright: false, sag: false, damping: false, atten: 0, level: 0.25 };
+  var FS = 48000, ctx = null, monGain = null, playing = null, powered = false;
+  var mode = 'riff', riffId = 'shuffle', noteSet = {}, out = null, srcKey = '', srcCache = {};
+  var VFULL = 18;                                // volts at the speaker for digital full scale
+
+  // ---- riffs: [beat, beats, [midi notes], velocity, strum ms] ----
+  function strum(b, len, ns, vel, ms) { return ns.map(function (n, i) { return [b, len, n, vel, (ms || 0) * i]; }); }
+  function seq(list) { return [].concat.apply([], list); }
+  var RIFFS = {
+    shuffle: { name: 'Shuffle in E', bpm: 112, beats: 8, notes: (function () {
+      var o = [], bars = [[40, 47, 49], [45, 52, 54]];
+      bars.forEach(function (c, bar) { for (var b = 0; b < 4; b++) { var up = c[b % 2 ? 2 : 1], t = bar * 4 + b;
+        o = o.concat(strum(t, 0.62, [c[0], up], 0.9, 6), strum(t + 0.667, 0.3, [c[0], up], 0.6, 6)); } });
+      return o; })() },
+    chords: { name: 'Open chords', bpm: 88, beats: 8, notes: seq([
+      strum(0, 2, [43, 47, 50, 55, 59, 67], 0.9, 16), strum(2, 2, [48, 52, 55, 60, 64], 0.8, 16),
+      strum(4, 2, [50, 57, 62, 66], 0.85, 16), strum(6, 2, [43, 47, 50, 55, 59, 67], 1, 16)]) },
+    arp: { name: 'Arpeggio', bpm: 100, beats: 8, notes: [45, 52, 57, 60, 64, 60, 57, 52, 41, 48, 53, 57, 60, 57, 53, 48].map(function (n, i) { return [i * 0.5, 2.2, n, i % 4 === 0 ? 0.9 : 0.65, 0]; }) },
+    lead: { name: 'Lead line', bpm: 108, beats: 9, notes: [[0, .5, 69], [.5, .5, 72], [1, .5, 74], [1.5, 1, 76], [2.5, .5, 74], [3, .5, 72], [3.5, .5, 69], [4, .5, 67], [4.5, 1.5, 69], [6, .5, 64], [6.5, .5, 67], [7, 2, 69]].map(function (n) { return [n[0], n[1], [n[2]], 0.9, 0]; }).map(function (n) { return [n[0], n[1], n[2][0], n[3], 0]; }) },
+    touch: { name: 'Soft to hard', bpm: 75, beats: 7, notes: seq([0.15, 0.3, 0.45, 0.62, 0.8, 1].map(function (v, i) { return strum(i, 0.9, [40, 47, 52, 56, 59, 64], v, 14); })) }
+  };
+  var NOTES = [['E', 82], ['A', 110], ['D', 147], ['G', 196], ['B', 247], ['e', 330], ['1 kHz', 1000]];
+
+  function source() {
+    var key, s;
+    if (mode === 'riff') {
+      key = 'r' + riffId + FS;
+      if (!srcCache[key]) {
+        var r = RIFFS[riffId], spb = 60 / r.bpm;
+        var notes = r.notes.map(function (n) { return [n[0] * spb + n[4] / 1000, n[1] * spb, n[2], n[3]]; });
+        srcCache[key] = { buf: Amp.pluck(notes, FS, r.beats * spb + 0.6), skip: 0 };
+      }
+    } else {
+      var f = NOTES.filter(function (n) { return noteSet[n[1]]; }).map(function (n) { return n[1]; });
+      key = 'n' + f.join(',') + FS;
+      if (!srcCache[key]) srcCache[key] = { buf: Amp.tones(f, FS, 2), skip: FS, freqs: f };
+    }
+    s = srcCache[key]; s.key = key; return s;
+  }
+
+  // ---- render and audio ----
+  var pending = 0;
+  function schedule() { clearTimeout(pending); pending = setTimeout(update, 50); }
+  function update() {
+    var s = source(), same = s.key === srcKey;
+    out = Amp.render(s.buf, FS, P, s.skip);
+    out.freqs = s.freqs || null; out.n = out.guitar.length;
+    var k, t, pk;
+    out.peak = {};
+    for (k = 0; k < Amp.TP.length; k++) {
+      t = out[Amp.TP[k]]; pk = 0;
+      for (var i = 0; i < t.length; i++) { var a = t[i] < 0 ? -t[i] : t[i]; if (a > pk) pk = a; }
+      out.peak[Amp.TP[k]] = pk;
+    }
+    out.loud = 0; pk = 0;
+    for (i = 0; i < out.n; i++) { a = Math.abs(out.guitar[i]); if (a > pk) { pk = a; out.loud = i; } }
+    srcKey = s.key;
+    status();
+    if (powered) play(same);
+  }
+  function play(keepPhase) {
+    var data = $('direct').checked ? out.speaker : out.sound, n = out.n, i;
+    var buf = ctx.createBuffer(1, n, FS), ch = buf.getChannelData(0);
+    for (i = 0; i < n; i++) { var v = data[i] / VFULL; ch[i] = v > 1 ? 1 : v < -1 ? -1 : v; }
+    var now = ctx.currentTime, dur = n / FS, off = 0;
+    if (playing && keepPhase) off = ((now - playing.t0) % dur + dur) % dur;
+    var node = ctx.createBufferSource(), g = ctx.createGain();
+    node.buffer = buf; node.loop = true; node.connect(g); g.connect(monGain);
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + 0.04);
+    node.start(now, off);
+    stop(0.04);
+    playing = { node: node, g: g, t0: now - off, dur: dur };
+  }
+  function stop(fade) {
+    if (!playing) return;
+    var now = ctx.currentTime, p = playing;
+    p.g.gain.cancelScheduledValues(now); p.g.gain.setValueAtTime(p.g.gain.value, now); p.g.gain.linearRampToValueAtTime(0, now + fade);
+    p.node.stop(now + fade + 0.02);
+    playing = null;
+  }
+  function setPower(on) {
+    powered = on;
+    $('power').setAttribute('aria-pressed', on); $('lamp').classList.toggle('on', on);
+    if (on) {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        monGain = ctx.createGain(); monGain.connect(ctx.destination); setMon();
+        if (ctx.sampleRate !== FS) { FS = ctx.sampleRate; srcCache = {}; srcKey = ''; }
+      }
+      ctx.resume(); update();
+      $('hint').textContent = 'Playing. Every control acts on the sound and on the traces below.';
+    } else { stop(0.05); $('hint').textContent = 'Switch POWER on to hear it.'; }
+  }
+  function setMon() { var v = +$('mon').value / 100; $('o-mon').textContent = Math.round(v * 100) + ' %'; if (monGain) monGain.gain.value = v * v * 2; }
+
+  // ---- status line and diagram ----
+  var BLOCKS = [
+    ['Guitar', 'single coil', 0], ['Stage 1', 'JFET, clean, 4.3x', 1], ['GAIN', 'with BRIGHT', 2], ['Stage 2', 'JFET overdrive', 3, 'clip2'],
+    ['Tone stack', 'BASS, TREBLE', 4], ['Recovery', 'two BJTs', 5, 'clipRec'], ['MASTER', '', 6], ['Power amp', 'Class AB, 22x', 7, 'clipPa'], ['Speaker', '8 inch, 8 ohm', 8]];
+  var TPNAME = ['Guitar at the input', 'Stage 1 output (insert A)', 'Gain pot wiper', 'Stage 2 drain (insert B)', 'Tone stack output (insert C)',
+                'Recovery output (insert E)', 'Power amp input (insert F)', 'Speaker terminals', 'Sound from the speaker'];
+  function buildChain() {
+    var h = '';
+    BLOCKS.forEach(function (b, i) {
+      h += '<div class="blk" id="blk' + i + '"><b>' + b[0] + '</b><span>' + b[1] + '</span><em>CLIPPING</em></div>';
+      h += '<div class="wire' + (i === 8 ? ' plain' : '') + '"><span class="tp" title="' + TPNAME[b[2]] + '">' + (b[2] + 1) + '</span></div>';
+    });
+    $('chain').innerHTML = h;
+  }
+  function harmonic(x, f, k) { var re = 0, im = 0, w = 2 * Math.PI * f * k / FS, n = x.length; for (var i = 0; i < n; i++) { re += x[i] * Math.cos(w * i); im += x[i] * Math.sin(w * i); } return 2 * Math.sqrt(re * re + im * im) / n; }
+  function fmtV(v) { return v >= 1 ? v.toFixed(v >= 10 ? 1 : 2) + ' V' : (v * 1000).toFixed(v >= 0.1 ? 0 : 1) + ' mV'; }
+  function status() {
+    var inf = out.info, c2 = inf.clip2 > 0.003, cr = inf.clipRec > 0.003, cp = inf.clipPa > 0.003;
+    $('blk3').classList.toggle('clip', c2); $('blk5').classList.toggle('clip', cr); $('blk7').classList.toggle('clip', cp);
+    var w = inf.peakSpk * inf.peakSpk / 16, s = 'Gain pot at ' + (inf.gpos * 100).toFixed(inf.gpos < 0.1 ? 1 : 0) + ' % of its track. ';
+    s += 'Speaker peak ' + fmtV(inf.peakSpk) + ', which as a sine is ' + (w >= 1 ? w.toFixed(1) : w.toFixed(2)) + ' W. ';
+    if (cp) s += '<b class="w">The power amp is clipping' + (w > 15 && !P.atten ? ' and putting more than the speaker\'s 15 W rating into it' : '') + '.</b> ';
+    else if (c2) s += 'Stage 2 is overdriving; the power amp is clean. ';
+    else s += 'Every stage is within its limits. ';
+    $('status').innerHTML = s;
+    var foot = {};
+    if (out.freqs && out.freqs.length === 1) {
+      ['stage2', 'recovery', 'speaker'].forEach(function (t) {
+        var f = out.freqs[0], h1 = harmonic(out[t], f, 1), h2 = harmonic(out[t], f, 2), h3 = harmonic(out[t], f, 3);
+        foot[t] = '2nd harmonic ' + (100 * h2 / h1).toFixed(1) + ' %, 3rd ' + (100 * h3 / h1).toFixed(1) + ' %';
+      });
+    }
+    Amp.TP.forEach(function (t, i) {
+      $('pk' + i).textContent = t === 'sound' ? 'relative level' : 'peak ' + fmtV(out.peak[t]);
+      $('ft' + i).textContent = foot[t] || FOOT[i];
+    });
+    $('v-gain').textContent = (P.gain * 10).toFixed(1); $('v-treble').textContent = (P.treble * 10).toFixed(1);
+    $('v-bass').textContent = (P.bass * 10).toFixed(1); $('v-master').textContent = (P.master * 10).toFixed(1);
+  }
+  var FOOT = ['After the pickup, cable and 1 M input', 'Inverted and 4.3 times larger', 'What stage 2 is driven with', 'Where the overdrive happens',
+              'Scooped mids, about 16 dB down', 'Level restored', 'After the master', 'What the speaker is driven with', 'After the speaker\'s own response'];
+
+  // ---- scopes ----
+  var canv = [];
+  function buildScopes() {
+    var h = '';
+    Amp.TP.forEach(function (t, i) {
+      h += '<div class="scope"><header><span class="tp">' + (i + 1) + '</span>' + TPNAME[i] + '<span class="v" id="pk' + i + '"></span></header>' +
+           '<canvas id="cv' + i + '" role="img" aria-label="Waveform: ' + TPNAME[i] + '"></canvas><footer id="ft' + i + '"></footer></div>';
+    });
+    $('scopes').innerHTML = h;
+    Amp.TP.forEach(function (t, i) { canv.push($('cv' + i)); });
+  }
+  function nice(v) { var e = Math.pow(10, Math.floor(Math.log10(v || 1e-6))), m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; }
+  function draw() {
+    requestAnimationFrame(draw);
+    if (!out) return;
+    var css = getComputedStyle(document.documentElement), colT = css.getPropertyValue('--trace'), colG = css.getPropertyValue('--grid'), colM = css.getPropertyValue('--muted');
+    var n = out.n, W = Math.round(+$('tb').value / 1000 * FS), start;
+    if (mode === 'notes') start = 0;
+    else {
+      var pos = playing ? Math.floor(((ctx.currentTime - playing.t0) % playing.dur) * FS) : out.loud + Math.round(0.15 * FS);
+      start = pos - W;
+      var g = out.guitar, lim = Math.round(0.03 * FS);         // steady the picture on a rising zero crossing
+      for (var b = 0; b < lim; b++) { var a = ((start - b) % n + n) % n, a0 = (a - 1 + n) % n; if (g[a0] < 0 && g[a] >= 0) { start -= b; break; } }
+    }
+    var dpr = window.devicePixelRatio || 1;
+    for (var k = 0; k < canv.length; k++) {
+      var c = canv[k], w = c.clientWidth, h = c.clientHeight;
+      if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+      var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+      var t = out[Amp.TP[k]], full = nice(out.peak[Amp.TP[k]] * 1.05), mid = h / 2, sc = (h / 2 - 4) / full;
+      x.strokeStyle = colG; x.lineWidth = 1; x.beginPath();
+      for (var q = -1; q <= 1; q += 0.5) { var y = Math.round(mid - q * full * sc) + 0.5; x.moveTo(0, y); x.lineTo(w, y); }
+      for (q = 1; q < 4; q++) { var xx = Math.round(w * q / 4) + 0.5; x.moveTo(xx, 0); x.lineTo(xx, h); }
+      x.stroke();
+      x.strokeStyle = colT; x.lineWidth = 1.6; x.lineJoin = 'round'; x.beginPath();
+      for (var i = 0; i < W; i++) { var v = t[((start + i) % n + n) % n], px = i * w / (W - 1), py = mid - v * sc; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+      x.stroke();
+      x.fillStyle = colM; x.font = '11px system-ui, sans-serif';
+      x.fillText(k === 8 ? '' : '+' + fmtV(full), 4, 13); x.fillText(k === 8 ? '' : '-' + fmtV(full), 4, h - 5);
+    }
+  }
+
+  // ---- knobs ----
+  function knob(el) {
+    var key = el.dataset.k, def = +el.dataset.def / 10, ticks = '';
+    for (var i = 0; i <= 10; i++) { var a = (-135 + 27 * i) * Math.PI / 180; ticks += '<line x1="' + (50 + 44 * Math.sin(a)).toFixed(1) + '" y1="' + (50 - 44 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + 48 * Math.sin(a)).toFixed(1) + '" y2="' + (50 - 48 * Math.cos(a)).toFixed(1) + '" stroke="#ece7da" stroke-width="' + (i % 5 ? 1 : 2) + '"/>'; }
+    el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + ticks + '<circle cx="50" cy="50" r="38" fill="#0c0d0f" stroke="#55585f" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="#2a2b30"/><g class="ptr"><rect x="48.2" y="13" width="3.6" height="24" rx="1.8" fill="#f4f1e8"/></g></svg>';
+    el.setAttribute('role', 'slider'); el.tabIndex = 0; el.setAttribute('aria-label', key); el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', 10);
+    function set(v, quiet) { v = Math.max(0, Math.min(1, v)); P[key] = v; el.querySelector('.ptr').setAttribute('transform', 'rotate(' + (-135 + 270 * v) + ' 50 50)'); el.setAttribute('aria-valuenow', (v * 10).toFixed(1)); if (!quiet) schedule(); }
+    set(def, true);
+    var y0, v0;
+    el.addEventListener('pointerdown', function (e) { el.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = P[key]; el.focus(); e.preventDefault(); });
+    el.addEventListener('pointermove', function (e) { if (el.hasPointerCapture(e.pointerId)) set(v0 + (y0 - e.clientY) / 160); });
+    el.addEventListener('wheel', function (e) { e.preventDefault(); set(P[key] + (e.deltaY < 0 ? 0.02 : -0.02)); }, { passive: false });
+    el.addEventListener('dblclick', function () { set(def); });
+    el.addEventListener('keydown', function (e) {
+      var d = { ArrowUp: 0.02, ArrowRight: 0.02, ArrowDown: -0.02, ArrowLeft: -0.02, PageUp: 0.1, PageDown: -0.1 }[e.key];
+      if (d) { set(P[key] + d); e.preventDefault(); } else if (e.key === 'Home') { set(0); e.preventDefault(); } else if (e.key === 'End') { set(1); e.preventDefault(); }
+    });
+  }
+
+  // ---- wiring up ----
+  function chips() {
+    var h = '';
+    Object.keys(RIFFS).forEach(function (id) { h += '<button class="chip" data-riff="' + id + '" aria-pressed="false">' + RIFFS[id].name + '</button>'; });
+    $('riffs').innerHTML = h; h = '';
+    NOTES.forEach(function (n) { h += '<button class="chip" data-note="' + n[1] + '" aria-pressed="false">' + (n[1] === 1000 ? n[0] : n[0] + ' ' + n[1] + ' Hz') + '</button>'; });
+    $('notes').innerHTML = h;
+    paint();
+    $('riffs').addEventListener('click', function (e) { var id = e.target.dataset.riff; if (!id) return; mode = 'riff'; riffId = id; paint(); update(); });
+    $('notes').addEventListener('click', function (e) {
+      var f = e.target.dataset.note; if (!f) return;
+      if (mode !== 'notes') { mode = 'notes'; noteSet = {}; }
+      noteSet[f] = !noteSet[f];
+      if (!NOTES.some(function (n) { return noteSet[n[1]]; })) { mode = 'riff'; }
+      paint(); update();
+    });
+  }
+  function paint() {
+    [].forEach.call(document.querySelectorAll('[data-riff]'), function (b) { b.setAttribute('aria-pressed', mode === 'riff' && b.dataset.riff === riffId); });
+    [].forEach.call(document.querySelectorAll('[data-note]'), function (b) { b.setAttribute('aria-pressed', mode === 'notes' && !!noteSet[b.dataset.note]); });
+  }
+  buildChain(); buildScopes(); chips();
+  [].forEach.call(document.querySelectorAll('.knob'), knob);
+  $('power').addEventListener('click', function () { setPower(!powered); });
+  $('bright').addEventListener('click', function () { P.bright = !P.bright; this.setAttribute('aria-pressed', P.bright); update(); });
+  $('level').addEventListener('input', function () { P.level = +this.value / 1000; $('o-level').textContent = this.value + ' mV'; schedule(); });
+  $('mon').addEventListener('input', setMon);
+  $('direct').addEventListener('change', function () { if (powered) play(true); });
+  ['sag', 'damping'].forEach(function (id) { $(id).addEventListener('change', function () { P[id] = this.checked; update(); }); });
+  $('atten').addEventListener('change', function () { P.atten = +this.value; update(); });
+  $('o-level').textContent = $('level').value + ' mV'; setMon();
+  update(); draw();
+  window.__sim = { P: P, update: update, state: function () { return out; } };
+})();
+</script>
+</body>
+</html>

@@ -431,6 +431,7 @@ def main(name):
     if not placed:
         print('patch area: no free space found')
 
+    pcbgen.tidy_silk(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)
 
@@ -513,5 +514,11 @@ NOTES = {}
 
 if __name__ == '__main__':
     board_name = sys.argv[1] if len(sys.argv) > 1 else 'poweramp'
-    main(board_name)
+    if len(sys.argv) > 2 and sys.argv[2] == 'silk':     # redo the labels on the routed board
+        p = os.path.join(OUT, board_name + '.kicad_pcb')
+        b = pcbnew.LoadBoard(p)
+        pcbgen.tidy_silk(b)
+        pcbnew.SaveBoard(p, b)
+    else:
+        main(board_name)
     fab(board_name)

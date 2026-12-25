@@ -221,7 +221,7 @@ def assembly(tmp, board_rot, board_sign, extra=()):
 
 
 def stand(tmp):
-    """The two bench test stand feet (test_stand.svg), as stepped blocks."""
+    """The bench test stand (test_stand.svg): feet, sill and cross rail, as blocks."""
     import teststand as S
     T, half = L.PANEL_T, L.PANEL_H / 2
     base = -half - S.LIFT
@@ -232,13 +232,18 @@ def stand(tmp):
         def blk(u0, u1, v0, v1):
             m.box((x0, v0, -T - u1), (x1, v1, -T - u0), PLY)
         blk(0, S.HEEL, base, base + 18)                       # rail along the bench
-        blk(-T - S.TOE, 0, base, -half - 1.0)                 # toe and the ledge under the panel
+        blk(-S.GROOVE, 0, base, base + S.LAP)                 # under the sill
+        blk(-S.GROOVE - S.FINGER_W, -S.GROOVE, base, -half + S.FINGER)   # finger in front of the panel
+        toe = [(-T - S.TOE, base), (-S.GROOVE - S.FINGER_W, base), (-S.GROOVE - S.FINGER_W, -half + S.FINGER),
+               (-T - S.TOE, base + 10)]
+        m.prism([(x0, v, -T - u) for u, v in toe], [(x1, v, -T - u) for u, v in toe], PLY)
         blk(0, 24, base + 18, half)                           # post against the panel
         brace = [(24, base + 18), (75, base + 18), (24, 5)]
         m.prism([(x0, v, -T - u) for u, v in brace], [(x1, v, -T - u) for u, v in brace], PLY)
-    vb = -L.SCREW_DY / 2                                      # front brace, flat behind the panel
-    m.box((-L.SCREW_DX + 1.5, vb - 1.5, -T - S.BRACE_D), (L.SCREW_DX - 1.5, vb + 1.5, -T), PLY)
-    m.box((-L.SCREW_DX - 1.5, vb - 1.5, -T - S.BRACE_TAB[1]), (L.SCREW_DX + 1.5, vb + 1.5, -T - S.BRACE_TAB[0]), PLY)
+    e, p = S.SILL_L / 2, L.PANEL_W / 2 + S.SIDE               # sill under the panel, with its ears
+    m.box((-e, base, -T), (e, -half, 0), PLY)
+    for a, b in ((-e, -p), (p, e)):
+        m.box((a, -half, -T), (b, -half + S.EAR, 0), PLY)
     m.box((-S.RAIL_L / 2, base, -T - S.RAIL_U - 1.5), (S.RAIL_L / 2, base + 18, -T - S.RAIL_U + 1.5), PLY)
     return m.write(os.path.join(tmp, 'stand.wrl'))
 

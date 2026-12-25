@@ -28,7 +28,7 @@ JACK_FACE_TO_ORIGIN = 16.7    # panel rear face to pad T (the footprint origin)
 JACK_AXIS_OFFSET = 8.115      # footprint origin to the jack axis
 
 # ---- preamp board ------------------------------------------------------
-PRE_W, PRE_D = 150.0, 70.0
+PRE_W, PRE_D = 150.0, 76.0     # the last 12 mm is the marking strip
 PRE_PX0 = 7.0                 # panel position of the board's x = 0 edge
 # panel positions of the board-mount parts
 PX = {'J1': -128.0, 'RV1': -98.0, 'RV2': -64.0, 'RV3': -34.0, 'RV4': -4.0}
@@ -46,7 +46,11 @@ def pre_x(ref):
 
 PREAMP = {
     'name': 'preamp',
-    'title': 'GUITAR AMP PREAMP',
+    'title': 'DISCRETE 15 PREAMP',
+    'board': 'PREAMP',
+    # top silkscreen marking block: top-left corners of the name, the serial label box
+    # and the first check box
+    'marks': {'name': (13.0, 66.3), 'serial': (44.0, 66.3), 'checks': (95.0, 66.3)},
     'label_at': (75, 67.3),       # centre of the label, in free copper
     'patch': [(31, 4, 30.0, 55.5)],
     'patch_rails': [{0: 'GND', 1: 'GND', 29: '+12V', 30: '+24V'}],   # column: net
@@ -94,7 +98,9 @@ TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
 
 POWERAMP = {
     'name': 'poweramp',
-    'title': 'GUITAR AMP POWER AMP',
+    'title': 'DISCRETE 15 POWER AMP',
+    'board': 'POWER AMP',
+    'marks': {'name': (50.5, 57.3), 'serial': (75.5, 57.3), 'checks': (8.0, 74.5)},
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
     'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks

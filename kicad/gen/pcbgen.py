@@ -32,7 +32,11 @@ SYSLIB = '/usr/share/kicad/footprints/'
 OX, OY = 40.0, 40.0          # board origin on the page
 GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
-VERSION, AUTHOR, DATE = '0.2', 'Casey Dunn', '2026-12-24'
+NAME, REV, AUTHOR, DATE = 'DISCRETE 15', 'A', 'Casey Dunn', '2026-12-25'
+SERIAL_BOX = (45.0, 7.5)      # outlined box for a printed serial number label
+CHECK = 6.35                  # solid boxes to mark by hand
+CHECKS = ('BUILT', 'TEST')
+FONT = 'Liberation Sans'      # the name only; small text stays in KiCad's stroke font
 RING = 0.5                   # least annular ring on two-lead parts, for rework
 MODELS = {'Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm': 'sk129.wrl',
           'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
@@ -142,6 +146,80 @@ def rework_pads(board):
             w, h = max(pcbnew.ToMM(size.x), want), max(pcbnew.ToMM(size.y), want)
             if pitch - max(w, h) >= 0.8:
                 pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(w), mm(h)))
+
+
+def tidy_silk(board):
+    """Move each top-side reference or test point name to a clear spot beside its part:
+    level, one size, and off pads, other parts, other text and the board edge."""
+    t = pcbnew.ToMM
+    edge = board.GetBoardEdgesBoundingBox()
+    ex0, ey0, ex1, ey1 = t(edge.GetLeft()), t(edge.GetTop()), t(edge.GetRight()), t(edge.GetBottom())
+
+    def box(bb, grow=0.0):
+        return (t(bb.GetLeft()) - grow, t(bb.GetTop()) - grow, t(bb.GetRight()) + grow, t(bb.GetBottom()) + grow)
+
+    def hit(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    fps = [f for f in board.GetFootprints() if not f.IsFlipped()]
+    pads, yards = [], {}
+    for f in fps:
+        for p in f.Pads():
+            pads.append(box(p.GetBoundingBox(), 0.15))
+        f.BuildCourtyardCaches()
+        cb = f.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        if cb.GetWidth() > 0:
+            yards[f.GetReference() + str(f.GetPosition())] = (f, box(cb))
+    fixed = [box(d.GetBoundingBox(), 0.2) for d in board.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS]
+    placed, moved, stuck = [], 0, []
+    todo = []
+    for f in fps:
+        name = f.GetReference()
+        if name.startswith(('PATCH', 'MH', 'HS')):
+            continue
+        field = f.Value() if name.startswith('TP') else f.Reference()
+        if not field.IsVisible() or field.GetLayer() != pcbnew.F_SilkS:
+            continue
+        own = box(f.GetCourtyard(pcbnew.F_CrtYd).BBox())
+        if own[2] - own[0] <= 0:
+            own = box(f.GetBoundingBox(False, False))
+        p = field.GetPosition()
+        inside = own[0] < t(p.x) < own[2] and own[1] < t(p.y) < own[3]
+        if inside and len(list(f.Pads())) == 2 and not name.startswith(('TP', 'JP', 'J')):
+            placed.append(box(field.GetBoundingBox(), 0.1))     # printed under the part's body: leave it
+            continue
+        todo.append((f, field, own))
+    for f, field, own in sorted(todo, key=lambda q: (q[2][1], q[2][0])):
+        size = t(field.GetTextSize().x)
+        w, h = len(field.GetText()) * size * 0.95 + 0.3, size * 1.35
+        cx, cy = (own[0] + own[2]) / 2, (own[1] + own[3]) / 2
+        g = 0.35
+        cands = [(cx, own[1] - g - h / 2), (cx, own[3] + g + h / 2),
+                 (own[2] + g + w / 2, cy), (own[0] - g - w / 2, cy),
+                 (own[0] + w / 2, own[1] - g - h / 2), (own[2] - w / 2, own[1] - g - h / 2),
+                 (own[0] + w / 2, own[3] + g + h / 2), (own[2] - w / 2, own[3] + g + h / 2),
+                 (own[2] + g + w / 2, own[1] + h / 2), (own[0] - g - w / 2, own[1] + h / 2),
+                 (own[2] + g + w / 2, own[3] - h / 2), (own[0] - g - w / 2, own[3] - h / 2)]
+        for x, y in cands:
+            b = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+            if b[0] < ex0 + 0.6 or b[1] < ey0 + 0.6 or b[2] > ex1 - 0.6 or b[3] > ey1 - 0.6:
+                continue
+            if any(hit(b, o) for o in pads) or any(hit(b, o) for o in placed) or any(hit(b, o) for o in fixed):
+                continue
+            if any(hit(b, yb) for g2, yb in yards.values() if g2 is not f):
+                continue
+            field.SetTextAngleDegrees(0)
+            field.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+            field.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+            field.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+            placed.append(b)
+            moved += 1
+            break
+        else:
+            placed.append(box(field.GetBoundingBox(), 0.1))
+            stuck.append(f.GetReference())
+    print('silkscreen: %d labels placed clear, %d left where they were%s' % (
+        moved, len(stuck), ' (' + ' '.join(sorted(stuck)) + ')' if stuck else ''))
 
 
 def bottom_silk(board):
@@ -288,6 +366,7 @@ def build(spec):
         s.SetLayer(layer)
         s.SetWidth(mm(width))
         board.Add(s)
+        return s
 
     shape(pcbnew.Edge_Cuts, pcbnew.SHAPE_T_RECT, (0, 0), (w, d))
     for a, b in spec.get('notes', []):
@@ -295,13 +374,46 @@ def build(spec):
 
     # board label on the bottom silkscreen, mirrored so it reads from the bottom
     t = pcbnew.PCB_TEXT(board)
-    t.SetText('%s  v%s  %s  %s' % (spec['title'], VERSION, AUTHOR, DATE))
+    t.SetText('%s  REV %s  %s  %s' % (spec['title'], REV, AUTHOR, DATE))
     t.SetLayer(pcbnew.B_SilkS)
     t.SetMirrored(True)
     t.SetTextSize(pcbnew.VECTOR2I(mm(1.4), mm(1.4)))
     t.SetTextThickness(mm(0.22))
     t.SetPosition(P(*spec['label_at']))
     board.Add(t)
+
+    # top silkscreen marking block: name, board and revision; a box for a serial
+    # number label; solid boxes to mark when the board is built and tested
+    def top_text(text, x, y, size, bold=False, font=None):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(text)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(size * (0.2 if bold else 0.14)))
+        if font:
+            t.SetUnresolvedFontName(font)
+            t.ResolveFont(None)
+            t.SetBold(bold)
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+        t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_TOP)
+        t.SetPosition(P(x, y))
+        board.Add(t)
+
+    mk = spec.get('marks')
+    if mk:
+        x, y = mk['name']
+        top_text(NAME, x, y, 2.6, bold=True, font=FONT)
+        top_text('%s   REV %s' % (spec['board'], REV), x, y + 4.3, 1.1)
+        top_text(DATE, x, y + 6.2, 1.0)
+        x, y = mk['serial']
+        shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (x, y), (x + SERIAL_BOX[0], y + SERIAL_BOX[1]), 0.15)
+        top_text('S/N', x + 1.0, y + SERIAL_BOX[1] / 2 - 0.5, 0.9)
+        x, y = mk['checks']
+        for i, cap in enumerate(CHECKS):
+            cx = x + i * (CHECK + 2.2)
+            s = shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (cx, y), (cx + CHECK, y + CHECK), 0.1)
+            s.SetFilled(True)
+            top_text(cap, cx, y + CHECK + 0.6, 0.85)
 
     # ground zones on both layers, with thermal spokes so ground pads solder
     # and desolder easily. Traces go on the bottom, so the top stays whole.

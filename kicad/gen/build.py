@@ -12,7 +12,8 @@ import os
 from schgen import Sheet, uid
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DATE = '2026-12-23'
+DATE = '2026-12-25'
+REV = 'A'
 
 R, C, CP = 'Device:R', 'Device:C', 'Device:C_Polarized'
 POT, TRIM = 'Device:R_Potentiometer', 'Device:R_Potentiometer_Trim'
@@ -24,6 +25,7 @@ def sub(name, title):
     """One root sheet, and so one project and one board, per call."""
     s = Sheet(name, name, title, paper='A3')
     s.date = DATE
+    s.rev = REV
     return s
 
 
