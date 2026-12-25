@@ -109,8 +109,8 @@ def speaker(shift):
     p.cyl_y(cx, cz, y + 26, 4.0, 46.0, SURROUND)       # dust cap
     for d, y0, ln in ((176, 3, 14), (150, 17, 14), (120, 31, 14), (92, 45, 12)):
         p.cyl_y(cx, cz, y + y0, ln, d, BASKET)         # basket
-    p.cyl_y(cx, cz, y + 57, 30.0, 96.0, MAGNET)
-    p.cyl_y(cx, cz, y + 87, 5.0, 60.0, BASKET)
+    # magnet as measured on the Eight 15: 85 mm across, its back 83 mm from the mounting face
+    p.cyl_y(cx, cz, y + 57, 26.0, 85.0, MAGNET)
     return p
 
 

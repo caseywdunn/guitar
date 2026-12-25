@@ -979,9 +979,10 @@ Changes after a look at the routed layouts.
 | J11, power light | Power amp, 36 mm behind the panel | 9 mm sideways from the light |
 | SW1 pads, bright | Preamp, front edge | 6 mm sideways from the switch |
 
-- The panel's power parts are now in wiring order: DC jack, fuse, power
-  switch, then the light and earth stud at the end next to J3. Before, the
-  wire ran jack, back to the fuse, back to the switch, then across to J3.
+- The panel's power parts, left to right: power switch, light, fuse, DC
+  jack, earth stud. The jack is at the right-hand end beside the earth
+  stud, and the supply wire still runs one way: jack, fuse, switch, then
+  back to J3. The light's two wires to J11 are about 50 mm long.
 - C23 no longer sits between J2 and the back edge. TP27 moved off JP2.
 - The patch area stays 6 mm from every connector, jumper and trimmer, off
   the board title, and out from under the panel parts. The power amp has
@@ -1046,8 +1047,11 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 - Heatsink spacing: 8 mm from the emitter resistors R31 and R32, 11.7 mm
   from the sag resistor R37, 5.9 mm between the two heatsinks, 3.4 mm from
   J3, 8.8 mm from the back patch area and 4.7 mm from the board edge.
-- In the cabinet the back of the board is 8 mm behind the speaker magnet
-  and the heatsink tops are 34 mm below it, from the block model.
+- In the cabinet the heatsink tops are 39 mm below the underside of the
+  speaker magnet and the heatsinks start 17 mm behind its back. The board's
+  front edge reaches 1 mm under the magnet, 77 mm below it. Magnet as
+  measured: 85 mm across, back 83 mm from the mounting face, taken as the
+  face against the baffle.
 
 - C24 (2200 uF) moved to the front corner, just behind the light and earth
   stud; C26 (sag reservoir) sits behind it. Both are away from the

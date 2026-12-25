@@ -153,11 +153,13 @@ POWERAMP = {
 # ---- panel parts on wires (panel position, height above the knob line) --
 WIRED = {
     'SW1': (-81.0, 22.0),     # bright, directly above its pads on the preamp board
-    # Power entry, in wiring order; the switch's wires run back to J3 at the board's back edge:
-    'J7': (40.0, 22.0),       # DC input
-    'F1': (72.0, 22.0),       # fuse holder
-    'SW2': (104.0, 22.0),     # power switch
-    'D2': (122.0, 22.0),      # power light, above its pads J11 (panel x 109 to 114)
+    # Power parts, left to right: switch, light, fuse, then the DC input beside the earth stud.
+    # The supply wire runs one way, jack to fuse to switch; the switch's wires run back to J3
+    # at the board's back edge.
+    'SW2': (44.0, 22.0),      # power switch
+    'D2': (64.0, 22.0),       # power light; its pads J11 are at panel x 109 to 114
+    'F1': (88.0, 22.0),       # fuse holder
+    'J7': (116.0, 22.0),      # DC input
     'H1': (138.0, 22.0),      # earth stud
 }
 # The wired parts sit 22 mm above the knob line, so their bodies clear the

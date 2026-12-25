@@ -115,10 +115,10 @@ details li { margin: 4px 0; max-width: 80ch; }
     <div class="ctl"><div class="knob" data-k="bass" data-def="5"></div><span class="lbl">BASS</span><span class="sub" id="v-bass"></span></div>
     <div class="ctl"><div class="knob" data-k="master" data-def="6"></div><span class="lbl">MASTER</span><span class="sub" id="v-master"></span></div>
     <div class="spacer"></div>
-    <div class="ctl"><div class="jack small"></div><span class="lbl">36 V DC</span><span class="sub">CENTRE +</span></div>
-    <div class="ctl"><div class="fuse"></div><span class="lbl">FUSE</span><span class="sub">T 3.15 A</span></div>
     <div class="ctl"><button class="toggle" id="power" aria-pressed="false" aria-label="Power: turns the sound on and off"></button><span class="lbl">POWER</span><span class="sub"></span></div>
     <div class="ctl"><div class="lamp" id="lamp"></div><span class="lbl">ON</span><span class="sub"></span></div>
+    <div class="ctl"><div class="fuse"></div><span class="lbl">FUSE</span><span class="sub">T 3.15 A</span></div>
+    <div class="ctl"><div class="jack small"></div><span class="lbl">36 V DC</span><span class="sub">CENTRE +</span></div>
     <div class="ctl"><div class="stud"></div><span class="lbl">EARTH</span><span class="sub"></span></div>
   </div>
 </section>
@@ -483,6 +483,7 @@ var Amp = (function () {
     var s = source(), same = s.key === srcKey;
     out = Amp.render(s.buf, FS, P, s.skip);
     out.freqs = s.freqs || null; out.n = out.guitar.length;
+    if (mode === 'off') Amp.TP.forEach(function (t) { out[t].fill(0); });   // no signal: drop the model's settling residue
     var k, t, pk;
     out.peak = {};
     for (k = 0; k < Amp.TP.length; k++) {
@@ -603,7 +604,7 @@ var Amp = (function () {
       var c = canv[k], w = c.clientWidth, h = c.clientHeight;
       if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
       var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-      var t = out[Amp.TP[k]], full = nice(out.peak[Amp.TP[k]] * 1.05), mid = h / 2, sc = (h / 2 - 4) / full;
+      var t = out[Amp.TP[k]], full = Math.max(nice(out.peak[Amp.TP[k]] * 1.05), 0.001), mid = h / 2, sc = (h / 2 - 4) / full;
       x.strokeStyle = colG; x.lineWidth = 1; x.beginPath();
       for (var q = -1; q <= 1; q += 0.5) { var y = Math.round(mid - q * full * sc) + 0.5; x.moveTo(0, y); x.lineTo(w, y); }
       for (q = 1; q < 4; q++) { var xx = Math.round(w * q / 4) + 0.5; x.moveTo(xx, 0); x.lineTo(xx, h); }
