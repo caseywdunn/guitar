@@ -59,8 +59,9 @@ def netlist(board):
         if not fp or not fp[0][1]:
             continue
         ts = find(c, 'tstamps')
+        dnp = any(find(q, 'name')[0][1] == 'dnp' for q in find(c, 'property'))
         comps[find(c, 'ref')[0][1]] = (find(c, 'value')[0][1], fp[0][1],
-                                       ts[0][1] if ts else '')
+                                       ts[0][1] if ts else '', dnp)
     pads = {}
     for n in find(find(doc, 'nets')[0], 'net'):
         name = find(n, 'name')[0][1]
@@ -306,10 +307,11 @@ def build(spec):
 
     def add(ref, x, y, rot, corner=False, bottom=False):
         """Place by origin, or with the courtyard's top-left at x, y."""
-        value, fpid, ts = comps.pop(ref)
+        value, fpid, ts, dnp = comps.pop(ref)
         fp = load(fpid)
         fp.SetReference(ref)
         fp.SetValue(value)
+        fp.SetDNP(dnp)                # not fitted, as the schematic marks it
         if ts:
             fp.SetPath(pcbnew.KIID_PATH('/' + ts))
         board.Add(fp)                 # must be on the board before it is flipped

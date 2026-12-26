@@ -77,9 +77,9 @@ PREAMP = {
         # tone stack
         (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13', 'JP8', 'J15']),
         # bright switch pads and capacitor, then stage 2
-        (82, 10, 40, ['SW1', 'C2', 'C1', 'JP7', 'J14', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'TP4', 'C3', 'C4']),
+        (82, 10, 40, ['SW1', 'C2', 'C1', 'JP7', 'J14', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'RV8', 'TP4', 'C3', 'C4']),
         # stage 1, behind the input jack
-        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
+        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'RV7', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
         # supply regulators, along the back
         (46, 40, 78, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10']),
     ],

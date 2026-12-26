@@ -34,7 +34,7 @@ To regenerate: `conda run -n spice python tools/sim_figures.py`.
   out at about half the measured figure, so the real preamp will probably
   distort somewhat more, and earlier, than shown here.
 - **J201s vary widely.** Another device can differ by roughly 50 % in gain.
-  The drain resistors are selected or trimmed on test to restore the bias.
+  Each drain load has a trimmer (RV7, RV8) to restore the bias.
 - **The power and driver transistor models are generic**, built from
   datasheet figures. Bias, clipping level and stability are more reliable
   than the distortion percentages. Expect 13 to 15 W clean from the real

@@ -55,9 +55,9 @@ for comparison.
   drains toward the supply without adding swing; the drain resistors
   below are centred for 12 V. The recovery stage is where the extra
   rail buys headroom. See Simulation notes.
-- Select or adjust drain resistors to accommodate JFET variability
-  (a 50 k trimmer in place of each drain resistor, or select on test
-  for the drain voltages given below).
+- JFET variability: each drain load is 10 k in series with a 50 k
+  trimmer (RV7 for stage 1, RV8 for stage 2), set for the drain
+  voltages given below. See Breadboard results.
 - Experiment with source degeneration, partial source resistor
   bypassing, and asymmetric biasing to shape overdrive.
 - Initially avoid diode clipping; obtain distortion through
@@ -933,9 +933,11 @@ checked.
 
 **To decide or check.**
 
-- **J201 in TO-92 is discontinued by onsemi.** Needed for the breadboard.
-  Sources are InterFET or old stock; otherwise solder MMBFJ201 (SOT-23) to
-  SIP adapter boards. Buy ten or so and sort by Idss.
+- **J201 in TO-92 is discontinued by onsemi.** Decided 25 December 2026:
+  use MMBFJ201 (SOT-23) soldered straight to the board at Q12 and Q13 on
+  the bottom; the TO-92 positions Q1 and Q2 stay empty. Buy ten or so and
+  as spares; they are not sorted, the drain trimmers take up the spread.
+  The breadboard still needs two on SOT-23 to SIP adapters.
 - **Bourns PTD901 pots in 500 k and 200 k audio taper** are often not
   stocked. Check before committing; the footprint is specific to them.
 - **C3, C10, C12, C17 (1 uF film, 5 mm pitch):** body widths vary from
@@ -958,6 +960,53 @@ KiCad's symbols and footprints number them, not against data sheets;
 capacitor voltage ratings against their rails; all resistor values are
 E24; TO-92 parts use the 2.54 mm splayed footprint, which also suits the
 socket strips.
+
+**Buying notes (25 December 2026).**
+
+- All electrolytics are 50 V. The 220 uF feedback capacitor (C19) must be
+  an 8 mm case, which at 50 V means 8 x 16 or 8 x 20 mm; most 220 uF 50 V
+  parts are 10 mm and do not fit the footprint.
+- Every pin header (1, 2 and 4 way) is cut from 40-way breakaway strip;
+  two strips cover both boards. One bag of jumper shunts, plus one rated
+  3 A for the sag jumper JP2.
+- 0.33 ohm 2 W: buy three, two for R31 and R32 and one for R38 if current
+  feedback is tried (it dissipates about 0.6 W at full power).
+- 50 k multi-turn trimmers: buy four, one for the power amp (RV5), two for
+  the preamp JFET drains (RV7, RV8), one spare.
+- C5: try 220 pF and 270 pF on the breadboard against 250 pF. If 220 pF
+  sounds the same it matches C2 and drops the odd value.
+
+**Breadboard decisions (25 December 2026).**
+
+- JFETs: MMBFJ201 on SOT-23 to SIP adapters.
+- Drain resistors: a 50 k trimmer in place of R4 (15 k) and of R7 (22 k).
+  Set the stage 1 drain to 8.3 V and the stage 2 drain to 6.6 V, then lift
+  each trimmer out and measure it. Record the values with the device's
+  Idss.
+- Supply: build the 78L24 and 78L12 regulators with their capacitors on
+  the breadboard and feed them 36 V, as on the board. The Tillman
+  measurements showed bench-supply ripple reaching the output.
+- Pass limits and bring-up order: not written yet.
+
+**Breadboard results, stages 1 and 2 (25 December 2026).** Built on the
+breadboard regulators with parts on hand, 100 k load after C4, 1 kHz.
+
+- With 15 k and 22 k drain loads the two JFETs idled at 0.125 mA and
+  0.148 mA (sources 0.275 V and 0.326 V), about half the modelled
+  0.25 mA. Drains sat at 10.1 V and 8.75 V on a 12.05 V rail, not 8.3 V
+  and 6.6 V. Hitting the targets with these devices needs about 30 k and
+  37 k.
+- Gain at full gain pot: 50x (66x simulated). In phase.
+- Gain pot centred, 0.6 V peak to peak in: 4.25 V peak to peak, 9.5 %
+  distortion, 9.4 % second harmonic, 1.6 % third. As simulated.
+- Gain pot full, 0.6 V peak to peak in: 11.1 V peak to peak, 32 % second,
+  16 % third, peaks +4.4 V and -6.7 V. More lopsided and less square than
+  simulated (18 % second, 66 % third), because stage 2's drain was high.
+  Not yet repeated at the target drain voltages.
+- Decision: trimmers on the board. R4 and R7 become 10 k, each in series
+  with a 50 k trimmer, so each drain load adjusts from 10 k to 60 k. No
+  sorting: the JFETs are surface-mount and soldered down. Gain will vary
+  from board to board with the devices; the gain control absorbs it.
 
 **Breadboard notes.** The 3296W trimmers, TO-92 and TO-126 parts plug into
 a breadboard; the PTD901 pots should, on their three pins, but that is not

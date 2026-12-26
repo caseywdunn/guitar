@@ -6047,7 +6047,7 @@
 		)
 		(uuid "2ab489ce-2910-5dd6-9c7d-1b0546a4b52a")
 	)
-	(text "Q7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up, then adjust\nfor 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\nthe output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 3 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
+	(text "Q7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up, then adjust\nfor 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\nthe output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
 		(exclude_from_sim no)
 		(at 30.48 218.44 0)
 		(effects
@@ -6056,7 +6056,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d409b841-ec67-51f0-bfcd-a508ab92887f")
+		(uuid "1c4624f9-e617-577f-8095-9f0b363833af")
 	)
 	(text "Power entry"
 		(exclude_from_sim no)
@@ -7829,7 +7829,7 @@
 				)
 			)
 		)
-		(property "Spec" "Aluminium electrolytic, 35 V, 8 mm dia, 3.5 mm pitch"
+		(property "Spec" "Aluminium electrolytic, 50 V, 8 mm dia (8 x 16 or 8 x 20 mm case; the common 10 mm case does not fit), 3.5 mm pitch"
 			(at 106.68 135.89 0)
 			(hide yes)
 			(effects
@@ -10799,7 +10799,7 @@
 				)
 			)
 		)
-		(property "Spec" "Wire link; 0.33 ohm 3 W here for current feedback"
+		(property "Spec" "Wire link; 0.33 ohm 2 W here (same part as R31, R32; about 0.6 W at full power) for current feedback"
 			(at 292.1 157.48 0)
 			(hide yes)
 			(effects

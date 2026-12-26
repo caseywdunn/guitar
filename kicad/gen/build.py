@@ -123,10 +123,16 @@ s.wire(b, q1.pin(3))
 _, a, b = two(s, R, '2.2k', 34, 56, simref='Rs1')
 s.wire(q1.pin(2), a)
 s.power('GND', b)
-_, a, b = two(s, R, '15k', 34, 43, simref='Rd1')
+# drain load: 10 k and a 50 k trimmer in series (15 k for the modelled JFET),
+# set for 8.3 V at the drain
+_, a, b = two(s, R, '10k', 34, 43, simref='Rd1')
 s.wire(b, q1.pin(1))
-s.wire(a, (34, 40))
-s.power('+12V', (34, 40))
+rv7 = s.part('RV7', TRIM, '50k', 34, 36.5)
+rv7.val_at, rv7.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
+s.wire(rv7.pin(3), a)
+s.wire(rv7.pin(1), (34, 32))
+s.wire(rv7.pin(2), (37, 36.5), (37, 33), (34, 33))
+s.power('+12V', (34, 32))
 _, a, b = two(s, C, '22n', 40, 46, horiz=True, simref='C1')
 s.wire((34, 46), a)
 
@@ -158,10 +164,16 @@ s.power('GND', (72, 58.5))
 _, ca, cb = two(s, C, '1u', 77, 56, simref='Cs2')
 s.wire((72, 53.5), (77, 53.5), ca)
 s.wire(cb, (77, 58.5), (72, 58.5))
-_, a, b = two(s, R, '22k', 72, 43, simref='Rd2')
+# drain load: 10 k and a 50 k trimmer in series (22 k for the modelled JFET),
+# set for 6.6 V at the drain
+_, a, b = two(s, R, '10k', 72, 43, simref='Rd2')
 s.wire(b, q2.pin(1))
-s.wire(a, (72, 40))
-s.power('+12V', (72, 40))
+rv8 = s.part('RV8', TRIM, '50k', 72, 36.5)
+rv8.val_at, rv8.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
+s.wire(rv8.pin(3), a)
+s.wire(rv8.pin(1), (72, 32))
+s.wire(rv8.pin(2), (75, 36.5), (75, 33), (72, 33))
+s.power('+12V', (72, 32))
 _, a, b = two(s, C, '22n', 78, 46, horiz=True, simref='C2')
 s.wire((72, 46), a)
 
@@ -283,13 +295,13 @@ testpoints(s, 110, 76, [
     ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND')])
 s.text('Test points', (108, 70), 1.8)
 
-s.text('Stage 1: clean, 4.4x', (24, 36), 1.8)
-s.text('Stage 2: overdrive, 17x', (62, 36), 1.8)
+s.text('Stage 1: clean, 4.4x', (16, 36), 1.8)
+s.text('Stage 2: overdrive, 17x', (52, 36), 1.8)
 s.text('Tone stack (Fender two-knob)', (84, 36), 1.8)
 s.text('Recovery: follower and gain stage', (112, 28), 1.8)
 s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\n'
-       'Simulation netlist: sim/preamp/preamp.cir. Q1 and Q2 drain resistors are selected or\n'
-       'trimmed for 8.3 V and 6.6 V at the drains.\n'
+       'Simulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n'
+       '8.3 V at TP2 and RV8 for 6.6 V at TP4; each drain load adjusts from 10 k to 60 k.\n'
        'RV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\n'
        'board hangs from the panel by their nuts. SW1 is on the panel, on two wires.\n'
        'JP1 connects a 56k load in place of the power amp input: fit its shunt only when\n'
@@ -349,21 +361,22 @@ for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('+12V', 75), ('GND',
 s.text('Supply: 36 V in, 24 V and 12 V regulators', (12, 84), 1.8)
 # a ground pin beside each insert point, for the add-on circuit's ground
 for n, (ref, x) in enumerate((('J12', 24), ('J13', 34), ('J14', 44), ('J15', 54), ('J16', 64))):
-    j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', x, 30)
+    j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', x, 22)
     j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 1.6, None)
     px, py = j.pin(1)
     s.wire((px, py), (px - 2, py), (px - 2, py + 2))
     s.power('GND', (px - 2, py + 2))
 s.text('Insert grounds: J14 is beside JP7 (insert A), J12 beside JP4 (B), J15 beside JP8 (C),\n'
-       'J16 beside JP9 (D), J13 beside JP3 (E)', (12, 25))
+       'J16 beside JP9 (D), J13 beside JP3 (E)', (12, 17))
 
-# surface-mount alternates for the JFETs, on the bottom of the board and
-# joined to the through-hole positions by net labels: fit one or the other
+# the JFETs that are fitted: surface-mount, on the bottom of the board and
+# joined to the through-hole positions by net labels. The through-hole
+# positions stay as the alternate: fit one or the other
 for alt, orig, x in (('Q12', q1, 92), ('Q13', q2, 108)):
     for n, tag in ((1, 'D'), (2, 'S'), (3, 'G')):
         s.label('%s_%s' % (orig.ref, tag), orig.pin(n))
     a = s.part(alt, JFET, 'MMBFJ201', x, PY)
-    a.dnp = True
+    orig.dnp = True
     d, sp, g = a.pin(1), a.pin(2), a.pin(3)
     s.wire(d, (d[0], d[1] - 2))
     s.label('%s_D' % orig.ref, (d[0], d[1] - 2))
@@ -371,9 +384,9 @@ for alt, orig, x in (('Q12', q1, 92), ('Q13', q2, 108)):
     s.label('%s_S' % orig.ref, (sp[0], sp[1] + 2))
     s.wire(g, (g[0] - 2, g[1]))
     s.label('%s_G' % orig.ref, (g[0] - 2, g[1]), rot=180, justify='right bottom')
-s.text('SMD alternates for Q1 and Q2', (84, 84), 1.8)
-s.text('Q12 and Q13 (SOT-23, bottom side) are wired in parallel with Q1 and Q2.\n'
-       'Fit the through-hole part or the SMD part, never both.', (84, 98))
+s.text('JFETs as fitted (SMD)', (84, 84), 1.8)
+s.text('Q12 and Q13 (SOT-23, bottom side) are fitted. They are wired in parallel with the\n'
+       'TO-92 positions Q1 and Q2, which stay empty. Never fit both.', (84, 98))
 
 # =====================================================================
 # Power amplifier
@@ -560,7 +573,7 @@ s.text('Q7 mounts on the output heatsink with Q10 and Q11.\n'
        'the output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\n'
        'Optional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n'
        '220 uF feedback capacitor moved from ground to the top of that resistor:\n'
-       'fit 0.33 ohm 3 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6.',
+       'fit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6.',
        (12, 78))
 
 # power entry: panel jack, fuse and switch, then the board terminal
@@ -688,9 +701,9 @@ FILM = 'Capacitor_THT:C_Rect_L7.2mm_W%smm_P5.00mm_FKS2_FKP2_MKS2_MKP2'
 # value -> (footprint, spec, manufacturer, part number)
 SEMIS = {
     'MMBFJ201': ('Package_TO_SOT_SMD:SOT-23_Handsoldering',
-                 'N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; alternate for the TO-92 J201, '
-                 'fit one or the other', 'onsemi', 'MMBFJ201'),
-    'J201': (TO92, 'N-channel JFET, TO-92, pins D-S-G; verify Idss 0.2-1.0 mA; fit in a 3-way machine-pin socket strip', '', 'J201'),
+                 'N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; fitted on the bottom of the board '
+                 'in place of Q1 and Q2; buy spares', 'onsemi', 'MMBFJ201'),
+    'J201': (TO92, 'Not fitted: TO-92 alternate position for Q12 and Q13 (J201, pins D-S-G, discontinued)', '', 'J201'),
     '2N3904': (TO92, 'NPN 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3904BU'),
     '2N3906': (TO92, 'PNP 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3906BU'),
     'BD139': (TO126, 'NPN 80 V 1.5 A, TO-126, -16 gain group', 'onsemi', 'BD13916STU'),
@@ -702,7 +715,7 @@ ELECTROLYTIC = {
     '10u': ('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm', 'Aluminium electrolytic, 50 V, 5 mm dia, 2 mm pitch'),
     '22u': ('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm', 'Aluminium electrolytic, 50 V, 5 mm dia, 2 mm pitch'),
     '100u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 50 V, 8 mm dia, 3.5 mm pitch'),
-    '220u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 35 V, 8 mm dia, 3.5 mm pitch'),
+    '220u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 50 V, 8 mm dia (8 x 16 or 8 x 20 mm case; the common 10 mm case does not fit), 3.5 mm pitch'),
     '2200u 50V': ('Capacitor_THT:CP_Radial_D16.0mm_P7.50mm', 'Aluminium electrolytic, 50 V, 16 mm dia, 7.5 mm pitch, ripple 1.5 A or more'),
 }
 TRIMMERS = {'50k': '3296W-1-503LF', '250': '3296W-1-251LF'}
@@ -769,7 +782,7 @@ OTHER = {
     'C27': ('Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',
             'Not fitted; 220 pF C0G here, with R40 = 1 k, for an input RF filter', '', ''),
     'R38': ('Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal',
-            'Wire link; 0.33 ohm 3 W here for current feedback', '', ''),
+            'Wire link; 0.33 ohm 2 W here (same part as R31, R32; about 0.6 W at full power) for current feedback', '', ''),
     'C26': ('Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
             'Aluminium electrolytic, 4700 uF 50 V, 18 mm dia, 7.5 mm pitch (sag reservoir); '
             'check the diameter against the part', '', ''),
