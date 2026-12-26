@@ -192,7 +192,7 @@ build works. Each is a jumper or a header.
 | Sag (JP2, R37, C26) | Power amp supply | Remove the shunt for supply sag |
 | Current feedback (JP5, JP6, R38) | Power amp feedback | Softer speaker damping |
 | Test input (J9) and test load (JP1) | Preamp | Bench testing from a signal generator without the power amp |
-| Test points (TP1 to TP27) | Both boards | Scope access to every stage |
+| Test points (TP1 to TP31) | Both boards | Scope access to every stage |
 | Speaker attenuator | Cabinet back frame | Running the power amp hard at low volume |
 
 ## Construction

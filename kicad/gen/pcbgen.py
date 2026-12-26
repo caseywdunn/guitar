@@ -33,6 +33,7 @@ OX, OY = 40.0, 40.0          # board origin on the page
 GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
 NAME, REV, AUTHOR, DATE = 'DISCRETE 15', 'A', 'Casey Dunn', '2026-12-25'
+CORNER_R = 2.0      # default board corner radius, mm; a board's 'corner_r' overrides it; 0 for square corners
 SERIAL_BOX = (45.0, 7.5)      # outlined box for a printed serial number label
 CHECK = 6.35                  # solid boxes to mark by hand
 CHECKS = ('BUILT', 'TEST')
@@ -389,7 +390,22 @@ def build(spec):
         board.Add(s)
         return s
 
-    shape(pcbnew.Edge_Cuts, pcbnew.SHAPE_T_RECT, (0, 0), (w, d))
+    corner_r = spec.get('corner_r', CORNER_R)
+    if corner_r:
+        # rounded corners: four edges and four quarter circles
+        r, k = corner_r, corner_r * (1 - 0.5 ** 0.5)
+        for a, b in (((r, 0), (w - r, 0)), ((w, r), (w, d - r)), ((w - r, d), (r, d)), ((0, d - r), (0, r))):
+            shape(pcbnew.Edge_Cuts, pcbnew.SHAPE_T_SEGMENT, a, b)
+        for a, m, b in (((w - r, 0), (w - k, k), (w, r)), ((w, d - r), (w - k, d - k), (w - r, d)),
+                        ((r, d), (k, d - k), (0, d - r)), ((0, r), (k, k), (r, 0))):
+            arc = pcbnew.PCB_SHAPE(board)
+            arc.SetShape(pcbnew.SHAPE_T_ARC)
+            arc.SetArcGeometry(P(*a), P(*m), P(*b))
+            arc.SetLayer(pcbnew.Edge_Cuts)
+            arc.SetWidth(mm(0.1))
+            board.Add(arc)
+    else:
+        shape(pcbnew.Edge_Cuts, pcbnew.SHAPE_T_RECT, (0, 0), (w, d))
     for a, b in spec.get('notes', []):
         shape(pcbnew.Dwgs_User, pcbnew.SHAPE_T_RECT, a, b)
 
@@ -425,7 +441,7 @@ def build(spec):
         x, y = mk['name']
         top_text(NAME, x, y, 2.6, bold=True, font=FONT)
         top_text('%s   REV %s' % (spec['board'], REV), x, y + 4.3, 1.1)
-        top_text(DATE, x, y + 6.2, 1.0)
+        top_text('%s   %s' % (AUTHOR, DATE), x, y + 6.2, 1.0)
         x, y = mk['serial']
         shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (x, y), (x + SERIAL_BOX[0], y + SERIAL_BOX[1]), 0.15)
         top_text('S/N', x + 1.0, y + SERIAL_BOX[1] / 2 - 0.5, 0.9)
@@ -454,7 +470,8 @@ def build(spec):
         o = z.Outline()
         o.NewOutline()
         e = 0.6                       # copper stays this far inside the board edge
-        for x, y in ((e, e), (w - e, e), (w - e, d - e), (e, d - e)):
+        c = e + corner_r              # corners cut back to follow the rounded board corners
+        for x, y in ((c, e), (w - c, e), (w - e, c), (w - e, d - c), (w - c, d - e), (c, d - e), (e, d - c), (e, c)):
             o.Append(mm(OX + x), mm(OY + y))
         board.Add(z)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())

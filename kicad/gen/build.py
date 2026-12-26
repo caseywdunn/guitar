@@ -75,14 +75,17 @@ def jumper(sheet, ref, value, x, y, vertical=False, fitted=True):
 
 
 def testpoints(sheet, x0, y0, items, per_row=7, pitch=6):
-    """A block of test point loops. items: (name, expected DC level, net).
+    """A block of test point loops. items: (name, expected DC level, net),
+    with an optional fourth entry giving the reference, for loops added
+    later that must not renumber the ones after them.
 
     The net is a power symbol name (GND, +12V ...) or a net label that is
     also placed on the circuit node the loop belongs to.
     """
-    for i, (name, level, net) in enumerate(items):
+    for i, item in enumerate(items):
+        name, level, net = item[:3]
         x, y = x0 + (i % per_row) * pitch, y0 + (i // per_row) * 7
-        p = sheet.part(num('TP'), TP, name, x, y)
+        p = sheet.part(item[3] if len(item) > 3 else num('TP'), TP, name, x, y)
         p.ref_at, p.val_at = (0.6, -1.9, 'left'), (0.6, -1.0, 'left')
         p.level = level
         if net == 'GND':
@@ -300,13 +303,18 @@ s.label('GAIN_W', (52, Y))
 s.label('TONE', (97, 45))
 s.label('Q3_E', (115, 49))
 s.label('Q4_C', (138, 45))
+s.label('Q4_E', q4.pin(1), rot=180, justify='right bottom')
 s.label('OUT', (152, 49))
 testpoints(s, 110, 76, [
     ('IN', '0 V', 'IN'), ('Q1 D', '8.3 V', 'Q1_D'), ('GAIN W', '0 V', 'GAIN_W'),
     ('Q2 D', '6.6 V', 'Q2_D'), ('TONE', '0 V', 'TONE'), ('Q3 E', '9.6 V', 'Q3_E'),
     ('Q4 C', '14.6 V', 'Q4_C'), ('OUT', '0 V', 'OUT'), ('+36V', '36 V', '+36V'),
     ('+24V', '24 V', '+24V'), ('+12V', '12 V', '+12V'), ('GND', '0 V', 'GND'),
-    ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND')])
+    ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND'),
+    # sources and Q4's emitter: with the rail and the drain these give each
+    # stage's current and the drain trimmer's value without lifting a part
+    ('Q1 S', '0.28 V', 'Q1_S', 'TP28'), ('Q2 S', '0.28 V', 'Q2_S', 'TP29'),
+    ('Q4 E', '2.1 V', 'Q4_E', 'TP30')])
 s.text('Test points', (108, 70), 1.8)
 
 s.text('Stage 1: clean, 4.4x', (16, 36), 1.8)
@@ -315,7 +323,8 @@ s.text('Tone stack (Fender two-knob)', (84, 36), 1.8)
 s.text('Recovery: follower and gain stage', (112, 28), 1.8)
 s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\n'
        'Simulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n'
-       '8.3 V at TP2 and RV8 for 6.6 V at TP4; each drain load adjusts from 10 k to 60 k.\n'
+       '8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\n'
+       'load adjusts from 10 k to 60 k. Stage current = source voltage (TP28, TP29) / 2.2 k.\n'
        'RV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\n'
        'board hangs from the panel by their nuts. SW1 is on the panel, on two wires.\n'
        'JP1 connects a 56k load in place of the power amp input: fit its shunt only when\n'
@@ -488,9 +497,11 @@ s.wire(b_, B3)
 BT = (55, 36)
 s.wire(a, (50, 36), BT)
 s.wire(q7.pin(2), BT)
-_, a, b = two(s, R, '680', 50, 45, simref='Rsp2')
+# 620 ohm and a 500 ohm trimmer: wide enough for the spreader and the output
+# devices to be off the models in opposite directions (builds/, PLAN.md)
+_, a, b = two(s, R, '620', 50, 45, simref='Rsp2')
 s.wire(B3, a)
-rv6 = s.part('RV6', TRIM, '250', 50, 50)
+rv6 = s.part('RV6', TRIM, '500', 50, 50)
 rv6.val_at, rv6.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 s.wire(b, rv6.pin(1))
 s.wire(rv6.pin(3), (50, 52.5), (55, 52.5))
@@ -564,6 +575,7 @@ s.label('SPK_RTN', (115, 52), rot=180, justify='right bottom')
 # test points
 s.label('IN', (10.5, Y))
 s.label('Q5_B', (26, Y))
+s.label('Q6_B', q6.pin(3), rot=180, justify='right bottom')
 s.label('BIAS_T', (63, 36))
 s.label('BIAS_B', (61, 47.5))
 s.label('Q10_E', (87, 43))
@@ -575,16 +587,21 @@ testpoints(s, 112, 66, [
     ('BIAS B', 'MID - 1.3 V', 'BIAS_B'), ('Q10 E', 'MID + 8 mV', 'Q10_E'),
     ('MID', '18 V', 'MID'), ('Q11 E', 'MID - 8 mV', 'Q11_E'), ('SPK', '0 V', 'SPK'),
     ('+36V', '36 V', '+36V'), ('GND', '0 V', 'GND'), ('GND', '0 V', 'GND'),
-    ('GND', '0 V', 'GND'), ('VCC', '36 V', 'VCC')])
+    ('GND', '0 V', 'GND'), ('VCC', '36 V', 'VCC'),
+    # Q6's base is Q5's collector: this voltage over 1.2 k is Q5's current
+    ('Q6 B', '0.65 V', 'Q6_B', 'TP31')])
 s.text('Test points', (110, 60), 1.8)
 
 s.text('Input and half-rail bias', (12, 18), 1.8)
 s.text('Voltage amplifier and bias', (42, 18), 1.8)
 s.text('Drivers and outputs', (70, 26), 1.8)
 s.text('Q7 mounts on the output heatsink with Q10 and Q11.\n'
-       'Set RV6 to maximum resistance (lowest bias) before first power-up, then adjust\n'
-       'for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA. Set RV5 for half rail at\n'
-       'the output midpoint. Simulation netlist: sim/poweramp/poweramp.cir.\n'
+       'Set RV6 to maximum resistance (lowest bias) before first power-up: fully clockwise,\n'
+       'and check with a meter before soldering it in (pin 1 to pin 2 reads the full value).\n'
+       'Then turn it anticlockwise for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA;\n'
+       'a quarter turn is about 4 mA. Set RV5 for half rail at the output midpoint\n'
+       '(clockwise lowers it). Simulation netlist: sim/poweramp/poweramp.cir.\n'
+       'C20 (100 pF) goes in sockets so it can be changed if the amp rings.\n'
        'Optional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n'
        '220 uF feedback capacitor moved from ground to the top of that resistor:\n'
        'fit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6.',
@@ -732,7 +749,7 @@ ELECTROLYTIC = {
     '220u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 50 V, 8 mm dia (8 x 16 or 8 x 20 mm case; the common 10 mm case does not fit), 3.5 mm pitch'),
     '2200u 50V': ('Capacitor_THT:CP_Radial_D16.0mm_P7.50mm', 'Aluminium electrolytic, 50 V, 16 mm dia, 7.5 mm pitch, ripple 1.5 A or more'),
 }
-TRIMMERS = {'50k': '3296W-1-503LF', '250': '3296W-1-251LF'}
+TRIMMERS = {'50k': '3296W-1-503LF', '500': '3296W-1-501LF'}
 TERM2 = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal'
 HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 PTD901 = 'amp:Potentiometer_Bourns_PTD901_Horizontal'
@@ -881,7 +898,8 @@ def annotate(p):
     p.fields.update({'Spec': spec, 'Manufacturer': mfr, 'MPN': mpn})
 
 
-SOCKETED = ('C3', 'C5')          # voicing parts, swapped by ear
+SOCKETED = ('C3', 'C5',          # voicing parts, swapped by ear
+            'C20')               # power amp compensation, in case the built amp rings
 BOARDS = (pre, pa)
 for sh in BOARDS:
     for p in sh.parts:

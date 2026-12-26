@@ -5371,6 +5371,72 @@
 	)
 	(wire
 		(pts
+			(xy 279.4 259.08)
+			(xy 279.4 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f100a051-6503-5bef-bc5e-a0a771c8cfe9")
+	)
+	(wire
+		(pts
+			(xy 279.4 261.62)
+			(xy 280.67 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62e062f6-75d4-5583-bd1b-aaf1f563adf9")
+	)
+	(wire
+		(pts
+			(xy 294.64 259.08)
+			(xy 294.64 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b887e58-33d2-5417-aead-5eb0882c9696")
+	)
+	(wire
+		(pts
+			(xy 294.64 261.62)
+			(xy 295.91 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b25feca-6210-5a21-a482-5b908ce5afac")
+	)
+	(wire
+		(pts
+			(xy 309.88 259.08)
+			(xy 309.88 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2e1c510-823f-5440-ac65-adff470a2116")
+	)
+	(wire
+		(pts
+			(xy 309.88 261.62)
+			(xy 311.15 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "876e8c27-3d34-5398-a80f-577cadeb50be")
+	)
+	(wire
+		(pts
 			(xy 40.64 259.08)
 			(xy 57.15 259.08)
 		)
@@ -5378,7 +5444,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fdab3fc0-3813-5a27-b573-30da7caf4c20")
+		(uuid "ac85d2b7-6c07-5ae1-a4eb-bc2b63fb417e")
 	)
 	(wire
 		(pts
@@ -5389,7 +5455,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7ebf8c6-0fe3-5e89-9060-37780f741c13")
+		(uuid "157c8859-0b1d-56dc-b2cb-85ef58053296")
 	)
 	(wire
 		(pts
@@ -5400,7 +5466,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba9115ed-0b82-5cf5-9ac3-e5e9ce558381")
+		(uuid "9b758bdd-738e-5c9a-b28e-78229674ee0d")
 	)
 	(wire
 		(pts
@@ -5411,7 +5477,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "17ba7883-bbb2-5895-b820-4cabfbd69ce3")
+		(uuid "16935ef1-78b7-536f-908f-b1e2dbd39e3e")
 	)
 	(wire
 		(pts
@@ -5422,7 +5488,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6346eae8-60ed-56df-b49d-68e2c9d93258")
+		(uuid "efd9ca36-1623-5037-b924-abc3f540ec26")
 	)
 	(wire
 		(pts
@@ -5433,7 +5499,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c1586e3c-0d82-5482-879c-28cac13ef850")
+		(uuid "57d02532-ce09-539b-83a1-b88246f24ecc")
 	)
 	(wire
 		(pts
@@ -5444,7 +5510,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5bd1d0db-dcc3-56b3-9552-c3059e304666")
+		(uuid "3595c5a0-c887-5fe7-9d8f-a569ac4fa4d8")
 	)
 	(wire
 		(pts
@@ -5455,7 +5521,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eac727ca-b2cd-59de-806d-cc9b7e17168a")
+		(uuid "5d05f1a3-c854-54fe-80f3-86554d3d3e11")
 	)
 	(wire
 		(pts
@@ -5466,7 +5532,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "252e6be1-8e14-551f-94eb-b2b138856067")
+		(uuid "61b8475e-ba9e-5535-843a-f341a6812670")
 	)
 	(wire
 		(pts
@@ -5477,7 +5543,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6b91f8f-9f3e-541d-8806-9566dd7f9e38")
+		(uuid "1d7dc9cf-b66d-5b18-a0d7-947fea5fc25c")
 	)
 	(wire
 		(pts
@@ -5488,7 +5554,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d6f9b156-ce06-5e2d-8482-80ee237895cc")
+		(uuid "b21bdd04-fcb7-5ffb-8e96-ba7e90794c2f")
 	)
 	(wire
 		(pts
@@ -5499,7 +5565,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "80ade6c6-0514-5fcc-9389-733cf6eed998")
+		(uuid "1db70696-eb0d-53df-885e-9778ac3454f6")
 	)
 	(wire
 		(pts
@@ -5510,7 +5576,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "79bcbf8c-a010-555d-bc13-f1d279c69867")
+		(uuid "1962a13e-1331-59eb-ae27-9594b32835a3")
 	)
 	(wire
 		(pts
@@ -5521,7 +5587,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba2c5e50-85f6-5b86-8a7f-fb5c34f32239")
+		(uuid "2e5e99f3-d79c-55c3-889a-c137501dc7a0")
 	)
 	(wire
 		(pts
@@ -5532,7 +5598,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "86a31381-3ae4-5133-9a83-5c24d28b9da8")
+		(uuid "7d1ecf29-6a20-53bd-83d8-23ac10314115")
 	)
 	(wire
 		(pts
@@ -5543,7 +5609,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f26af01-6979-51ed-aed9-bd460c8e64c5")
+		(uuid "7b7dd209-23a1-5ce2-bd3d-68d6f7eacccb")
 	)
 	(wire
 		(pts
@@ -5554,7 +5620,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5ecde6a0-20a4-5321-94f4-4804ee18db09")
+		(uuid "f6aa8f95-eaf0-5072-87c1-2099f1e6b092")
 	)
 	(wire
 		(pts
@@ -5565,7 +5631,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1c9305e0-3987-576b-b070-79b8bd2660cb")
+		(uuid "469200bc-17ad-5263-bfd6-21ce1f0b4ccd")
 	)
 	(wire
 		(pts
@@ -5576,7 +5642,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ede1d98e-3e92-52d8-9164-5a6ec855559e")
+		(uuid "94a0f63a-3cc6-5743-a983-09e465a67a91")
 	)
 	(wire
 		(pts
@@ -5587,7 +5653,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "587493fb-e4cf-5b05-9da4-95a15192bead")
+		(uuid "d9e1dac7-19bb-597c-9b0c-0cc630442f2c")
 	)
 	(wire
 		(pts
@@ -5598,7 +5664,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "019e9fe6-1319-58ab-9789-3487f20c2670")
+		(uuid "aceecf4c-1e27-595d-992d-0643c9de3fd5")
 	)
 	(wire
 		(pts
@@ -5609,7 +5675,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e730afca-2f0e-5765-a9dd-02965d6872a2")
+		(uuid "d79a0fcc-6715-5fa7-be75-94de9b4341f6")
 	)
 	(wire
 		(pts
@@ -5620,7 +5686,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f720c6c6-0150-5104-b3f4-d459edb47065")
+		(uuid "188dc83d-525a-5d69-aafa-f0946cac435e")
 	)
 	(wire
 		(pts
@@ -5631,7 +5697,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6663a3a5-c2f9-506d-9737-89ed56e6063f")
+		(uuid "e81d9142-aa42-5042-b336-ed0b62c6005b")
 	)
 	(wire
 		(pts
@@ -5642,7 +5708,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d73a2d7c-3df2-56be-b24f-7ffa24af1c67")
+		(uuid "e8f6c768-b184-5cdc-9669-aa0c21d479ed")
 	)
 	(wire
 		(pts
@@ -5653,7 +5719,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1e1cec5d-9ac0-569e-b33d-b3bdd99e93ec")
+		(uuid "c132641c-2b50-5875-983c-a17e750df1c0")
 	)
 	(wire
 		(pts
@@ -5664,7 +5730,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "821677e7-96ba-5edc-915d-3ba00ed70e17")
+		(uuid "3d549fb7-65fc-5104-bb10-78f1d6a5c6b8")
 	)
 	(wire
 		(pts
@@ -5675,7 +5741,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "31070b84-39a6-5fa1-8c0e-625c534b5b3f")
+		(uuid "b571b9bf-4a91-5c74-8c53-3137c0c2d7f3")
 	)
 	(wire
 		(pts
@@ -5686,7 +5752,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f24cd2ef-b18e-5937-9141-3dd0144182c5")
+		(uuid "56d45a3b-43b7-58a9-bc11-2e97010473b0")
 	)
 	(wire
 		(pts
@@ -5697,7 +5763,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "35e0a05d-fe53-5e01-a579-2ac15342064b")
+		(uuid "8ad83ad9-37ec-56a8-89cf-aecf28df1e89")
 	)
 	(wire
 		(pts
@@ -5708,7 +5774,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9453b9d5-324d-5c27-bfac-24d283465acd")
+		(uuid "9b6a538a-c567-5a1e-a698-72451b4682eb")
 	)
 	(wire
 		(pts
@@ -5719,7 +5785,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "40c9d20b-9137-5058-9652-22b89c3342f4")
+		(uuid "f17ae607-eb70-5acc-b041-c70ee87f7072")
 	)
 	(wire
 		(pts
@@ -5730,7 +5796,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2be95739-bbaa-55a3-94ef-b12d88351fc4")
+		(uuid "9cdc8b3a-4efa-52dc-9626-21883f6fea38")
 	)
 	(wire
 		(pts
@@ -5741,7 +5807,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "be71e94c-6cc7-59df-9c27-6578ddfcd53b")
+		(uuid "e908b52c-aaa2-54a3-9f26-33d85768da1d")
 	)
 	(wire
 		(pts
@@ -5752,7 +5818,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b69dcc3c-e96f-5860-925e-f0e180c743a9")
+		(uuid "3810a6aa-fba8-5d98-a836-d02827149d68")
 	)
 	(wire
 		(pts
@@ -5763,7 +5829,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bc9d9d49-acdc-593f-9b0d-fca7f6bb9484")
+		(uuid "921ee81e-0a18-5b8e-b1c2-ded0ee105f65")
 	)
 	(wire
 		(pts
@@ -5774,7 +5840,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "91717915-b0b6-57cb-8fdf-1640d7c3f1be")
+		(uuid "99ec8d65-50fd-5972-bba1-7b69144a402f")
 	)
 	(wire
 		(pts
@@ -5785,7 +5851,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1a6d2ab9-4c08-56df-b2be-e38f99cbc0b4")
+		(uuid "9fcbad6c-5304-519c-a59c-49e030062e9d")
 	)
 	(wire
 		(pts
@@ -5796,7 +5862,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "38252c31-2721-57ec-a089-7e45d6ba55dc")
+		(uuid "4fbd2481-77c2-547a-a499-6756acd7ea82")
 	)
 	(wire
 		(pts
@@ -5807,7 +5873,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ca41bb49-3793-5d09-92e1-20658c673939")
+		(uuid "4f380dd1-0ea6-525d-9146-e19f5ac5abb6")
 	)
 	(wire
 		(pts
@@ -5818,7 +5884,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e3321ecc-aade-5d73-ba0f-43e358c255b4")
+		(uuid "c9adeb58-2927-5760-9b0d-1d73bd42ec33")
 	)
 	(wire
 		(pts
@@ -5829,7 +5895,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8d8d775-00c3-5147-a48d-c176e69921bf")
+		(uuid "f94fd41f-6025-58ae-a0c1-c08a5a84dd2e")
 	)
 	(wire
 		(pts
@@ -5840,7 +5906,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b3179888-0361-5af8-acce-4394ee93f46e")
+		(uuid "85d8184a-6758-542f-a9a0-d8e50d7a09cf")
 	)
 	(wire
 		(pts
@@ -5851,7 +5917,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8077445-ee50-517d-bf64-3d319e6cb11e")
+		(uuid "45b19540-22b0-5047-972b-cffe84ed2c7e")
 	)
 	(wire
 		(pts
@@ -5862,7 +5928,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "87c939ef-1462-5406-b693-f2fe70bda375")
+		(uuid "b8211217-411b-554e-b09e-b63130457c3e")
 	)
 	(wire
 		(pts
@@ -5873,7 +5939,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0b19aade-198c-5135-a039-b821d3e88409")
+		(uuid "e8a98ec0-155a-5f67-9dd5-2220068ba6ca")
 	)
 	(wire
 		(pts
@@ -5884,7 +5950,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9d577bd6-cf98-5ef6-8877-5e718beffddc")
+		(uuid "cfca86da-faf1-5837-ba59-c5e3e6334428")
 	)
 	(wire
 		(pts
@@ -5895,7 +5961,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b3ccb2da-5629-5903-b37a-4c4625588658")
+		(uuid "b8120e46-0201-52ac-ba54-d8503c90c80f")
 	)
 	(wire
 		(pts
@@ -5906,7 +5972,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba4791fe-0d4f-58d5-968d-7e5a6b429730")
+		(uuid "df92916f-7dcc-5409-b2d9-f13cbaf3b17f")
 	)
 	(wire
 		(pts
@@ -5917,7 +5983,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7067fd57-a582-5c9d-b461-5ce63051cbb9")
+		(uuid "14d83e5d-45aa-5ff9-be8d-c56befb8cb07")
 	)
 	(wire
 		(pts
@@ -5928,7 +5994,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f8be8c6-35a1-5f26-a695-08f6fd6fb399")
+		(uuid "4e04b4b4-68e3-566d-a982-5211ba283d4e")
 	)
 	(text "GAIN"
 		(exclude_from_sim no)
@@ -6062,6 +6128,39 @@
 		)
 		(uuid "1eb28d0c-0eba-5953-bda8-e957ca718e07")
 	)
+	(text "0.28 V"
+		(exclude_from_sim no)
+		(at 280.67 263.906 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a072fad3-17b9-5e7f-9cc7-370baa614eee")
+	)
+	(text "0.28 V"
+		(exclude_from_sim no)
+		(at 295.91 263.906 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb52f68d-1ffa-5f39-a2c5-3f098fa334f8")
+	)
+	(text "2.1 V"
+		(exclude_from_sim no)
+		(at 311.15 263.906 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c6915c4-f83e-5c30-b790-00cf84f24c21")
+	)
 	(text "Test points"
 		(exclude_from_sim no)
 		(at 274.32 208.28 0)
@@ -6117,7 +6216,7 @@
 		)
 		(uuid "3d4d1341-a06f-513a-b730-6163503a1604")
 	)
-	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n8.3 V at TP2 and RV8 for 6.6 V at TP4; each drain load adjusts from 10 k to 60 k.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\nfrom the 24 V and 12 V rails together)."
+	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\nload adjusts from 10 k to 60 k. Stage current = source voltage (TP28, TP29) / 2.2 k.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\nfrom the 24 V and 12 V rails together)."
 		(exclude_from_sim no)
 		(at 30.48 229.87 0)
 		(effects
@@ -6126,7 +6225,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4196c3c6-a532-574c-b08a-eeeb1e14d11c")
+		(uuid "567b0f87-f2c8-5ba0-bd21-a50093cee4e9")
 	)
 	(text "Supply: 36 V in, 24 V and 12 V regulators"
 		(exclude_from_sim no)
@@ -6233,6 +6332,16 @@
 		)
 		(uuid "2995841b-f85c-586b-8ecc-0e15d4fe7678")
 	)
+	(label "Q4_E"
+		(at 347.98 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fb741b0a-61cb-51a1-b162-d7b8ddbe640d")
+	)
 	(label "OUT"
 		(at 386.08 154.94 0)
 		(effects
@@ -6322,6 +6431,36 @@
 			(justify left bottom)
 		)
 		(uuid "60367ef4-15ec-517e-8b4c-b28a83d72b8b")
+	)
+	(label "Q1_S"
+		(at 280.67 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0972cc27-8bac-5bf4-962e-618bbc8421f5")
+	)
+	(label "Q2_S"
+		(at 295.91 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0880ecf1-d1be-5b6b-b31e-153abf03fdb7")
+	)
+	(label "Q4_E"
+		(at 311.15 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19b57f1b-eb1c-568a-9ea4-72436b8d1884")
 	)
 	(label "Q1_D"
 		(at 86.36 152.4 0)
@@ -13695,6 +13834,258 @@
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
 					(reference "#PWRPR25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 279.4 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6d24ffd5-629c-5948-bf0c-f33a26023077")
+		(property "Reference" "TP28"
+			(at 280.924 254.254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q1 S"
+			(at 280.924 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 279.4 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
+			(at 279.4 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 279.4 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 279.4 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8cc8b962-9748-5e85-be36-dc0af1ed5512")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "TP28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 294.64 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ff21afac-9f2e-53a2-b08d-b0c5186ac26c")
+		(property "Reference" "TP29"
+			(at 296.164 254.254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q2 S"
+			(at 296.164 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 294.64 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
+			(at 294.64 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 294.64 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 294.64 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6a1b6e7-dd63-5935-a5f6-60136f88b29d")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "TP29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 309.88 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e81a8891-329f-5a1c-8d0d-cfd2c611d761")
+		(property "Reference" "TP30"
+			(at 311.404 254.254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q4 E"
+			(at 311.404 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+			(at 309.88 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 2.1 V. A loop of component lead also works"
+			(at 309.88 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 309.88 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "5000"
+			(at 309.88 259.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "97fcf7ec-11aa-5741-a1d7-3de4ce5f1f01")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "TP30")
 					(unit 1)
 				)
 			)

@@ -30,8 +30,9 @@ Rbs2 x bt 1.5k
 Cbs mid x 100u
 * Q3 bias spreader (mounted on the heatsink)
 Q3 bt b3 bb QBD139
-* Rsp2 is 680 ohm in series with a 250 ohm trimmer; an open wiper then
-* gives the lowest bias, which is the safe direction.
+* Rsp2 is 620 ohm in series with a 500 ohm trimmer (620 to 1120 ohm; 770
+* gives 25 mA with these models); an open wiper then gives the lowest bias,
+* which is the safe direction.
 Rsp1 bt b3 2.2k
 Rsp2 b3 bb {rbe}
 Csp bt bb 10u

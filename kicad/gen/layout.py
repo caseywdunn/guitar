@@ -68,20 +68,21 @@ PREAMP = {
     ],
     # rear corners rest on the laser-cut ribs; the pots and jack hold the front
     'holes': [(3.5, PRE_D - 3.5), (PRE_W - 3.5, PRE_D - 3.5)],
+    'corner_r': 3.5,              # concentric with the mounting holes
     # (x0, y0, width, parts): packed left to right, wrapping into rows.
     # A tuple is (part, rotation, True for the bottom side).
     'groups': [
         # recovery stage and master volume
-        (7, 10, 35, ['JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'C11', 'Q4', 'R14', 'R15',
+        (7, 10, 35, ['JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'TP30', 'C11', 'Q4', 'R14', 'R15',
                      'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
         # tone stack
         (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13', 'JP8', 'J15']),
         # bright switch pads and capacitor, then stage 2
         (82, 10, 40, ['SW1', 'C2', 'C1', 'JP7', 'J14', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'RV8', 'TP4', 'C3', ('R41', 0, False), ('JP12', 0, True), 'C4']),
         # stage 1, behind the input jack
-        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'RV7', 'TP2', 'TP12', 'J9', 'R35', 'C25']),
+        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'RV7', 'TP2', 'TP28', 'TP12', 'J9', 'R35', 'C25']),
         # supply regulators, along the back
-        (46, 40, 78, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10']),
+        (46, 40, 78, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10', 'TP29']),
     ],
 }
 
@@ -135,6 +136,7 @@ POWERAMP = {
         ('R34', 29.6, 42, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
         ('TP22', 4.5, 78, 0),        # speaker test point, beside the terminal
         ('R25', 41, 31.5, 0),        # Q5 collector load, beside Q6
+        ('TP31', 47.0, 19.0, 0),     # Q6 base, just behind Q6
     ],
     'groups': [
         # power entry
@@ -149,6 +151,9 @@ POWERAMP = {
         (32, 40, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
     ],
     'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
+    # concentric with the two rear holes; the front holes sit 7.5 mm back from
+    # the front edge, so those corners take the same radius without being concentric
+    'corner_r': 4.5,
 }
 
 # ---- panel parts on wires (panel position, height above the knob line) --

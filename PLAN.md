@@ -278,7 +278,7 @@ Component values:
 | Rfb, Rg, Cg | 4.7 k, 220 ohm, 220 µF | feedback, gain 22x |
 | Cdom | 100 pF | compensation, Q2 collector to base |
 | Rbs1, Rbs2, Cbs | 1.5 k, 1.5 k, 100 µF | bootstrapped load, Q2 at 5.4 mA |
-| Rsp1, Rsp2, Csp | 2.2 k, 680 ohm + 250 ohm trimmer, 10 µF | bias spreader, about 2.5 V; the trimmer is in the base-emitter leg so an open wiper gives the lowest bias |
+| Rsp1, Rsp2, Csp | 2.2 k, 620 ohm + 500 ohm trimmer, 10 µF | bias spreader, about 2.5 V; the trimmer is in the base-emitter leg so an open wiper gives the lowest bias |
 | Rdrv | 220 ohm | between driver emitters |
 | Re6, Re7 | 0.33 ohm, 2 W | output emitter resistors |
 | Rz, Cz | 10 ohm 1 W, 100 nF | Zobel network |
@@ -600,6 +600,9 @@ DC levels are from simulation and have not been measured.
 | Preamp | TP8 | OUT | master wiper, to power amp | 0 V |
 | Preamp | TP9-TP11 | +36V, +24V, +12V | supply rails | 36, 24, 12 V |
 | Preamp | TP12-TP14 | GND | by stage 1, tone stack, output | 0 V |
+| Preamp | TP28 | Q1 S | stage 1 source | about 0.28 V |
+| Preamp | TP29 | Q2 S | stage 2 source | about 0.28 V |
+| Preamp | TP30 | Q4 E | recovery emitter | 2.1 V |
 | Power amp | TP15 | IN | from preamp | 0 V |
 | Power amp | TP16 | Q5 B | input transistor base | about 15 V |
 | Power amp | TP17 | BIAS T | top of bias spreader | MID + 1.3 V |
@@ -610,6 +613,18 @@ DC levels are from simulation and have not been measured.
 | Power amp | TP22 | SPK | after the output capacitor | 0 V |
 | Power amp | TP23 | +36V | supply rail | 36 V |
 | Power amp | TP24-TP26 | GND | by power entry (two) and input | 0 V |
+| Power amp | TP27 | VCC | after the sag link | 36 V |
+| Power amp | TP31 | Q6 B | voltage amplifier base, Q5 collector | about 0.65 V |
+
+TP28 to TP30 were added after the breadboard build and are numbered after
+the power amp's so that nothing else was renumbered. With the +12V and
+drain loops they give each JFET stage's operating point on a live board,
+without lifting a part: drain current = source voltage / 2.2 k, and the
+drain trimmer's value = (+12V - drain) / current - 10 k. Resistance
+readings in place are no use for this: with the power off the JFET still
+conducts and the meter reads low (a 10 k read 8.2 k on the breadboard).
+TP30 gives Q4's current, emitter voltage / 2.18 k, and its base is 0.6 V
+above it.
 
 Probing notes:
 
@@ -652,6 +667,51 @@ board (outlines, references, polarity marks, test point names), written by
 `pcbgen.py` at full size: `<board>_top_legend.pdf` as seen from the top, and
 `<board>_top_legend_mirrored.pdf` to iron onto the bare top copper as toner.
 Print at 100 % scale. The method is untried here; test adhesion on scrap.
+
+## Power amp changes after the preamp breadboard (26 December 2026)
+
+The preamp breadboard showed real devices sitting further from the models
+than expected, so the power amp's two trimmer ranges were checked in
+simulation against device spread (saturation current of each group of
+transistors scaled by 0.25, 1 and 4, about -36, 0 and +36 mV of
+base-emitter voltage; 10, 27 and 60 C; Q5 gain 80 to 400; supply 34 to
+38 V).
+
+- **Bias (RV6).** With 680 ohm and a 250 ohm trimmer the idle current could
+  be set to 25 mA in every case where only one group was off. With the
+  bias transistor and the output devices off in opposite directions it
+  could not: either no more than 5 to 11 mA was available, or the lowest
+  setting still gave 17 to 53 mA. Changed to **620 ohm and a 500 ohm
+  trimmer** (R27, RV6), which reaches at least 40 mA and comes down to
+  2.4 mA or less in all 27 cases. The cost is a coarser adjustment: about
+  16 mA a turn near the target instead of 8.
+- **Midpoint (RV5).** 16.8 to 19.8 V at 36 V, and half rail was inside the
+  range in every case, by at least 0.9 V. Unchanged.
+- **TP31 on Q6's base** (Q5's collector): that voltage over 1.2 k is Q5's
+  current, so every transistor's operating point can be read live. The
+  voltage amplifier's current is (VCC - BIAS T) / 3 k and the output
+  stage's is read across the 0.33 ohm resistors.
+- **C20 (100 pF compensation) in sockets**, as C3 and C5 on the preamp, in
+  case the built amplifier rings.
+- **Trimmer directions** are on both schematics: RV6 fully clockwise is
+  maximum resistance and lowest bias; RV5 clockwise lowers the midpoint;
+  RV7 and RV8 clockwise raise the drain voltage. From the 3296's pin order;
+  check with a meter before soldering.
+- **Both boards have rounded corners** concentric with their mounting
+  holes: 3.5 mm on the preamp, 4.5 mm on the power amp. The power amp's
+  front holes are 7.5 mm back from the front edge, so those two corners
+  take the same radius without being concentric. The author's name is in
+  the top marking block of both.
+
+The power amp will not be breadboarded: an output stage on solderless
+breadboard oscillates and its contacts overheat. The safeguard is this
+range check and a first power-up on a current-limited supply with RV6 at
+lowest bias and a resistor for a load.
+
+Open before ordering parts (26 December 2026): no supplier is chosen, and
+most BOM lines have no manufacturer part number. A Digi-Key search for the
+gain pot's number, PTD901-2020K-A504, returned no results and offered the
+linear B504; the four pot part numbers need confirming.
 
 ## Possible future directions
 
