@@ -875,7 +875,7 @@ OTHER = {
     'H1': ('', 'M4 x 16 screw, two nuts, washers and a solder tag (earth stud)', '', ''),
     'J11': (WIRE2, 'Wire pads: power light on the panel (pin 1 to the LED anode)', '', ''),
     'D2': ('', 'LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a '
-           '6.4 mm hole', 'Kingbright', 'WP7113LSURDK'),
+           '6.9 mm hole (Essentra LEDCR-174 clip and ring)', 'Kingbright', 'WP7113LSURDK'),
     'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Rectifier 3 A 400 V, DO-201AD', 'onsemi', '1N5404G'),
     'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input (the -AP suffix is the '
            'taped, formed-lead version, the one Digi-Key stocks)', 'STMicroelectronics', 'L78L24ACZ-AP'),

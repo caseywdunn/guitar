@@ -577,7 +577,7 @@ simulated THD as a lower bound.
 - Both boards stand perpendicular to the panel, component side up,
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
-  150 x 76 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
+  150 x 94 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
 - Still open: the heatsink and how it is fixed, the angle brackets (since replaced by laser-cut ribs, see "Board supports")
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
@@ -751,9 +751,26 @@ Still to check before ordering:
   1 drain, 2 source, 3 gate, as the schematic symbol has it.
 - **560 pF capacitor.** The TDK part is marked not recommended for new
   designs; it is in stock.
-- **Not BOM lines, not yet chosen:** knobs for a 6 mm knurled shaft, TO-220
-  insulators and bushes, machine-pin sockets for C3, C5 and C20, the LED
-  panel clip, board stand-offs and screws.
+- **Hardware is now on the BOM** (Board column `hardware`), all in stock at
+  Mouser, dimensions from the makers' drawings: knobs Davies 1106WA (6 mm,
+  18 teeth, matching the PTD901 knurled shaft); three Sil-Pad 400 TO-220
+  pads (the TO-126 shape is not stocked, so Q7 gets a TO-220 pad); two
+  Aavid 7721-7PPSG shoulder washers; Samtec SS-103-T-2 socket strips for
+  C3, C5 and C20; Essentra LEDCR-174 clip and ring for D2; M3 screws and
+  nuts. No stand-offs: the boards sit on the ribs.
+  - The LED hole in the panel went from 6.4 to 6.9 mm for this clip (6.8 to
+    7.0 mm, panels up to 3.2 mm). The Lumex SSH-LX5091 fits a 6.35 mm hole
+    but only panels up to 2.54 mm.
+  - The rib screws are nylon M3 x 10: no stocked steel M3 x 10 was found,
+    and the 9 mm rib slots rule out M3 x 12.
+  - Not checked: the knob's bore depth (not dimensioned), the socket
+    strip's tail diameter against the 0.8 mm holes, and whether the M3
+    screw clears the 2.95 mm bore of the shoulder washer (sold for #4).
+- **OSH Park limits.** Both boards pass KiCad's rule check set to OSH
+  Park's published 2-layer limits (6 mil trace and space, 10 mil drill,
+  5 mil annular ring, 15 mil to the board edge). Smallest features here:
+  0.5 mm traces, 0.6 mm via drill, 0.32 mm annular ring. The project rules
+  now carry the 6 mil clearance and 5 mil ring.
 
 ## Possible future directions
 
@@ -886,7 +903,7 @@ The amp's behaviour hard clipped into this load has not been simulated.
 
 ## Power light and wiring diagram (24 December 2026)
 
-- Power light: red 5 mm LED (D2) in a panel clip, 6.4 mm hole marked ON next
+- Power light: red 5 mm LED (D2) in a panel clip, 6.9 mm hole marked ON next
   to the power switch. It is fed from the switched 36 V through R39 (15 k,
   about 2 mA) on the power amp board and wired to pads J11.
 - No standby switch. On a tube amp it holds off the high voltage while the
@@ -958,7 +975,7 @@ fabrication files. The same command gives the same board every time.
 
 | Item | Value |
 |---|---|
-| Board | 125 x 110 mm, two layers, 1.6 mm, 1 oz |
+| Board | 125 x 122 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
 | Vias | 33, 1.2 mm pad, 0.6 mm hole |
@@ -1003,7 +1020,7 @@ C26 especially).
 
 ## Preamp board, routed (24 December 2026)
 
-`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 76 mm, same board
+`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 94 mm, same board
 rules as the power amp. 35 nets, 1244 mm of trace on the bottom, 184 mm on
 top, 16 vias, patch area of 12 x 4 holes. The input jack and stage 1 are at
 one end and the output pads at the other. Design rule check with zones
@@ -1198,15 +1215,28 @@ two have the same envelope and pin spacing.
   rise, with under 2 mm to spare through the panel opening.
 
 The board grew from 125 x 80 to 125 x 110 mm to take them (95 mm at first,
-then 110 mm to open up the spacing). It cannot grow wider: the two boards
+then 110 mm to open up the spacing, and 122 mm on 26 December 2026 for the
+stage boxes described below). It cannot grow wider: the two boards
 and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 
-- Heatsink spacing: 8 mm from the emitter resistors R31 and R32, 11.7 mm
-  from the sag resistor R37, 5.9 mm between the two heatsinks, 3.4 mm from
-  J3, 8.8 mm from the back patch area and 4.7 mm from the board edge.
+- Heatsink spacing: 15 mm from the emitter resistors R31 and R32, 15.7 mm
+  from the sag resistor R37, 5.9 mm between the two heatsinks, 4.5 mm from
+  J3, about 10 mm from the back patch area and 4.7 mm from the board edge.
 - In the cabinet the heatsink tops are 39 mm below the underside of the
-  speaker magnet and the heatsinks start 17 mm behind its back. The board's
-  front edge reaches 1 mm under the magnet, 77 mm below it. Magnet as
+  speaker magnet and the heatsinks start 6 mm behind its back (17 mm before
+  the board grew to 122 mm). The board's front edge reaches 13 mm under the
+  magnet, 77 mm below it. The preamp, 94 mm deep, stops 15 mm short of the
+  magnet's back. From the cabinet model, not measured.
+- **Stage boxes and signal arrows (26 December 2026).** On both boards each
+  part of the circuit sits in its own box on the top silkscreen, with its
+  name, and arrows between the boxes show the signal path. Preamp: STAGE 1,
+  STAGE 2, TONE STACK, FOLLOWER, GAIN STAGE, SUPPLY. Power amp: SUPPLY,
+  INPUT AND FEEDBACK, VOLTAGE AMP BIAS DRIVERS, OUTPUT STAGE, EMITTER
+  RESISTORS, SPEAKER OUTPUT, SAG RESISTOR. Inserts A to F and their ground
+  pins stand in the gaps between boxes, beside the arrow they interrupt;
+  insert G stays inside the input box because it is in the feedback leg,
+  not the signal path. The boxes come from `blocks` and named groups in
+  `kicad/gen/layout.py`, the arrows from `arrows`. Magnet as
   measured: 85 mm across, back 83 mm from the mounting face, taken as the
   face against the baffle.
 

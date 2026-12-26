@@ -17,6 +17,7 @@ Board coordinates: x to the right and y away from the panel, seen from the
 component side, with the panel edge at y = 0. Seen from outside the cabinet
 the boards are mirrored left to right.
 """
+import math
 import os
 import subprocess
 import sys
@@ -29,6 +30,7 @@ from layout import PREAMP, POWERAMP
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
 SYSLIB = '/usr/share/kicad/footprints/'
+BLOCK_MARGIN, BLOCK_TEXT = 0.5, 1.0     # functional block boxes: gap round the parts, name height
 OX, OY = 40.0, 40.0          # board origin on the page
 GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
@@ -340,7 +342,7 @@ def build(spec):
 
     for ref, x, y, rot in spec['fixed']:
         grow(add(ref, x, y, rot))
-    for x0, y0, width, refs in spec['groups']:
+    for x0, y0, width, refs in (g[:4] for g in spec['groups']):
         cx, cy, rowh = x0, y0, 0.0
         for item in refs:
             ref, rot, bottom = (item + (False,))[:3] if isinstance(item, tuple) else (item, None, False)
@@ -451,6 +453,54 @@ def build(spec):
             s = shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (cx, y), (cx + CHECK, y + CHECK), 0.1)
             s.SetFilled(True)
             top_text(cap, cx, y + CHECK + 0.6, 0.85)
+
+    # functional blocks: a box round each stage's parts, with its name on the top silkscreen
+    fps = [f for f in board.GetFootprints() if not f.GetReference().startswith(('PATCH', 'HS'))]
+    solid = {id(f): bbox(f) for f in fps}
+    for k, (ax, ay, bx, by) in enumerate(spec.get('arrows', [])):     # names keep off the arrows
+        solid['arrow%d' % k] = (min(ax, bx) - 0.7 + OX, min(ay, by) - 0.7 + OY, max(ax, bx) + 0.7 + OX, max(ay, by) + 0.7 + OY)
+    boxes = []
+    blocks = [(g[4], [r[0] if isinstance(r, tuple) else r for r in g[3]]) for g in spec['groups'] if len(g) > 4]
+    for title, refs in blocks + spec.get('blocks', []):
+        bs = [bbox(board.FindFootprintByReference(r)) for r in refs]
+        m = BLOCK_MARGIN
+        x0, y0 = min(b[0] for b in bs) - m - OX, min(b[1] for b in bs) - m - OY
+        x1, y1 = max(b[2] for b in bs) + m - OX, max(b[3] for b in bs) + m - OY
+        inside = [f.GetReference() for f in fps if f.GetReference() not in refs
+                  and solid[id(f)][0] - OX < x1 and x0 < solid[id(f)][2] - OX
+                  and solid[id(f)][1] - OY < y1 and y0 < solid[id(f)][3] - OY]
+        if inside:
+            print('%s: block %s also takes in %s' % (name, title, ' '.join(sorted(inside))))
+        for ot, ob in boxes:
+            if ob[0] < x1 and x0 < ob[2] and ob[1] < y1 and y0 < ob[3]:
+                print('%s: block %s overlaps block %s' % (name, title, ot))
+        boxes.append((title, (x0, y0, x1, y1)))
+        for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, a, b, 0.15)
+        # the name goes just outside the box, above or below it, wherever nothing is in the way
+        tw, th = len(title) * BLOCK_TEXT * 0.92, BLOCK_TEXT
+        for tx, ty in ((x0, y0 - th - 0.5), ((x0 + x1 - tw) / 2, y0 - th - 0.5), (x1 - tw, y0 - th - 0.5),
+                       (x0, y1 + 0.5), (x1 - tw, y1 + 0.5)):
+            tb = (tx - 0.2, ty - 0.2, tx + tw + 0.2, ty + th + 0.2)
+            if tb[0] < 0.8 or tb[1] < 0.8 or tb[2] > w - 0.8 or tb[3] > d - 0.8:
+                continue
+            if any(s[0] - OX < tb[2] and tb[0] < s[2] - OX and s[1] - OY < tb[3] and tb[1] < s[3] - OY
+                   for s in solid.values()):
+                continue
+            top_text(title, tx, ty, BLOCK_TEXT)
+            solid[title] = (tb[0] + OX, tb[1] + OY, tb[2] + OX, tb[3] + OY)
+            break
+        else:
+            print('%s: no clear place for the name of block %s' % (name, title))
+
+    # signal path arrows between the blocks
+    for ax, ay, bx, by in spec.get('arrows', []):
+        ln = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / ln, (by - ay) / ln
+        shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, (ax, ay), (bx, by), 0.2)
+        for sgn in (1, -1):
+            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, (bx, by),
+                  (bx - 1.2 * ux - sgn * 0.6 * uy, by - 1.2 * uy + sgn * 0.6 * ux), 0.2)
 
     terminal_labels(board, spec)
 

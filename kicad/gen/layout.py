@@ -28,7 +28,7 @@ JACK_FACE_TO_ORIGIN = 16.7    # panel rear face to pad T (the footprint origin)
 JACK_AXIS_OFFSET = 8.115      # footprint origin to the jack axis
 
 # ---- preamp board ------------------------------------------------------
-PRE_W, PRE_D = 150.0, 76.0     # the last 12 mm is the marking strip
+PRE_W, PRE_D = 150.0, 94.0     # the last 12 mm is the marking strip
 PRE_PX0 = 7.0                 # panel position of the board's x = 0 edge
 # panel positions of the board-mount parts
 PX = {'J1': -128.0, 'RV1': -98.0, 'RV2': -64.0, 'RV3': -34.0, 'RV4': -4.0}
@@ -50,9 +50,9 @@ PREAMP = {
     'board': 'PREAMP',
     # top silkscreen marking block: top-left corners of the name, the serial label box
     # and the first check box
-    'marks': {'name': (13.0, 66.3), 'serial': (44.0, 66.3), 'checks': (95.0, 66.3)},
-    'label_at': (75, 67.3),       # centre of the label, in free copper
-    'patch': [(31, 4, 30.0, 55.5)],
+    'marks': {'name': (13.0, PRE_D - 9.7), 'serial': (44.0, PRE_D - 9.7), 'checks': (95.0, PRE_D - 9.7)},
+    'label_at': (75, PRE_D - 8.7),       # centre of the label, in free copper
+    'patch': [(31, 4, 30.0, PRE_D - 19.5)],
     'patch_rails': [{0: 'GND', 1: 'GND', 29: '+12V', 30: '+24V'}],   # column: net
     'size': (PRE_W, PRE_D),
     'fixed': [
@@ -63,36 +63,56 @@ PREAMP = {
         ('J1', pre_x('J1') - JACK_AXIS_OFFSET, JACK_FACE_TO_ORIGIN, 90),
         # wire pads to the power amp, on the edge that faces it; LINK_Y is shared
         ('J4', 3.5, LINK_Y['signal'], 270), ('J5', 3.5, LINK_Y['power'], 270),
-        # insert E and its ground pin, in the gap between the recovery stage and the regulators
-        ('JP9', 43.7, 38.0, 0), ('J16', 43.7, 45.5, 0),
+        # insert points A to E and their ground pins, in the gaps between the stages
+        ('JP7', 120.5, 29.4, 0), ('J14', 120.5, 36.3, 0),
+        ('JP4', 73.0, 14.8, 0), ('J12', 73.0, 21.9, 0),
+        ('JP8', 54.0, 39.05, 90), ('J15', 61.5, 39.05, 0),
+        ('JP9', 42.8, 46.8, 0), ('J16', 42.8, 53.9, 0),
+        ('JP3', 22.0, 6.0, 90), ('J13', 29.5, 6.0, 0),
     ],
     # rear corners rest on the laser-cut ribs; the pots and jack hold the front
     'holes': [(3.5, PRE_D - 3.5), (PRE_W - 3.5, PRE_D - 3.5)],
     'corner_r': 3.5,              # concentric with the mounting holes
-    # (x0, y0, width, parts): packed left to right, wrapping into rows.
-    # A tuple is (part, rotation, True for the bottom side).
+    # (x0, y0, width, parts, name): packed left to right, wrapping into rows.
+    # A tuple is (part, rotation, True for the bottom side). A group with a name
+    # is one stage of the circuit: it gets a box and the name on the top silkscreen.
+    # The signal runs from the jack on the right to the master volume on the left;
+    # each stage sits behind its own control.
     'groups': [
-        # recovery stage and master volume
-        (7, 10, 35, ['JP1', 'R36', 'TP8', 'TP14', 'JP3', 'J13', 'C12', 'TP7', 'R16', 'R17', 'R18', 'TP30', 'C11', 'Q4', 'R14', 'R15',
-                     'C10', 'R13', 'Q3', 'TP6', 'C9', 'R10', 'R11', 'R12', 'C8']),
+        # recovery gain stage with its input capacitor, master volume and output
+        (7, 10, 30.5, ['JP1', 'R36', 'TP8', 'TP14', 'C12', 'TP7', 'R16', 'R17', 'R18', 'TP30', 'C11', 'Q4', 'R14', 'R15', 'C10'],
+         'GAIN STAGE'),
         # tone stack
-        (46, 10, 32, ['JP4', 'J12', 'C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13', 'JP8', 'J15']),
+        (48, 10, 22, ['C5', 'R8', 'C6', 'C7', 'R9', 'TP5', 'TP13'], 'TONE STACK'),
         # bright switch pads and capacitor, then stage 2
-        (82, 10, 40, ['SW1', 'C2', 'C1', 'JP7', 'J14', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'RV8', 'TP4', 'C3', ('R41', 0, False), ('JP12', 0, True), 'C4']),
-        # stage 1, behind the input jack
-        (126, 24, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'RV7', 'TP2', 'TP28', 'TP12', 'J9', 'R35', 'C25']),
-        # supply regulators, along the back
-        (46, 40, 78, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10', 'TP29']),
+        (76, 10, 41.5, ['SW1', 'C2', 'TP3', 'R5', 'Q2', ('Q13', 0, True), 'R6', 'R7', 'RV8', 'TP29', 'TP4', 'C3',
+                        ('R41', 0, False), ('JP12', 0, True), 'C4'], 'STAGE 2'),
+        # stage 1 and its output capacitor, behind the input jack
+        (123.5, 25.5, 23, ['R2', 'R1', 'TP1', 'Q1', ('Q12', 0, True), 'R3', 'R4', 'RV7', 'TP2', 'TP28', 'TP12', 'J9', 'R35', 'C25',
+                           'C1'], 'STAGE 1'),
+        # follower, behind the tone stack
+        (48, 42.5, 22, ['C8', 'R10', 'R11', 'R12', 'C9', 'Q3', 'TP6', 'R13'], 'FOLLOWER'),
+        # supply regulators
+        (76, 42.5, 41.5, ['TP9', 'R19', 'C13', 'U1', 'TP10', 'C14', 'U2', 'C15', 'R20', 'C16', 'TP11', 'J10'], 'SUPPLY'),
+    ],
+    # signal path, drawn on the top silkscreen: (from x, y, to x, y). Each insert point and
+    # its ground pin stand in the gap beside the arrow they interrupt.
+    'arrows': [
+        (122.8, 26.3, 118.2, 26.3),     # stage 1 to stage 2, insert A
+        (75.3, 11.3, 70.7, 11.3),       # stage 2 to the tone stack, insert B
+        (50.0, 36.4, 50.0, 41.7),       # tone stack to the follower, insert C
+        (47.3, 43.4, 38.2, 43.4),       # follower to the gain stage, insert D
+        (18.5, 9.2, 18.5, 4.2),         # gain stage to the master volume, insert E
     ],
 }
 
 # ---- power amp board ---------------------------------------------------
-PA_W, PA_D = 125.0, 110.0
+PA_W, PA_D = 125.0, 122.0
 PA_PX0 = 142.0                # panel position of the board's x = 0 edge
 # Heatsinks: two Aavid (Boyd) 529802B02500G (41.9 x 25.4 mm, 38.1 mm tall, 3.7 K/W), one per
 # output transistor. The transistor bolts to the centre web; these are the web centres.
 HS = 'amp:Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm'
-HS_A, HS_B, HS_Y = 50.5, 99.0, 79.0
+HS_A, HS_B, HS_Y = 50.5, 99.0, 90.0
 HS_WEB, HS_PAD = 0.785, 0.2                    # half web thickness (1.57 mm web); insulating pad
 TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
@@ -101,12 +121,12 @@ POWERAMP = {
     'name': 'poweramp',
     'title': 'DISCRETE 15 POWER AMP',
     'board': 'POWER AMP',
-    'marks': {'name': (50.5, 57.3), 'serial': (75.5, 57.3), 'checks': (8.0, 74.5)},
+    'marks': {'name': (50.5, 64.6), 'serial': (75.5, 64.6), 'checks': (8.0, 95.0)},
     'terminals': {'J2': 'SPK', 'J3': '36V'},   # label, with + at pin 1 and - at pin 2
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
     'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks
-              (7, 5, 3.5, 61.0)],          # on the side, between the capacitors and the terminals
+              (7, 5, 3.5, 80.5)],          # on the side, between the capacitors and the terminals
     # column: net. Square holes tied to ground and the supply, labelled on both sides
     'patch_rails': [{0: 'GND', 1: 'GND', 30: '+36V', 31: 'VCC'}, {0: 'GND', 6: 'VCC'}],
     # board-only parts: (footprint, reference, x, y, rotation)
@@ -117,37 +137,57 @@ POWERAMP = {
         # other face of the same web, so it follows the output stage's temperature
         ('Q11', HS_A + 2.54, TO220_Y, 180), ('Q10', HS_B + 2.54, TO220_Y, 180),
         ('Q7', HS_B - 2.28, TO126_Y, 0),
-        ('C24', 7.3, 28.5, 0),        # 2200 uF, just behind the light and earth stud
+        ('C26', 7.3, 21.5, 0),       # sag reservoir, just behind the light and earth stud
         ('J2', 13, PA_D - 9, 0),           # speaker terminal, wire entry facing the back edge
         ('J3', 24.5, PA_D - 9, 0),         # power terminal, beside J2, wire entry facing the back edge
-        ('R38', 24.5, 40, 270),        # speaker return link or current-sense resistor
-        ('R37', 66, 48, 0),          # sag resistor
-        ('C26', 7.3, 48.5, 0),       # sag reservoir, behind C24
-        ('JP2', 72, 37.5, 90), ('TP27', 67, 37.5, 0),
-        ('JP5', 62, 32.5, 90), ('JP6', 70, 32.5, 90),
+        ('R38', 22.7, 57.0, 270),        # speaker return link or current-sense resistor
+        ('R37', 66, 55, 0),          # sag resistor
+        ('C24', 7.3, 67, 0),         # 2200 uF output capacitor, behind C26
+        ('JP2', 62.1, 51, 0), ('TP27', 62.1, 58.5, 0),   # sag bypass and VCC, at the resistor's end
+        ('JP5', 84.5, 45, 90), ('JP6', 91.5, 45, 90),
         # insert G in the feedback leg, and its ground pin
-        ('JP11', 54.3, 32.5, 90), ('J18', 55.5, 37.0, 0),
-        # insert F at the input, beside the IN and GND test points, and its ground pin
-        ('JP10', 114.5, 34.5, 90), ('J17', 116.0, 38.8, 0),   # feedback return selector
-        ('C23', 23.5, 61, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
-        ('R39', 33.5, 11.5, 270), ('J11', 28.5, 36, 0),   # power light resistor and wire pads
+        ('JP11', 77.5, 45, 90), ('J18', 99.5, 45, 0),
+        # insert F and its ground pin, between the link pads from the preamp and the input block
+        ('JP10', 115.2, 19.5, 0), ('J17', 115.2, 27.0, 0),   # feedback return selector
+        ('C23', 4.0, 55.5, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
+        ('J11', 3.5, 46.5, 0),   # power light resistor and wire pads
         # wire pads to the preamp, on the edge that faces it
         ('J6', PA_W - 3.5, LINK_Y['signal'], 270), ('J8', PA_W - 3.5, LINK_Y['power'], 270),
-        ('R34', 29.6, 42, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
-        ('TP22', 4.5, 78, 0),        # speaker test point, beside the terminal
-        ('R25', 41, 31.5, 0),        # Q5 collector load, beside Q6
-        ('TP31', 47.0, 19.0, 0),     # Q6 base, just behind Q6
+        ('R34', 27.8, 59.0, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
+        ('TP22', 14.5, 55.7, 0),      # speaker test point, behind the output capacitor
+        ('R25', 29, 33, 0),        # Q5 collector load, beside Q6
+        ('TP31', 35.0, 20.5, 0),     # Q6 base, just behind Q6
     ],
     'groups': [
         # power entry
-        (21.5, 10, 11, ['D1', 'TP23', 'TP24', 'TP26']),
+        (1.5, 32, 19.5, [('D1', 0), 'TP23', 'TP24', 'TP26', 'R39']),
         # voltage amplifier, bias and drivers
-        (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
+        (25, 11.5, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
-        (84, 10, 35, ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
+        (75.5, 11.5, 35, ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
-        (32, 40, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
+        (35, 44, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
+    ],
+    # one box per part of the circuit, named on the top silkscreen: (name, parts)
+    'blocks': [
+        ('SUPPLY', ['D1', 'TP23', 'TP24', 'TP26', 'R39', 'J11', 'C26']),
+        ('VOLTAGE AMP, BIAS, DRIVERS', ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6', 'Q6', 'C20', 'Q9',
+                                        'TP18', 'R30', 'TP31', 'R25']),
+        ('INPUT AND FEEDBACK', ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
+                                'TP15', 'TP25', 'JP11', 'J18', 'JP5', 'JP6']),
+        ('SPEAKER OUTPUT', ['C24', 'R38', 'R34', 'C23', 'TP22']),
+        ('EMITTER RESISTORS', ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
+        ('SAG RESISTOR', ['R37', 'JP2', 'TP27']),
+        ('OUTPUT STAGE', ['HS1', 'HS2', 'Q10', 'Q11', 'Q7']),
+    ],
+    # signal path on the top silkscreen: (from x, y, to x, y)
+    'arrows': [
+        (119.2, 15.3, 111.2, 15.3),     # link pads to the input block, insert F
+        (74.8, 17.0, 71.7, 17.0),       # input to the voltage amplifier
+        (32.7, 38.0, 32.7, 76.5),       # drivers to the output stage
+        (46.0, 76.5, 46.0, 63.0),       # output transistors to their emitter resistors
+        (34.3, 58.0, 30.6, 58.0),       # emitter resistors to the output capacitor
     ],
     'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],
     # concentric with the two rear holes; the front holes sit 7.5 mm back from

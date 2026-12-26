@@ -195,7 +195,7 @@ def assembly(tmp, board_rot, board_sign, extra=()):
     b.Add(s)
     for ref, px in L.PX.items():
         circle(px, L.JACK_AXIS - L.POT_AXIS if ref == 'J1' else 0, 11.4 if ref == 'J1' else 7.2)
-    for ref, d in (('SW1', 6.5), ('D2', 6.4), ('SW2', 12.7), ('F1', 12.7), ('J7', 8.0), ('H1', 4.3)):
+    for ref, d in (('SW1', 6.5), ('D2', 6.9), ('SW2', 12.7), ('F1', 12.7), ('J7', 8.0), ('H1', 4.3)):
         circle(L.WIRED[ref][0], L.WIRED[ref][1], d)
     for sx in (-L.SCREW_DX, 0, L.SCREW_DX):
         for sz in (-L.SCREW_DY / 2, L.SCREW_DY / 2):

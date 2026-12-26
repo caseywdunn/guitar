@@ -14366,7 +14366,7 @@
 				)
 			)
 		)
-		(property "Spec" "LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a 6.4 mm hole"
+		(property "Spec" "LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a 6.9 mm hole (Essentra LEDCR-174 clip and ring)"
 			(at 320.04 234.95 0)
 			(hide yes)
 			(effects
