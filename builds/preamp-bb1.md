@@ -36,7 +36,7 @@ JFETs are J201 type; package and source not recorded.
 | Ref | Tester reading | In circuit, 2.2 k source resistor | Fitted pinch-off | Fitted zero-bias current | Fitted current-gain constant |
 |---|---|---|---|---|---|
 | Q1 | 0.22 mA at −0.151 V | 0.125 mA at −0.275 V | about −0.65 V | about 0.37 mA | about 0.87 mA/V² |
-| Q2 | 0.23 mA at −0.159 V | 0.148 mA at −0.326 V | about −1.0 V (doubtful, see Findings) | about 0.33 mA | about 0.32 mA/V² |
+| Q2 | 0.23 mA at −0.159 V | 0.134 mA at −0.278 V (26 December, measured 2.07 k) | about −0.66 V | about 0.40 mA | about 0.91 mA/V² |
 | Design model | | 0.25 mA at −0.55 V | −1.11 V | 0.95 mA | 0.77 mA/V² |
 
 The fitted columns are a square-law fit through the two points for each
@@ -44,12 +44,26 @@ device. Two points fix the fit exactly, so there is no check on it. The
 in-circuit current is the source voltage divided by a nominal 2.2 k; the
 source resistors were not measured.
 
+Q2's row was first worked from 0.326 V across an assumed 2.2 k (0.148 mA),
+which gave a doubtful fit of about −1.0 V, 0.33 mA and 0.32 mA/V². The row
+above uses the readings of 26 December with the measured 2.07 k, and now
+agrees closely with Q1. The source voltage was 0.326 V on 25 December with
+the drain at 8.75 V and 0.278 V on 26 December with the drain at 6.6 V; the
+change is not explained.
+
 ## Settings
 
 | Trimmer | Target | Set to | Resistance |
 |---|---|---|---|
-| Stage 1 drain load | 8.3 V at the drain | Adjusted to target; reading not recorded | Not measured. About 30 k expected |
-| Stage 2 drain load | 6.6 V at the drain | Adjusted to target; reading not recorded | Not measured. About 37 k expected |
+| Stage 1 drain load (RV7) | 8.3 V at the drain | Adjusted to target; reading not recorded | 19.87 k, so 29.9 k with the fixed 10 k |
+| Stage 2 drain load (RV8) | 6.6 V at the drain | Adjusted to target; reading not recorded | 32.15 k, so 40.5 k with the fixed resistor, which measured 8.3 k |
+
+Trimmers measured out of circuit, wiper to the end in use, 26 December
+2026. Stage 1's fixed 10 k taken as nominal: drain current 0.126 mA from
+the drain side and the 12.05 V rail, 0.125 mA from 0.275 V across a nominal
+2.2 k source resistor. Stage 2 measured: fixed drain resistor 8.3 k, source
+resistor 2.07 k, drain 6.6 V, source 0.278 V: 0.135 mA from the drain side,
+0.134 mA from the source side.
 
 ## Measurements
 
@@ -300,6 +314,10 @@ Raw data: `noise_out_56k_gmax_t50_b50_m100_input_shorted.json`,
    in stage 2, which fits a device like Q1. One of the tester reading, the
    stage 2 source resistor value or the assumed stage 1 gain is out by 20
    to 25 %.
+   *Resolved 26 December:* the stage 2 source resistor is 2.07 k and the
+   source voltage now reads 0.278 V. With those, Q2 fits at about −0.66 V,
+   a device like Q1, as the measured gain required. Stage 2's fixed drain
+   resistor is also 8.3 k, not 10 k.
 6. **Hard overdrive is less square than simulated.** At 600 mV p-p in and
    maximum gain: 28 % second and 22 % third harmonic, against 18 % and 66 %
    simulated.
@@ -358,7 +376,7 @@ gain, treble and master pots (RV1, RV2, RV4) so that clockwise gives more.
 
 - Measure stage 1 and stage 2 gain separately, with the probe on the stage 1
   drain.
-- Measure both drain trimmers out of circuit, and both source resistors.
+- Measure stage 1's source resistor and fixed drain resistor.
 - Test more JFETs from the same batch on the tester, to see how they
   cluster.
 - Repeat the noise reading with the input grounded.
