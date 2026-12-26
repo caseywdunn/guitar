@@ -27,7 +27,7 @@
 <path d="M252.181,37.477 L257.946,37.477 A6.286,6.286 0 1 1 252.181,37.477 Z"/>
 <text x="255.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">FUSE</text>
 <text x="255.064" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">T 3.15 A</text>
-<path d="M280.692,38.227 L285.435,38.227 A5.386,5.386 0 0 1 285.435,47.900 L280.692,47.900 A5.386,5.386 0 0 1 280.692,38.227 Z"/>
+<circle cx="283.063" cy="43.064" r="3.937"/>
 <text x="283.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">36 V DC</text>
 <text x="283.063" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">CENTRE +</text>
 <circle cx="305.063" cy="43.064" r="2.087"/>

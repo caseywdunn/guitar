@@ -146,12 +146,12 @@ bass and treble only:
 | Part | Value |
 |---|---|
 | Slope resistor | 100 k |
-| Treble capacitor | 250 pF |
+| Treble capacitor | 470 pF |
 | Bass capacitor | 0.1 µF |
 | Mid capacitor | 0.047 µF |
 | Mid resistor (fixed, no pot) | 6.8 k |
-| Treble pot | 200 k audio |
-| Bass pot | 200 k audio |
+| Treble pot | 100 k audio |
+| Bass pot | 100 k audio |
 
 - Insertion loss is about 10–20 dB depending on settings (least with
   both controls up). The recovery stage makes this up.
@@ -553,9 +553,12 @@ simulated THD as a lower bound.
    the netlists; each part carries a hidden SimRef field with its
    netlist name.
 7. Tone pots. The board-mount pot range (Bourns PTD901) has no
-   250 k value, so the treble and bass pots are 200 k. Simulated
-   response stays within about 1.4 dB of the 250 k version at all
-   nine corner and centre settings checked.
+   250 k value, so the treble and bass pots were first set at 200 k.
+   Changed on 26 December 2026 to 100 k with a 470 pF treble capacitor:
+   no supplier stocks a 200 k audio-taper PTD901, and the 100 k stack
+   measured on the breadboard keeps the bass range (14.7 dB at 80 Hz)
+   and the full-treble level, with about 4 dB more middle and 3 dB less
+   treble cut (builds/preamp-bb1.md).
 
 ## Construction (23 December 2026)
 
@@ -708,10 +711,49 @@ breadboard oscillates and its contacts overheat. The safeguard is this
 range check and a first power-up on a current-limited supply with RV6 at
 lowest bias and a resistor for a load.
 
-Open before ordering parts (26 December 2026): no supplier is chosen, and
-most BOM lines have no manufacturer part number. A Digi-Key search for the
-gain pot's number, PTD901-2020K-A504, returned no results and offered the
-linear B504; the four pot part numbers need confirming.
+## Sourcing (26 December 2026)
+
+Supplier: Mouser for the main order. Stock, price and status for every BOM
+part number are read from the Mouser and Digi-Key product APIs by
+`tools/suppliers.py bom`, which writes `kicad/sourcing.csv`; re-run it on
+the day of ordering. Case sizes, lead spacings and ratings were taken from
+the suppliers' parameter data, and the pot part-number code from the Bourns
+PTD90 data sheet (rev. 04/24).
+
+All part numbers in the BOM were in stock at Mouser in the quantity
+needed.
+
+Changes made to match what is stocked:
+
+| Item | Change |
+|---|---|
+| Tone pots RV2, RV3 | 100 k audio, with C5 470 pF (measured on the breadboard). RV2 to RV4 are now one part, PTD901-2015K-A104 |
+| Gain pot RV1 | PTD901-1015K-A504. The leading 1 means 10 % tolerance; same pins as the 20 % parts |
+| All four pots | 15 mm shaft, not 20 mm; the bushing is then 5 mm long, not 7 mm. Check this against the 3 mm panel, washer and nut, and the knobs |
+| C19, 220 uF | No 8 mm part exists in stock at 50 V. Footprint changed to 10 mm, 5 mm pitch; C19 moved one place along its row |
+| J7, DC jack | Tensility 54-00402 is not sold by Mouser. Now Switchcraft 712A: 5.5 x 2.5 mm, 48 V 5 A (the fuse is 3.15 A), 5/16-32 thread. The panel hole is a plain 8.0 mm round hole in place of 10.9 mm with flats (amp_panel.svg). The thread is 5.5 mm long, so 2.5 mm stands proud of the 3 mm panel for the washer and nut |
+| Q9, BD140 | onsemi BD14016STU is obsolete; ST BD140-16 (same gain group) |
+| J2, J3 | Phoenix 1715022 (MKDS 1,5/2, 5.00 mm), the part the footprint is drawn for |
+| Electrolytics | 10 uF Wurth, 22 uF KEMET, 2200 uF Nichicon UHW (16 x 33.5 mm), 4700 uF Rubycon 50PK (18 x 40 mm, 41.5 mm seated) |
+
+Still to check before ordering:
+
+- **Heatsinks: changed.** Fischer SK 129 38,1 STS is sold by neither
+  supplier, so the board now takes Aavid 529802B02500G (see Heatsinks and
+  power amp layout).
+- **Q9 pin order: checked.** The ST data sheet (rev. 5) numbers the leads
+  1 base, 2 collector, 3 emitter; onsemi numbers the same case 1 emitter,
+  2 collector, 3 base. Both drawings show the same physical order, emitter
+  collector base from left to right facing the marked side, so the ST part
+  fits the footprint drawn for the onsemi numbering. Go by position, not by
+  the pin numbers in the ST sheet.
+- **Q12, Q13 pin order: checked.** onsemi MMBFJ201 data sheet (rev. 5):
+  1 drain, 2 source, 3 gate, as the schematic symbol has it.
+- **560 pF capacitor.** The TDK part is marked not recommended for new
+  designs; it is in stock.
+- **Not BOM lines, not yet chosen:** knobs for a 6 mm knurled shaft, TO-220
+  insulators and bushes, machine-pin sockets for C3, C5 and C20, the LED
+  panel clip, board stand-offs and screws.
 
 ## Possible future directions
 
@@ -998,8 +1040,7 @@ checked.
   the bottom; the TO-92 positions Q1 and Q2 stay empty. Buy ten or so and
   as spares; they are not sorted, the drain trimmers take up the spread.
   The breadboard still needs two on SOT-23 to SIP adapters.
-- **Bourns PTD901 pots in 500 k and 200 k audio taper** are often not
-  stocked. Check before committing; the footprint is specific to them.
+- **Bourns PTD901 pots:** resolved 26 December 2026, see Sourcing.
 - **C3, C10, C12, C17 (1 uF film, 5 mm pitch):** body widths vary from
   5.5 to 8.5 mm. The footprint is 7.2 x 5.5 mm.
 - **C26 (4700 uF 50 V):** 18 mm diameter exists but 22 mm is more common.
@@ -1126,15 +1167,17 @@ Four laser-cut ribs replace the angle brackets (`brackets.svg`, drawn by
 
 ### Heatsinks and power amp layout
 
-Two Fischer SK 129 38,1 STS heatsinks, one per output transistor, soldered
-to the board by their two pins.
+Two Aavid (Boyd) 529802B02500G heatsinks, one per output transistor,
+soldered to the board by their two pins. They replaced the Fischer SK 129
+38,1 STS on 26 December 2026, which neither Mouser nor Digi-Key sells; the
+two have the same envelope and pin spacing.
 
 | | |
 |---|---|
-| Size | 42 x 25 mm on the board, 38.1 mm tall |
-| Thermal resistance | 6.5 K/W in still air (distributor listings) |
+| Size | 41.91 x 25.40 mm on the board, 38.10 mm tall; centre web 1.57 mm thick |
+| Thermal resistance | 3.7 K/W in still air (Boyd catalogue and Digi-Key listing) |
 | Load | about 4 W each at worst-case sine drive |
-| Estimated rise | about 26 K on the heatsink; junction near 80 C in a 40 C cabinet, with 1.9 K/W junction to case and about 1 K/W for the insulator |
+| Estimated rise | about 15 K on the heatsink; junction near 67 C in a 40 C cabinet, with 1.9 K/W junction to case and about 1 K/W for the insulator |
 | Fit | 38 mm above the board; the panel opening leaves 52 mm |
 
 - Q11 (TIP42C) bolts to the web of heatsink HS1, Q10 (TIP41C) to HS2.
@@ -1142,12 +1185,16 @@ to the board by their two pins.
   Q10, so one screw can pass through both and it follows Q10's temperature.
 - Each transistor needs an insulating pad and bush: the two heatsinks'
   pins are soldered to unconnected pads, but Q7 and Q10 share one.
-- Footprint: KiCad's library footprint for this heatsink. The transistor
-  rows are set from the KiCad transistor outlines plus 0.2 mm for the pad;
-  leads may need a slight bend. Not checked on real parts.
-- Not confirmed: whether this version comes with a hole in the web. If
-  not, drill 3.2 mm at the transistor's tab height.
-- The taller SK 129 50,8 STS has the same footprint and would lower the
+- Footprint: `amp.pretty/Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm`, the
+  outline of KiCad's Fischer SK 129 footprint with the pin holes opened to
+  2.7 mm (the catalogue asks for 2.67 mm for the 2.36 mm pins). The
+  transistor rows are set from the 1.57 mm web and the KiCad transistor
+  outlines plus 0.2 mm for the pad; leads may need a slight bend. Not
+  checked on real parts.
+- The web has a device hole 3.17 mm in diameter, 18.29 mm above the board
+  (Boyd catalogue, page 56). The catalogue drawing does not dimension the
+  pins as centred on the body; they are drawn so.
+- The taller 529902B02500G (50.8 mm) has the same base and would lower the
   rise, with under 2 mm to spare through the panel opening.
 
 The board grew from 125 x 80 to 125 x 110 mm to take them (95 mm at first,

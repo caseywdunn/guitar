@@ -89,11 +89,11 @@ PREAMP = {
 # ---- power amp board ---------------------------------------------------
 PA_W, PA_D = 125.0, 110.0
 PA_PX0 = 142.0                # panel position of the board's x = 0 edge
-# Heatsinks: two Fischer SK 129 38,1 STS (42 x 25 mm, 38.1 mm tall, 6.5 K/W), one per
+# Heatsinks: two Aavid (Boyd) 529802B02500G (41.9 x 25.4 mm, 38.1 mm tall, 3.7 K/W), one per
 # output transistor. The transistor bolts to the centre web; these are the web centres.
-HS = 'Heatsink:Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm'
+HS = 'amp:Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm'
 HS_A, HS_B, HS_Y = 50.5, 99.0, 79.0
-HS_WEB, HS_PAD = 1.11, 0.2                     # half web thickness; insulating pad
+HS_WEB, HS_PAD = 0.785, 0.2                    # half web thickness (1.57 mm web); insulating pad
 TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
 
@@ -145,8 +145,7 @@ POWERAMP = {
         (37, 10, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
-        (84, 10, 35, ['R33', 'R24', 'C19', 'Q5', 'TP16', 'R23', 'RV5', 'R22',
-                      'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
+        (84, 10, 35, ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
         (32, 40, 38, ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
     ],

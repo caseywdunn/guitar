@@ -164,7 +164,7 @@ Two trimmers set it up: RV5 for the midpoint and RV6 for the idle current
 | Gain pot between the stages | It controls drive into the clipping stage directly | Noise from stage 2 is not turned down with the gain |
 | Tone stack after the overdrive | The controls shape the distorted tone, and the stack's loss follows the stage that has signal to spare | Insert B allows the other order to be tried |
 | Fender two-knob stack, unscaled | The classic scooped voicing with two knobs; values proven with a 22 k source | Needs a buffer after it (one extra transistor) |
-| 200 k tone pots, not 250 k | The board-mount pot range has no 250 k; simulated response is within 1.4 dB | A small shift from the Fender curve |
+| 100 k tone pots and a 470 pF treble capacitor, not 250 k and 250 pF | No 200 k or 250 k audio-taper pot is stocked in the board-mount range; measured on the breadboard, the control ranges and full-treble level are kept | About 4 dB more middle than the Fender curve, 3 dB less treble cut |
 | JFET stages on 12 V, recovery on 24 V | A J201 sets its own current, so a higher rail adds no swing to the JFET stages. The recovery stage is where headroom is needed | Two regulators |
 | Power amp gain of 22x | Full power from 0.7 V peak, which the preamp reaches at its cleanest setting | None of note |
 | Single 36 V rail with an output capacitor | One external adapter, no mains wiring, and the period topology | Power-on thump, and a bass corner set by the capacitor (about 10 Hz) |

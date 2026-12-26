@@ -95,7 +95,7 @@ d_hole(px, pz, 12.7, 12.0, 1)
 text(px, pz - 16, 'FUSE')
 text(px, pz - 21, 'T 3.15 A')
 px, pz = L.WIRED['J7']
-d_hole(px, pz, 10.9, 9.8, 2)
+hole(px, pz, 8.0)                   # Switchcraft 712A, 5/16-32 thread
 text(px, pz - 16, '36 V DC')
 text(px, pz - 21, 'CENTRE +')
 px, pz = L.WIRED['H1']

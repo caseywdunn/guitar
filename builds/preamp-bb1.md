@@ -218,6 +218,54 @@ After the probe clips were reseated, full gain into the 100 k load at C4
 read 118 at small signals, against 154 earlier in the day. Not explained;
 the drain voltages were not rechecked.
 
+### Tone stack with 100 k pots, 26 December 2026
+
+Trial of 100 k audio-taper pots for bass and treble, because no 200 k or
+250 k audio-taper pot is stocked in the board's pot family. Treble capacitor
+changed from 250 pF to 470 pF; nothing else changed. Whole preamp, generator
+at the input connector, 20 mV p-p in, output at the 56 k load, gain control
+centred, master at maximum. Gain at each frequency:
+
+| Frequency | Both centred | Bass full up | Bass full down | Treble full up | Treble full down |
+|---|---|---|---|---|---|
+| 50 Hz | 5.5 | 15.3 | 2.2 | 5.4 | 5.6 |
+| 80 Hz | 8.2 | 18.1 | 3.3 | 8.2 | 8.4 |
+| 120 Hz | 10.6 | 18.0 | 4.5 | 10.3 | 10.8 |
+| 200 Hz | 12.9 | 16.2 | 6.1 | 12.9 | 13.2 |
+| 400 Hz | 13.4 | 12.2 | 8.3 | 16.5 | 13.6 |
+| 800 Hz | 13.0 | 11.6 | 11.5 | 28.9 | 11.9 |
+| 1 kHz | 13.8 | 12.7 | 13.1 | 35.8 | 11.5 |
+| 2 kHz | 18.9 | 18.5 | 18.8 | 61.3 | 11.2 |
+| 4 kHz | 23.5 | 23.5 | 23.8 | 81.8 | 11.7 |
+| 6 kHz | 24.8 | 24.9 | 25.0 | 87.7 | 11.6 |
+| 10 kHz | 24.4 | 24.6 | 24.5 | 86.7 | 11.1 |
+
+Distortion was 1.6 % or less at every point.
+
+Against the 250 k pots and 250 pF above (those sweeps were taken after C8,
+before the recovery stage, so levels are compared after multiplying by the
+recovery stage gain of 5.0):
+
+| | 250 k, 250 pF | 100 k, 470 pF |
+|---|---|---|
+| Bass control range at 80 Hz | 15.1 dB | 14.7 dB |
+| Treble control range at 6 kHz | 20.9 dB | 17.6 dB |
+| Gain at 6 kHz, treble full up | about 86 | 88 |
+| Gain at 400 Hz, treble full up | about 10.5 | 16.5 |
+| Gain at 6 kHz, treble full down | about 7.7 | 11.6 |
+
+The bass range and the maximum treble are unchanged. The middle is about
+4 dB fuller with the treble up, and the treble does not cut quite as far.
+The simulation predicted the range and the treble level but not the fuller
+middle; the cause is not established. "Centred" is not the same electrical
+setting on two different audio-taper pots, so the centred columns of the two
+tables are not directly comparable: the old pots at centre sat 4 dB below
+full treble, these sit 11 dB below.
+
+Raw data: `data/preamp-bb1/sweep_tone100k_470p_t50_b50_g50_m100_20mV.json`,
+`…t50_b100…`, `…t50_b0…`, `…t100_b50…`, `…t0_b50…`, and a first centred run
+at 100 mV in (`…t50_b50_g50_m100.json`, up to 4 % distortion).
+
 ### Follower (Q3), 26 December 2026
 
 Q3 emitter 10.6 V (9.6 V predicted; the difference is this transistor's

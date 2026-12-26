@@ -259,13 +259,13 @@ var Amp = (function () {
     function st(M, a, b, v) { if (a >= 0) M[a][a] += v; if (b >= 0) M[b][b] += v; if (a >= 0 && b >= 0) { M[a][b] -= v; M[b][a] -= v; } }
     st(G, 0, -1, 1 / RD2);
     st(C, 0, 1, 22e-9);
-    st(C, 1, 2, 250e-12);
-    st(G, 2, 3, 1 / (200e3 * (1 - treble) + 1));
-    st(G, 3, 5, 1 / (200e3 * treble + 1));
+    st(C, 1, 2, 470e-12);
+    st(G, 2, 3, 1 / (100e3 * (1 - treble) + 1));
+    st(G, 3, 5, 1 / (100e3 * treble + 1));
     st(G, 1, 4, 1 / 100e3);
     st(C, 4, 5, 100e-9);
     st(C, 4, 6, 47e-9);
-    st(G, 5, 6, 1 / (200e3 * bass + 1));
+    st(G, 5, 6, 1 / (100e3 * bass + 1));
     st(G, 6, -1, 1 / 6800);
     st(G, 3, -1, 1 / 2e6);                      // the bootstrapped follower's input
     var M = [], N = [], k = 2 * fs;

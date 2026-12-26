@@ -199,9 +199,9 @@ TS = (84, 46)
 _, ja, jb = jumper(s, 'JP4', 'Insert B', 81.5, 46)
 s.wire(b, ja)
 s.wire(jb, TS)
-_, a, b = two(s, C, '250p', 89, 40, horiz=True, simref='Ct')
+_, a, b = two(s, C, '470p', 89, 40, horiz=True, simref='Ct')
 s.wire(TS, (84, 40), a)
-rv2 = s.part('RV2', POT, '200k log', 95, 45, mirror='x', simref='Rtl,Rtu')
+rv2 = s.part('RV2', POT, '100k log', 95, 45, mirror='x', simref='Rtl,Rtu')
 rv2.val_at, rv2.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 s.wire(b, (95, 40), rv2.pin(3))
 s.text('TREBLE', (89.3, 47.5))
@@ -211,7 +211,7 @@ TJ = (84, 53)
 s.wire(b, TJ)
 _, a, b = two(s, C, '100n', 89, 53, horiz=True, simref='Cb')
 s.wire(TJ, a)
-rv3 = s.part('RV3', POT, '200k log', 95, 57, simref='Rbass')
+rv3 = s.part('RV3', POT, '100k log', 95, 57, simref='Rbass')
 rv3.val_at, rv3.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 s.wire(b, (95, 53))
 s.wire(rv2.pin(1), rv3.pin(1))
@@ -734,11 +734,12 @@ SEMIS = {
     'MMBFJ201': ('Package_TO_SOT_SMD:SOT-23_Handsoldering',
                  'N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; fitted on the bottom of the board '
                  'in place of Q1 and Q2; buy spares', 'onsemi', 'MMBFJ201'),
-    'J201': (TO92, 'Not fitted: TO-92 alternate position for Q12 and Q13 (J201, pins D-S-G, discontinued)', '', 'J201'),
+    'J201': (TO92, 'Not fitted: TO-92 alternate position for Q12 and Q13 (J201, pins D-S-G, discontinued)', '', ''),
     '2N3904': (TO92, 'NPN 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3904BU'),
     '2N3906': (TO92, 'PNP 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3906BU'),
     'BD139': (TO126, 'NPN 80 V 1.5 A, TO-126, -16 gain group', 'onsemi', 'BD13916STU'),
-    'BD140': (TO126, 'PNP 80 V 1.5 A, TO-126, -16 gain group', 'onsemi', 'BD14016STU'),
+    'BD140': (TO126, 'PNP 80 V 1.5 A, TO-126 (ST calls the case SOT-32), -16 gain group; the onsemi '
+              'BD14016STU is obsolete', 'STMicroelectronics', 'BD140-16'),
     'TIP41C': (TO220, 'NPN 100 V 6 A, TO-220, on heatsink with insulator', 'onsemi', 'TIP41CG'),
     'TIP42C': (TO220, 'PNP 100 V 6 A, TO-220, on heatsink with insulator', 'onsemi', 'TIP42CG'),
 }
@@ -746,23 +747,62 @@ ELECTROLYTIC = {
     '10u': ('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm', 'Aluminium electrolytic, 50 V, 5 mm dia, 2 mm pitch'),
     '22u': ('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm', 'Aluminium electrolytic, 50 V, 5 mm dia, 2 mm pitch'),
     '100u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 50 V, 8 mm dia, 3.5 mm pitch'),
-    '220u': ('Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 'Aluminium electrolytic, 50 V, 8 mm dia (8 x 16 or 8 x 20 mm case; the common 10 mm case does not fit), 3.5 mm pitch'),
+    '220u': ('Capacitor_THT:CP_Radial_D10.0mm_P5.00mm', 'Aluminium electrolytic, 50 V, 10 mm dia, 5 mm pitch (no 8 mm part is stocked at this value and voltage)'),
     '2200u 50V': ('Capacitor_THT:CP_Radial_D16.0mm_P7.50mm', 'Aluminium electrolytic, 50 V, 16 mm dia, 7.5 mm pitch, ripple 1.5 A or more'),
 }
 TRIMMERS = {'50k': '3296W-1-503LF', '500': '3296W-1-501LF'}
+
+
+def yageo_mfr25(value):
+    """Yageo MFR-25 part number for a 0.25 W 1 % value written as 2.2k, 680, 1M.
+    Every value used here was found on Digi-Key on 26 December 2026."""
+    if value[-1] in 'kM':
+        num, unit = value[:-1], value[-1].upper()
+        code = num.replace('.', unit) if '.' in num else num + unit
+    else:
+        code = value + 'R'
+    return 'MFR-25FBF52-' + code
+
+
+# value -> (manufacturer, part number, note). Checked on Digi-Key, 26 December 2026
+CERAMIC = {
+    '100p': ('TDK', 'FG28C0G1H101JNT06', ''),
+    '220p': ('TDK', 'FG28C0G1H221JNT06', ''),
+    '470p': ('TDK', 'FG28C0G1H471JNT06', ''),
+    '560p': ('TDK', 'FG28C0G1H561JNT06', ''),
+}
+FILMS = {
+    '22n': ('WIMA', 'MKS2C022201A00JSSD'),
+    '47n': ('WIMA', 'MKS2C024701A00JSSD'),
+    '100n': ('WIMA', 'MKS2C031001A00JSSD'),
+    '1u': ('KEMET', 'R82DC4100AA60J'),
+}
+# Case sizes read from the suppliers' parameter data, 26 December 2026
+ELECTROLYTIC_MPN = {
+    '10u': ('Wurth', '860160672009'),            # 5 x 11 mm, 2 mm pitch, 105 C
+    '22u': ('KEMET', 'EST226M050AC3JA'),         # 5 x 11 mm, 2 mm pitch, 105 C
+    '100u': ('Nichicon', 'UPW1H101MPD'),         # 8 x 11.5 mm, 3.5 mm pitch
+    '220u': ('Nichicon', 'UHE1H221MPD'),         # 10 x 16 mm, 5 mm pitch
+    '2200u 50V': ('Nichicon', 'UHW1H222MHD'),    # 16 x 33.5 mm, 7.5 mm pitch, 2.5 A ripple
+}
+HEADER = ('Wurth', '61304011121')    # 40-way strip, cut to length
 TERM2 = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal'
 HDR2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 PTD901 = 'amp:Potentiometer_Bourns_PTD901_Horizontal'
-# value -> part number; stock of these exact numbers is not yet confirmed
-POTS = {'500k log': 'PTD901-2020K-A504', '200k log': 'PTD901-2020K-A204',
-        '100k log': 'PTD901-2020K-A104'}
+# value -> part number. Both in stock at Mouser on 26 December 2026. In the Bourns
+# part number the digit after the dash is the tolerance (1 = 10 %, 2 = 20 %) with
+# the same pins, so the two share a footprint (PTD90 data sheet, rev. 04/24).
+POTS = {'500k log': 'PTD901-1015K-A504', '100k log': 'PTD901-2015K-A104'}
 OTHER = {
     'J1': ('Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal',
            '6.35 mm mono switched jack, horizontal PCB mount, nut included; panel hole 11.4 mm',
            'Neutrik', 'NMJ4HCD2'),
-    'SW1': (WIRE2, 'SPST or SPDT miniature toggle, panel mount, 6.5 mm hole; wired to pads', '', ''),
-    'J2': (TERM2, 'Screw terminal block, 2 way, 5.0 mm pitch (speaker)', '', ''),
-    'J3': (TERM2, 'Screw terminal block, 2 way, 5.0 mm pitch (36 V in)', '', ''),
+    'SW1': (WIRE2, 'SPDT miniature toggle, on-on, 5 A, panel mount, 1/4-40 bushing, 6.35 mm hole; '
+            'wired to pads', 'E-Switch', '100SP1T1B1M1QEH'),
+    'J2': (TERM2, 'Screw terminal block, 2 way, 5.0 mm pitch, Phoenix MKDS 1,5/2 (speaker)',
+           'Phoenix Contact', '1715022'),
+    'J3': (TERM2, 'Screw terminal block, 2 way, 5.0 mm pitch, Phoenix MKDS 1,5/2 (36 V in)',
+           'Phoenix Contact', '1715022'),
     'J4': (WIRE2, 'Wire pads: signal and ground to the power amp board', '', ''),
     'J5': (WIRE2, 'Wire pads: 36 V and ground from the power amp board', '', ''),
     'J6': (WIRE2, 'Wire pads: signal and ground from the preamp board', '', ''),
@@ -806,8 +846,8 @@ OTHER = {
     'J10': ('Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
             'Pin header, 4 way, 2.54 mm: 36 V, 24 V, 12 V, ground for add-on circuits', '', ''),
     'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',
-            '10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body '
-            'size against the part', '', ''),
+            '10 ohm, 10 W, wirewound in a cement case, axial, 48 x 10 x 9 mm (sag resistor)',
+            'TE Connectivity', 'SQPW1010RJ'),
     'R41': ('Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
             'Not fitted; shorted by JP12. To reduce stage 2 gain, cut the JP12 bridge and fit '
             '220 ohm to 1 k here (in series with C3)', '', ''),
@@ -822,21 +862,23 @@ OTHER = {
     'R38': ('Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal',
             'Wire link; 0.33 ohm 2 W here (same part as R31, R32; about 0.6 W at full power) for current feedback', '', ''),
     'C26': ('Capacitor_THT:CP_Radial_D18.0mm_P7.50mm',
-            'Aluminium electrolytic, 4700 uF 50 V, 18 mm dia, 7.5 mm pitch (sag reservoir); '
-            'check the diameter against the part', '', ''),
+            'Aluminium electrolytic, 4700 uF 50 V, 18 x 40 mm, 7.5 mm pitch (sag reservoir)',
+            'Rubycon', '50PK4700MEFC18X40'),
     'JP1': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: fitted only when '
             'the power amp is not connected', '', ''),
-    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A; hole 10.9 mm with 9.8 mm flats',
-           'Tensility', '54-00402'),
-    'F1': ('', 'Fuse 5 x 20 mm, 3.15 A slow-blow, in panel holder Schurter FEF '
+    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 5 A, 5/16-32 thread 5.5 mm long, nut on '
+           'the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: '
+           'centre pin, sleeve, sleeve shunt (not used)', 'Switchcraft', '712A'),
+    'F1': ('', 'Fuse 5 x 20 mm, 3.15 A slow-blow (Littelfuse 02183.15MXP), in panel holder Schurter FEF '
            '(hole 12.7 mm with 12.0 mm flat)', 'Schurter', '0031.1081'),
     'SW2': ('', 'SPST toggle, 6 A 125 V AC/DC, panel mount, 12.7 mm hole', 'Carling', '110-63'),
     'H1': ('', 'M4 x 16 screw, two nuts, washers and a solder tag (earth stud)', '', ''),
     'J11': (WIRE2, 'Wire pads: power light on the panel (pin 1 to the LED anode)', '', ''),
-    'D2': ('', 'LED, 5 mm, red, high efficiency (bright at 2 mA), in a panel clip for a '
-           '6.4 mm hole', '', ''),
-    'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Rectifier 3 A 400 V, DO-201AD', '', '1N5404'),
-    'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input', 'STMicroelectronics', 'L78L24ACZ'),
+    'D2': ('', 'LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a '
+           '6.4 mm hole', 'Kingbright', 'WP7113LSURDK'),
+    'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Rectifier 3 A 400 V, DO-201AD', 'onsemi', '1N5404G'),
+    'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input (the -AP suffix is the '
+           'taped, formed-lead version, the one Digi-Key stocks)', 'STMicroelectronics', 'L78L24ACZ-AP'),
     'U2': (TO92, '12 V 100 mA regulator, TO-92', 'STMicroelectronics', 'L78L12ACZ'),
 }
 
@@ -853,30 +895,38 @@ def annotate(p):
     elif lib == R:
         if '2W' in v:
             fp = 'Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal'
-            spec = '0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less'
+            spec = '0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide, axial, body 12 x 4 mm'
+            mfr, mpn = 'KOA Speer', 'MOSX2CT52RR33J'
         elif '1W' in v:
             fp = 'Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P12.70mm_Horizontal'
-            spec = '10 ohm, 1 W, 5 %, metal oxide, axial, body 10 x 3.6 mm or less'
+            spec = '10 ohm, 1 W, 5 %, metal film or oxide, axial, body 10 x 3.6 mm or less'
+            mfr, mpn = 'Vishay', 'PR01000101009JR500'
         else:
             fp = 'Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal'
             spec = 'Metal film, 1 %, 0.25 W, axial'
+            if v not in ('link', 'n.f.'):
+                mfr, mpn = 'Yageo', yageo_mfr25(v)
     elif lib == C:
         if v.endswith('p'):
             fp = 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm'
             spec = 'C0G/NP0 ceramic, 5 %, 50 V or more, 5 mm pitch'
-            if v == '250p':
-                spec += '; 250 pF is a silver-mica value, in C0G use 240 or 270 pF'
+            if v in CERAMIC:
+                mfr, mpn = CERAMIC[v][:2]
+                spec += CERAMIC[v][2]
         elif v == '1u':
             fp = FILM % '5.5'
-            spec = 'Polyester film, 63 V, 5 %, 5 mm pitch; check body width against the part'
+            spec = 'Polyester film, 63 V, 5 %, 5 mm pitch, body 7.2 x 5.0 mm'
+            mfr, mpn = FILMS[v]
         else:
             fp = FILM % '2.5'
-            spec = 'Polyester film, 63 V or more, 5 %, 5 mm pitch'
+            spec = 'Polyester film, 63 V or more, 5 %, 5 mm pitch, body 7.2 x 2.5 mm'
+            mfr, mpn = FILMS[v]
     elif lib == CP:
         fp, spec = ELECTROLYTIC[v]
+        mfr, mpn = ELECTROLYTIC_MPN.get(v, ('', ''))
     elif lib == POT:
         fp = PTD901
-        spec = ('9 mm right-angle pot, M7 bushing 7 mm long, 20 mm shaft, audio taper; '
+        spec = ('9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; '
                 'panel hole 7.2 mm')
         mfr, mpn = 'Bourns', POTS[v]
     elif lib == TP:
@@ -891,6 +941,11 @@ def annotate(p):
         mfr, mpn = 'Bourns', TRIMMERS[v]
     else:
         raise ValueError('no footprint rule for %s %s' % (p.ref, lib))
+    if not mpn and 'Pin header' in spec:
+        mfr, mpn = HEADER
+        spec += '; cut from a 40-way strip'
+    if 'jumper shunt' in spec and 'no shunt' not in spec:
+        spec += ' (shunt: Wurth 60900213421, 3 A)'
     if p.ref in SOCKETED:
         spec += ('; fit in two single machine-pin sockets, or a 3-way socket strip with the '
                  'middle pin pulled (5 mm pitch), so the value can be changed')

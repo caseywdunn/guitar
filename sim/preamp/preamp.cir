@@ -32,13 +32,13 @@ Cs2 s2 0 1u
 Rd2 v12 d2 22k
 C2 d2 ts 22n
 * tone stack, Fender two-knob
-Ct ts tt 250p
-Rtu tt to {200k*(1-treble)+1}
-Rtl to tb {200k*treble+1}
+Ct ts tt 470p
+Rtu tt to {100k*(1-treble)+1}
+Rtl to tb {100k*treble+1}
 Rslope ts tj 100k
 Cb tj tb 100n
 Cm tj tm 47n
-Rbass tb tm {200k*bass+1}
+Rbass tb tm {100k*bass+1}
 Rmid tm 0 6.8k
 * recovery: Q3 bootstrapped follower
 C3 to b3 22n

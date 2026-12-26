@@ -7,3 +7,4 @@ fp-info-cache
 ~*.lck
 tools/.instruments.json
 tmp/
+tools/.suppliers.json

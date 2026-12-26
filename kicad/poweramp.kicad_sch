@@ -6494,7 +6494,7 @@
 				)
 			)
 		)
-		(property "Spec" "Polyester film, 63 V, 5 %, 5 mm pitch; check body width against the part"
+		(property "Spec" "Polyester film, 63 V, 5 %, 5 mm pitch, body 7.2 x 5.0 mm"
 			(at 49.53 147.32 0)
 			(hide yes)
 			(effects
@@ -6503,7 +6503,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KEMET"
 			(at 49.53 147.32 0)
 			(hide yes)
 			(effects
@@ -6512,7 +6512,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "R82DC4100AA60J"
 			(at 49.53 147.32 0)
 			(hide yes)
 			(effects
@@ -6664,7 +6664,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point at the power amp input, before the input capacitor"
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point at the power amp input, before the input capacitor; cut from a 40-way strip (shunt: Wurth 60900213421, 3 A)"
 			(at 40.64 147.32 0)
 			(hide yes)
 			(effects
@@ -6673,7 +6673,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 40.64 147.32 0)
 			(hide yes)
 			(effects
@@ -6682,7 +6682,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 40.64 147.32 0)
 			(hide yes)
 			(effects
@@ -7024,7 +7024,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 60.96 83.82 0)
 			(hide yes)
 			(effects
@@ -7033,7 +7033,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-10K"
 			(at 60.96 83.82 0)
 			(hide yes)
 			(effects
@@ -7120,7 +7120,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Nichicon"
 			(at 45.72 101.6 0)
 			(hide yes)
 			(effects
@@ -7129,7 +7129,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "UPW1H101MPD"
 			(at 45.72 101.6 0)
 			(hide yes)
 			(effects
@@ -7272,7 +7272,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 60.96 100.33 0)
 			(hide yes)
 			(effects
@@ -7281,7 +7281,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-110K"
 			(at 60.96 100.33 0)
 			(hide yes)
 			(effects
@@ -7458,7 +7458,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 60.96 162.56 0)
 			(hide yes)
 			(effects
@@ -7467,7 +7467,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-100K"
 			(at 60.96 162.56 0)
 			(hide yes)
 			(effects
@@ -7708,7 +7708,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 95.25 121.92 0)
 			(hide yes)
 			(effects
@@ -7717,7 +7717,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-220R"
 			(at 95.25 121.92 0)
 			(hide yes)
 			(effects
@@ -7786,7 +7786,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point in the feedback leg to ground, between the 220 ohm resistor and its capacitor"
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: insert point in the feedback leg to ground, between the 220 ohm resistor and its capacitor; cut from a 40-way strip (shunt: Wurth 60900213421, 3 A)"
 			(at 106.68 127 0)
 			(hide yes)
 			(effects
@@ -7795,7 +7795,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 106.68 127 0)
 			(hide yes)
 			(effects
@@ -7804,7 +7804,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 106.68 127 0)
 			(hide yes)
 			(effects
@@ -7855,7 +7855,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 			(at 106.68 135.89 0)
 			(hide yes)
 			(effects
@@ -7882,7 +7882,7 @@
 				)
 			)
 		)
-		(property "Spec" "Aluminium electrolytic, 50 V, 8 mm dia (8 x 16 or 8 x 20 mm case; the common 10 mm case does not fit), 3.5 mm pitch"
+		(property "Spec" "Aluminium electrolytic, 50 V, 10 mm dia, 5 mm pitch (no 8 mm part is stocked at this value and voltage)"
 			(at 106.68 135.89 0)
 			(hide yes)
 			(effects
@@ -7891,7 +7891,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Nichicon"
 			(at 106.68 135.89 0)
 			(hide yes)
 			(effects
@@ -7900,7 +7900,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "UHE1H221MPD"
 			(at 106.68 135.89 0)
 			(hide yes)
 			(effects
@@ -7969,7 +7969,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: feedback capacitor to ground (normal)"
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt: feedback capacitor to ground (normal); cut from a 40-way strip (shunt: Wurth 60900213421, 3 A)"
 			(at 106.68 144.78 0)
 			(hide yes)
 			(effects
@@ -7978,7 +7978,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 106.68 144.78 0)
 			(hide yes)
 			(effects
@@ -7987,7 +7987,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 106.68 144.78 0)
 			(hide yes)
 			(effects
@@ -8112,7 +8112,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker return (current feedback); move the shunt here from JP5"
+		(property "Spec" "Pin header, 2 way, 2.54 mm, no shunt: feedback capacitor to the speaker return (current feedback); move the shunt here from JP5; cut from a 40-way strip"
 			(at 101.6 139.7 0)
 			(hide yes)
 			(effects
@@ -8121,7 +8121,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 101.6 139.7 0)
 			(hide yes)
 			(effects
@@ -8130,7 +8130,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 101.6 139.7 0)
 			(hide yes)
 			(effects
@@ -8217,7 +8217,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 83.82 182.88 0)
 			(hide yes)
 			(effects
@@ -8226,7 +8226,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-1K2"
 			(at 83.82 182.88 0)
 			(hide yes)
 			(effects
@@ -8524,7 +8524,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "TDK"
 			(at 121.92 165.1 0)
 			(hide yes)
 			(effects
@@ -8533,7 +8533,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "FG28C0G1H101JNT06"
 			(at 121.92 165.1 0)
 			(hide yes)
 			(effects
@@ -8719,7 +8719,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 127 118.11 0)
 			(hide yes)
 			(effects
@@ -8728,7 +8728,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-2K2"
 			(at 127 118.11 0)
 			(hide yes)
 			(effects
@@ -8815,7 +8815,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 127 134.62 0)
 			(hide yes)
 			(effects
@@ -8824,7 +8824,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-620R"
 			(at 127 134.62 0)
 			(hide yes)
 			(effects
@@ -9001,7 +9001,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 152.4 127 0)
 			(hide yes)
 			(effects
@@ -9010,7 +9010,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "860160672009"
 			(at 152.4 127 0)
 			(hide yes)
 			(effects
@@ -9097,7 +9097,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 139.7 85.09 0)
 			(hide yes)
 			(effects
@@ -9106,7 +9106,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-1K5"
 			(at 139.7 85.09 0)
 			(hide yes)
 			(effects
@@ -9249,7 +9249,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 139.7 101.6 0)
 			(hide yes)
 			(effects
@@ -9258,7 +9258,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-1K5"
 			(at 139.7 101.6 0)
 			(hide yes)
 			(effects
@@ -9343,7 +9343,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Nichicon"
 			(at 162.56 93.98 0)
 			(hide yes)
 			(effects
@@ -9352,7 +9352,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "UPW1H101MPD"
 			(at 162.56 93.98 0)
 			(hide yes)
 			(effects
@@ -9586,7 +9586,7 @@
 				)
 			)
 		)
-		(property "Spec" "PNP 80 V 1.5 A, TO-126, -16 gain group"
+		(property "Spec" "PNP 80 V 1.5 A, TO-126 (ST calls the case SOT-32), -16 gain group; the onsemi BD14016STU is obsolete"
 			(at 182.88 182.88 0)
 			(hide yes)
 			(effects
@@ -9595,7 +9595,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "STMicroelectronics"
 			(at 182.88 182.88 0)
 			(hide yes)
 			(effects
@@ -9604,7 +9604,7 @@
 				)
 			)
 		)
-		(property "MPN" "BD14016STU"
+		(property "MPN" "BD140-16"
 			(at 182.88 182.88 0)
 			(hide yes)
 			(effects
@@ -9750,7 +9750,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 198.12 147.32 0)
 			(hide yes)
 			(effects
@@ -9759,7 +9759,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-220R"
 			(at 198.12 147.32 0)
 			(hide yes)
 			(effects
@@ -10148,7 +10148,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less"
+		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide, axial, body 12 x 4 mm"
 			(at 220.98 135.89 0)
 			(hide yes)
 			(effects
@@ -10157,7 +10157,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KOA Speer"
 			(at 220.98 135.89 0)
 			(hide yes)
 			(effects
@@ -10166,7 +10166,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MOSX2CT52RR33J"
 			(at 220.98 135.89 0)
 			(hide yes)
 			(effects
@@ -10244,7 +10244,7 @@
 				)
 			)
 		)
-		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide or wirewound, axial, body 12 x 4.5 mm or less"
+		(property "Spec" "0.33 ohm, 2 W (it dissipates about 0.3 W), 5 %, metal oxide, axial, body 12 x 4 mm"
 			(at 220.98 158.75 0)
 			(hide yes)
 			(effects
@@ -10253,7 +10253,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KOA Speer"
 			(at 220.98 158.75 0)
 			(hide yes)
 			(effects
@@ -10262,7 +10262,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MOSX2CT52RR33J"
 			(at 220.98 158.75 0)
 			(hide yes)
 			(effects
@@ -10347,7 +10347,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 165.1 55.88 0)
 			(hide yes)
 			(effects
@@ -10356,7 +10356,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-4K7"
 			(at 165.1 55.88 0)
 			(hide yes)
 			(effects
@@ -10434,7 +10434,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 ohm, 1 W, 5 %, metal oxide, axial, body 10 x 3.6 mm or less"
+		(property "Spec" "10 ohm, 1 W, 5 %, metal film or oxide, axial, body 10 x 3.6 mm or less"
 			(at 256.54 157.48 0)
 			(hide yes)
 			(effects
@@ -10443,7 +10443,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay"
 			(at 256.54 157.48 0)
 			(hide yes)
 			(effects
@@ -10452,7 +10452,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "PR01000101009JR500"
 			(at 256.54 157.48 0)
 			(hide yes)
 			(effects
@@ -10530,7 +10530,7 @@
 				)
 			)
 		)
-		(property "Spec" "Polyester film, 63 V or more, 5 %, 5 mm pitch"
+		(property "Spec" "Polyester film, 63 V or more, 5 %, 5 mm pitch, body 7.2 x 2.5 mm"
 			(at 256.54 170.18 0)
 			(hide yes)
 			(effects
@@ -10539,7 +10539,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "WIMA"
 			(at 256.54 170.18 0)
 			(hide yes)
 			(effects
@@ -10548,7 +10548,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MKS2C031001A00JSSD"
 			(at 256.54 170.18 0)
 			(hide yes)
 			(effects
@@ -10689,7 +10689,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Nichicon"
 			(at 271.78 147.32 0)
 			(hide yes)
 			(effects
@@ -10698,7 +10698,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "UHW1H222MHD"
 			(at 271.78 147.32 0)
 			(hide yes)
 			(effects
@@ -10765,7 +10765,7 @@
 				)
 			)
 		)
-		(property "Spec" "Screw terminal block, 2 way, 5.0 mm pitch (speaker)"
+		(property "Spec" "Screw terminal block, 2 way, 5.0 mm pitch, Phoenix MKDS 1,5/2 (speaker)"
 			(at 302.26 147.32 0)
 			(hide yes)
 			(effects
@@ -10774,7 +10774,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Phoenix Contact"
 			(at 302.26 147.32 0)
 			(hide yes)
 			(effects
@@ -10783,7 +10783,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "1715022"
 			(at 302.26 147.32 0)
 			(hide yes)
 			(effects
@@ -12449,7 +12449,7 @@
 				)
 			)
 		)
-		(property "Spec" "DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A; hole 10.9 mm with 9.8 mm flats"
+		(property "Spec" "DC jack 5.5 x 2.5 mm, panel mount, 48 V 5 A, 5/16-32 thread 5.5 mm long, nut on the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: centre pin, sleeve, sleeve shunt (not used)"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects
@@ -12458,7 +12458,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Tensility"
+		(property "Manufacturer" "Switchcraft"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects
@@ -12467,7 +12467,7 @@
 				)
 			)
 		)
-		(property "MPN" "54-00402"
+		(property "MPN" "712A"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects
@@ -12534,7 +12534,7 @@
 				)
 			)
 		)
-		(property "Spec" "Fuse 5 x 20 mm, 3.15 A slow-blow, in panel holder Schurter FEF (hole 12.7 mm with 12.0 mm flat)"
+		(property "Spec" "Fuse 5 x 20 mm, 3.15 A slow-blow (Littelfuse 02183.15MXP), in panel holder Schurter FEF (hole 12.7 mm with 12.0 mm flat)"
 			(at 302.26 93.98 0)
 			(hide yes)
 			(effects
@@ -12704,7 +12704,7 @@
 				)
 			)
 		)
-		(property "Spec" "Screw terminal block, 2 way, 5.0 mm pitch (36 V in)"
+		(property "Spec" "Screw terminal block, 2 way, 5.0 mm pitch, Phoenix MKDS 1,5/2 (36 V in)"
 			(at 350.52 93.98 0)
 			(hide yes)
 			(effects
@@ -12713,7 +12713,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Phoenix Contact"
 			(at 350.52 93.98 0)
 			(hide yes)
 			(effects
@@ -12722,7 +12722,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "1715022"
 			(at 350.52 93.98 0)
 			(hide yes)
 			(effects
@@ -12912,7 +12912,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "onsemi"
 			(at 332.74 102.87 0)
 			(hide yes)
 			(effects
@@ -12921,7 +12921,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N5404"
+		(property "MPN" "1N5404G"
 			(at 332.74 102.87 0)
 			(hide yes)
 			(effects
@@ -13437,7 +13437,7 @@
 				)
 			)
 		)
-		(property "Spec" "10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body size against the part"
+		(property "Spec" "10 ohm, 10 W, wirewound in a cement case, axial, 48 x 10 x 9 mm (sag resistor)"
 			(at 299.72 55.88 0)
 			(hide yes)
 			(effects
@@ -13446,7 +13446,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "TE Connectivity"
 			(at 299.72 55.88 0)
 			(hide yes)
 			(effects
@@ -13455,7 +13455,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "SQPW1010RJ"
 			(at 299.72 55.88 0)
 			(hide yes)
 			(effects
@@ -13636,7 +13636,7 @@
 				)
 			)
 		)
-		(property "Spec" "Aluminium electrolytic, 4700 uF 50 V, 18 mm dia, 7.5 mm pitch (sag reservoir); check the diameter against the part"
+		(property "Spec" "Aluminium electrolytic, 4700 uF 50 V, 18 x 40 mm, 7.5 mm pitch (sag reservoir)"
 			(at 320.04 63.5 0)
 			(hide yes)
 			(effects
@@ -13645,7 +13645,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Rubycon"
 			(at 320.04 63.5 0)
 			(hide yes)
 			(effects
@@ -13654,7 +13654,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "50PK4700MEFC18X40"
 			(at 320.04 63.5 0)
 			(hide yes)
 			(effects
@@ -13777,7 +13777,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt rated 3 A: fitted for a stiff supply, removed for sag"
+		(property "Spec" "Pin header, 2 way, 2.54 mm, with a jumper shunt rated 3 A: fitted for a stiff supply, removed for sag; cut from a 40-way strip (shunt: Wurth 60900213421, 3 A)"
 			(at 299.72 45.72 0)
 			(hide yes)
 			(effects
@@ -13786,7 +13786,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 299.72 45.72 0)
 			(hide yes)
 			(effects
@@ -13795,7 +13795,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 299.72 45.72 0)
 			(hide yes)
 			(effects
@@ -13862,7 +13862,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert F"
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert F; cut from a 40-way strip"
 			(at 43.18 172.72 0)
 			(hide yes)
 			(effects
@@ -13871,7 +13871,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 43.18 172.72 0)
 			(hide yes)
 			(effects
@@ -13880,7 +13880,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 43.18 172.72 0)
 			(hide yes)
 			(effects
@@ -14000,7 +14000,7 @@
 				)
 			)
 		)
-		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert G"
+		(property "Spec" "Pin header, 1 way, 2.54 mm: ground for a circuit on insert G; cut from a 40-way strip"
 			(at 43.18 185.42 0)
 			(hide yes)
 			(effects
@@ -14009,7 +14009,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Wurth"
 			(at 43.18 185.42 0)
 			(hide yes)
 			(effects
@@ -14018,7 +14018,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "61304011121"
 			(at 43.18 185.42 0)
 			(hide yes)
 			(effects
@@ -14203,7 +14203,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 299.72 228.6 0)
 			(hide yes)
 			(effects
@@ -14212,7 +14212,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "MFR-25FBF52-15K"
 			(at 299.72 228.6 0)
 			(hide yes)
 			(effects
@@ -14366,7 +14366,7 @@
 				)
 			)
 		)
-		(property "Spec" "LED, 5 mm, red, high efficiency (bright at 2 mA), in a panel clip for a 6.4 mm hole"
+		(property "Spec" "LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a 6.4 mm hole"
 			(at 320.04 234.95 0)
 			(hide yes)
 			(effects
@@ -14375,7 +14375,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Kingbright"
 			(at 320.04 234.95 0)
 			(hide yes)
 			(effects
@@ -14384,7 +14384,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "WP7113LSURDK"
 			(at 320.04 234.95 0)
 			(hide yes)
 			(effects

@@ -39,7 +39,7 @@ CHECK = 6.35                  # solid boxes to mark by hand
 CHECKS = ('BUILT', 'TEST')
 FONT = 'Liberation Sans'      # the name only; small text stays in KiCad's stroke font
 RING = 0.5                   # least annular ring on two-lead parts, for rework
-MODELS = {'Heatsink_Fischer_SK129-STS_42x25mm_2xDrill2.5mm': 'sk129.wrl',
+MODELS = {'Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm': 'sk129.wrl',
           'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
           'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}
 
