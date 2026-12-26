@@ -4,6 +4,10 @@ A guitar amplifier build around a Celestion Eight 15 speaker (8 inch, 15 W). Thi
 collects the pieces as they come together: the cabinet cut file, a Tillman FET preamp
 build and its test report, and the bench tooling used to measure things over the LAN.
 
+**[Try the amp simulator in your browser](https://caseywdunn.github.io/guitar/docs/simulator.html)**:
+it models the circuit stage by stage, plays riffs and steady notes through it and a speaker
+model, and shows the waveform at nine points. Turn the knobs and listen.
+
 ## Start here
 
 The amplifier is designed and simulated; it has not been built yet.
@@ -44,7 +48,7 @@ Bill of materials for both boards: [kicad/bom.csv](kicad/bom.csv).
   [from the front](kicad/render/cabinet_exploded_front.png).
 - Amp panel: [cut file](amp_panel.svg), [preview](kicad/render/amp_panel.png).
 - Board supports: [cut file](brackets.svg), [preview](kicad/render/brackets.png). Four laser-cut ribs that hold the boards to the panel.
-- [Amp simulator](docs/simulator.html): a web page that models the circuit stage by stage, plays riffs and steady notes through it and a speaker model, and shows the waveform at nine points. Open the file in a browser.
+- [Amp simulator](docs/simulator.html) ([live](https://caseywdunn.github.io/guitar/docs/simulator.html)): a web page that models the circuit stage by stage, plays riffs and steady notes through it and a speaker model, and shows the waveform at nine points. Runs from the link, or open the file in a browser.
 - Bench test stand: [cut file](test_stand.svg), [preview](kicad/render/test_stand.png). A free-standing cradle that the panel drops into, with optional screws at the upper corners. Renders: [stand alone](kicad/render/test_stand_3d.png), [with the panel, from behind](kicad/render/test_stand_panel_rear.png), [from the front](kicad/render/test_stand_panel_front.png).
 - Speaker attenuator: [drawing](attenuator.svg), [preview](kicad/render/attenuator.png),
   [netlist](sim/attenuator/attenuator.cir).
@@ -126,10 +130,13 @@ Numbers: [preamp](data/preamp/sim_summary.json), [power amp](data/poweramp/sim_s
 
 ## Instruments
 
-| Instrument | Address |
+| Instrument | Connection |
 | --- | --- |
-| Siglent SDS1202X-E oscilloscope | 192.168.68.92 |
-| Siglent SDG1032X function generator | 192.168.68.87 |
+| Siglent SDS1202X-E oscilloscope | LAN, raw SCPI on port 5025 |
+| Siglent SDG1032X function generator | LAN, raw SCPI on port 5025 |
+
+Both take their addresses by DHCP, so the addresses move; `tools/instruments.py` finds them
+on the local network by their identification strings and caches the result.
 
 Both drop SCPI commands sent back to back; the harness paces writes by about 150 ms
 and verifies the generator output state after setting it.
