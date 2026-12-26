@@ -821,8 +821,8 @@ after the values have settled.
 - Thermal relief spokes on every ground pad.
 - Signal and power traces on the bottom only, 0.5 mm or wider with 0.4 mm
   or more clearance, and none under a part body on the top side.
-- Machine-pin socket strips for Q1, Q2 and for the select-on-test parts
-  (drain resistors, C3), so they are changed without desoldering.
+- Machine-pin sockets for the voicing parts C3 and C5, so they are
+  changed without desoldering.
 - A patch area of unconnected plated holes on each board, with GND and
   supply-rail pads beside it, for add-on circuits.
 - The existing jumpers, insert points, aux power header and test points
@@ -988,25 +988,26 @@ socket strips.
   measurements showed bench-supply ripple reaching the output.
 - Pass limits and bring-up order: not written yet.
 
-**Breadboard results, stages 1 and 2 (25 December 2026).** Built on the
-breadboard regulators with parts on hand, 100 k load after C4, 1 kHz.
+**Breadboard results (25 December 2026).** Measurements of the first
+breadboard preamp are in [builds/preamp-bb1.md](builds/preamp-bb1.md).
+What they changed in the design:
 
-- With 15 k and 22 k drain loads the two JFETs idled at 0.125 mA and
-  0.148 mA (sources 0.275 V and 0.326 V), about half the modelled
-  0.25 mA. Drains sat at 10.1 V and 8.75 V on a 12.05 V rail, not 8.3 V
-  and 6.6 V. Hitting the targets with these devices needs about 30 k and
-  37 k.
-- Gain at full gain pot: 50x (66x simulated). In phase.
-- Gain pot centred, 0.6 V peak to peak in: 4.25 V peak to peak, 9.5 %
-  distortion, 9.4 % second harmonic, 1.6 % third. As simulated.
-- Gain pot full, 0.6 V peak to peak in: 11.1 V peak to peak, 32 % second,
-  16 % third, peaks +4.4 V and -6.7 V. More lopsided and less square than
-  simulated (18 % second, 66 % third), because stage 2's drain was high.
-  Not yet repeated at the target drain voltages.
-- Decision: trimmers on the board. R4 and R7 become 10 k, each in series
-  with a 50 k trimmer, so each drain load adjusts from 10 k to 60 k. No
-  sorting: the JFETs are surface-mount and soldered down. Gain will vary
-  from board to board with the devices; the gain control absorbs it.
+- Each drain load is 10 k in series with a 50 k trimmer (RV7, RV8),
+  adjusting from 10 k to 60 k. Both JFETs idled at about half the
+  modelled current, so fixed 15 k and 22 k left the drains high.
+- No sorting: the JFETs are surface-mount and soldered down. Gain varies
+  with the devices; this pair gave 154x at full gain against 66x
+  simulated, because of their low pinch-off voltage. A source trimmer
+  would not remove that.
+- Gain reduction, if wanted after listening, without a board change:
+  cut solder jumper JP12 (bottom side) and fit 220 ohm to 1 k at R41, in
+  series with the stage 2 bypass capacitor C3; or pull the shunt at insert
+  A (JP7) and fit a resistor across it (470 k halves the maximum).
+- C3 and C5 go in machine-pin sockets so their values can be changed.
+- The gain, treble and master pots were drawn end for end, so they would
+  have worked backwards. Pins 1 and 3 are exchanged on RV1, RV2 and RV4:
+  pin 1 is the counterclockwise end. RV3 was already right.
+- The tone stack measured within about 2 dB of the simulation.
 
 **Breadboard notes.** The 3296W trimmers, TO-92 and TO-126 parts plug into
 a breadboard; the PTD901 pots should, on their three pins, but that is not

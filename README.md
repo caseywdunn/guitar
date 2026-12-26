@@ -13,6 +13,8 @@ The amplifier is designed and simulated; it has not been built yet.
 - **[docs/results.md](docs/results.md)** — simulation results set against each design goal,
   with figures, and what simulation does not show.
 - **[PLAN.md](PLAN.md)** — working notes: component values, review notes and history.
+- **[builds/](builds/README.md)** — bench records, one file per built device (breadboards and
+  serial-numbered boards).
 - **[REPORT.md](REPORT.md)** — bench test report for the earlier Tillman FET preamp build.
 
 ### Schematics and parts

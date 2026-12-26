@@ -137,12 +137,15 @@ _, a, b = two(s, C, '22n', 40, 46, horiz=True, simref='C1')
 s.wire((34, 46), a)
 
 # gain pot and bright switch
-rv1 = s.part('RV1', POT, '500k log', 46, Y, simref='Rpa,Rpb')
+# pots: pin 1 is the counterclockwise end, pin 3 the clockwise end. Gain,
+# treble and master are drawn mirrored so pin 3 is the hot end and clockwise
+# gives more (confirmed on the breadboard, builds/preamp-bb1.md)
+rv1 = s.part('RV1', POT, '500k log', 46, Y, mirror='x', simref='Rpb,Rpa')
 rv1.val_at, rv1.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 _, ja, jb = jumper(s, 'JP7', 'Insert A', 43.5, 46)
 s.wire(b, ja)
-s.wire(jb, (46, 46), rv1.pin(1))
-s.wire(rv1.pin(3), (46, 53))
+s.wire(jb, (46, 46), rv1.pin(3))
+s.wire(rv1.pin(1), (46, 53))
 s.power('GND', (46, 53))
 s.text('GAIN', (41.5, 52.3))
 _, a, b = two(s, C, '220p', 50, 42, horiz=True)
@@ -163,7 +166,18 @@ s.wire(b, (72, 58.5))
 s.power('GND', (72, 58.5))
 _, ca, cb = two(s, C, '1u', 77, 56, simref='Cs2')
 s.wire((72, 53.5), (77, 53.5), ca)
-s.wire(cb, (77, 58.5), (72, 58.5))
+# optional resistor in series with the bypass capacitor, to reduce stage 2's
+# gain. Normally shorted by JP12, a solder jumper with a cuttable bridge.
+r41, ra, rb = two(s, R, 'n.f.', 77, 61.5, ref='R41')
+r41.dnp = True
+s.wire(cb, ra)
+s.wire(rb, (77, 64.5))
+s.power('GND', (77, 64.5))
+jp12 = s.part('JP12', 'Jumper:SolderJumper_2_Bridged', 'Cut for R41', 81, 61.5, 90)
+ja, jb = sorted([jp12.pin(1), jp12.pin(2)], key=lambda q: q[1])
+jp12.ref_at, jp12.val_at = (1.2, -0.4, 'left'), (1.2, 0.6, 'left')
+s.wire(ja, (81, 58.5), (77, 58.5))
+s.wire(jb, (81, 64.5), (77, 64.5))
 # drain load: 10 k and a 50 k trimmer in series (22 k for the modelled JFET),
 # set for 6.6 V at the drain
 _, a, b = two(s, R, '10k', 72, 43, simref='Rd2')
@@ -184,9 +198,9 @@ s.wire(b, ja)
 s.wire(jb, TS)
 _, a, b = two(s, C, '250p', 89, 40, horiz=True, simref='Ct')
 s.wire(TS, (84, 40), a)
-rv2 = s.part('RV2', POT, '200k log', 95, 45, simref='Rtu,Rtl')
+rv2 = s.part('RV2', POT, '200k log', 95, 45, mirror='x', simref='Rtl,Rtu')
 rv2.val_at, rv2.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
-s.wire(b, (95, 40), rv2.pin(1))
+s.wire(b, (95, 40), rv2.pin(3))
 s.text('TREBLE', (89.3, 47.5))
 _, a, b = two(s, R, '100k', 84, 50, simref='Rslope')
 s.wire(TS, a)
@@ -197,7 +211,7 @@ s.wire(TJ, a)
 rv3 = s.part('RV3', POT, '200k log', 95, 57, simref='Rbass')
 rv3.val_at, rv3.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 s.wire(b, (95, 53))
-s.wire(rv2.pin(3), rv3.pin(1))
+s.wire(rv2.pin(1), rv3.pin(1))
 s.text('BASS', (90.3, 59.2))
 TM = (95, 60)
 s.wire(rv3.pin(3), TM)
@@ -266,12 +280,12 @@ _, a, b = two(s, C, '1u', 144, 45, horiz=True, simref='C5')
 s.wire((137, 45), a)
 
 # master volume
-rv4 = s.part('RV4', POT, '100k log', 150, 49, simref='Rma,Rmb')
+rv4 = s.part('RV4', POT, '100k log', 150, 49, mirror='x', simref='Rmb,Rma')
 rv4.val_at, rv4.ref_at = (-1.0, 0.9, 'right'), (-1.0, -0.1, 'right')
 _, ja, jb = jumper(s, 'JP3', 'Insert E', 148, 45)
 s.wire(b, ja)
-s.wire(jb, (150, 45), rv4.pin(1))
-s.wire(rv4.pin(3), (150, 52))
+s.wire(jb, (150, 45), rv4.pin(3))
+s.wire(rv4.pin(1), (150, 52))
 s.power('GND', (150, 52))
 s.text('MASTER', (144.2, 51.4))
 j = s.part('J4', 'Connector_Generic:Conn_01x02', 'To power amp', 158, 49)
@@ -777,6 +791,13 @@ OTHER = {
     'R37': ('Resistor_THT:R_Axial_Power_L48.0mm_W12.5mm_P55.88mm',
             '10 ohm, 10 W, wirewound, axial, about 48 x 10 mm (sag resistor); check the body '
             'size against the part', '', ''),
+    'R41': ('Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
+            'Not fitted; shorted by JP12. To reduce stage 2 gain, cut the JP12 bridge and fit '
+            '220 ohm to 1 k here (in series with C3)', '', ''),
+    'JP12': ('Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm',
+             'Solder jumper on the bottom of the board, bridged in copper: shorts R41. Cut the '
+             'bridge to bring R41 into circuit; a blob of solder closes it again. No part to buy',
+             '', ''),
     'R40': ('Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal',
             'Wire link; 1 k here, with C27, if an input RF filter is needed', '', ''),
     'C27': ('Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',
@@ -853,10 +874,14 @@ def annotate(p):
         mfr, mpn = 'Bourns', TRIMMERS[v]
     else:
         raise ValueError('no footprint rule for %s %s' % (p.ref, lib))
+    if p.ref in SOCKETED:
+        spec += ('; fit in two single machine-pin sockets, or a 3-way socket strip with the '
+                 'middle pin pulled (5 mm pitch), so the value can be changed')
     p.footprint = fp
     p.fields.update({'Spec': spec, 'Manufacturer': mfr, 'MPN': mpn})
 
 
+SOCKETED = ('C3', 'C5')          # voicing parts, swapped by ear
 BOARDS = (pre, pa)
 for sh in BOARDS:
     for p in sh.parts:
