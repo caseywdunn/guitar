@@ -36,7 +36,7 @@ JFETs are J201 type; package and source not recorded.
 | Ref | Tester reading | In circuit, 2.2 k source resistor | Fitted pinch-off | Fitted zero-bias current | Fitted current-gain constant |
 |---|---|---|---|---|---|
 | Q1 | 0.22 mA at −0.151 V | 0.125 mA at −0.275 V | about −0.65 V | about 0.37 mA | about 0.87 mA/V² |
-| Q2 | 0.23 mA at −0.159 V | 0.134 mA at −0.278 V (26 December, measured 2.07 k) | about −0.66 V | about 0.40 mA | about 0.91 mA/V² |
+| Q2 | 0.23 mA at −0.159 V | 0.126 to 0.134 mA at −0.278 V (26 December; source resistor 2.2 k nominal, 2.07 k read in circuit) | −0.62 to −0.66 V | 0.40 to 0.42 mA | 0.91 to 1.09 mA/V² |
 | Design model | | 0.25 mA at −0.55 V | −1.11 V | 0.95 mA | 0.77 mA/V² |
 
 The fitted columns are a square-law fit through the two points for each
@@ -46,7 +46,7 @@ source resistors were not measured.
 
 Q2's row was first worked from 0.326 V across an assumed 2.2 k (0.148 mA),
 which gave a doubtful fit of about −1.0 V, 0.33 mA and 0.32 mA/V². The row
-above uses the readings of 26 December with the measured 2.07 k, and now
+above uses the readings of 26 December, and now
 agrees closely with Q1. The source voltage was 0.326 V on 25 December with
 the drain at 8.75 V and 0.278 V on 26 December with the drain at 6.6 V; the
 change is not explained.
@@ -56,14 +56,28 @@ change is not explained.
 | Trimmer | Target | Set to | Resistance |
 |---|---|---|---|
 | Stage 1 drain load (RV7) | 8.3 V at the drain | Adjusted to target; reading not recorded | 19.87 k, so 29.9 k with the fixed 10 k |
-| Stage 2 drain load (RV8) | 6.6 V at the drain | Adjusted to target; reading not recorded | 32.15 k, so 40.5 k with the fixed resistor, which measured 8.3 k |
+| Stage 2 drain load (RV8) | 6.6 V at the drain | Adjusted to target; reading not recorded | 32.15 k, so 42.2 k with the fixed 10 k |
 
 Trimmers measured out of circuit, wiper to the end in use, 26 December
-2026. Stage 1's fixed 10 k taken as nominal: drain current 0.126 mA from
-the drain side and the 12.05 V rail, 0.125 mA from 0.275 V across a nominal
-2.2 k source resistor. Stage 2 measured: fixed drain resistor 8.3 k, source
-resistor 2.07 k, drain 6.6 V, source 0.278 V: 0.135 mA from the drain side,
-0.134 mA from the source side.
+2026.
+
+The fixed resistors were measured in place with the power off: stage 1
+drain 8.2 k and source 2.06 k, stage 2 drain 8.3 k and source 2.07 k. All
+four are nominally 10 k and 2.2 k. Both stages read low by the same
+amounts, which is what the parallel path through the JFET (it conducts
+with no power), the other resistor and the supply rail would do, so the
+parts are at their nominal values; the colour bands were checked and are
+10 k and 2.2 k.
+
+Drain currents, from the 12.05 V rail, the drain targets and the source
+voltages (0.275 V and 0.278 V):
+
+| | Nominal resistors | Resistors as read in place |
+|---|---|---|
+| Stage 1, drain side / source side | 0.126 / 0.125 mA | 0.134 / 0.133 mA |
+| Stage 2, drain side / source side | 0.129 / 0.126 mA | 0.135 / 0.134 mA |
+
+Either way the two sides agree and both stages run at 0.125 to 0.135 mA.
 
 ## Measurements
 
@@ -258,6 +272,43 @@ Raw data: `sweep_q4base_g50_t50_b50_m100.json`,
 without `_run2` were taken through a poor probe contact and read 12 % low
 with a false roll-off above 2 kHz; they are kept as the record of that.
 
+### Bright capacitor, 26 December 2026
+
+220 pF from the gain pot's hot end to its wiper, fitted and then pulled
+with no knob touched between the two sweeps. All four knobs centred, 56 k
+load, 20 mV p-p in.
+
+| Frequency | Without | With | Lift |
+|---|---|---|---|
+| 120 Hz | 43.5 mV p-p | 43.0 mV p-p | −0.1 dB |
+| 400 Hz | 30.6 mV p-p | 30.8 mV p-p | +0.1 dB |
+| 1 kHz | 50.3 mV p-p | 55.6 mV p-p | +0.9 dB |
+| 2 kHz | 85 mV p-p | 118 mV p-p | +2.8 dB |
+| 4 kHz | 113 mV p-p | 228 mV p-p | +6.1 dB |
+| 6 kHz | 118 mV p-p | 305 mV p-p | +8.3 dB |
+| 10 kHz | 113 mV p-p | 369 mV p-p | +10.3 dB |
+
+Raw data: `sweep_bright_out_all_knobs_50.json`,
+`sweep_bright_in_all_knobs_50.json`.
+
+### Gain control, 26 December 2026
+
+Complete preamp at 1 kHz, treble and bass centred, master at maximum,
+bright capacitor out, 56 k load. Gain positions set by eye. Each cell is
+output, then second / third harmonic.
+
+| Gain knob | Small-signal gain | 20 mV p-p in | 100 mV p-p in | 300 mV p-p in |
+|---|---|---|---|---|
+| fully down | 0.006 (6 mV p-p out for 1 V p-p in) | below the noise | 1 mV p-p | 2 mV p-p |
+| a quarter | 7.4 | 0.15 V p-p, 0.2 / 0.4 % | 0.73 V p-p, 1.5 / 0.1 % | 2.2 V p-p, 5.2 / 1.0 % |
+| centre | 16.6 | 0.33 V p-p, 0.8 / 0.1 % | 1.65 V p-p, 5.0 / 0.4 % | 4.8 V p-p, 16 / 2.8 % |
+| three quarters | 62 | 1.24 V p-p, 4.1 / 0.2 % | 6.0 V p-p, 22 / 3.2 % | 8.6 V p-p, 15 / 51 % |
+| maximum | 113 | 2.25 V p-p, 7.5 / 0.3 % | 8.0 V p-p, 23 / 28 % | 8.6 V p-p, 26 / 56 % |
+
+Fully down, the leakage is 85 dB below the gain at maximum.
+
+Raw data: `levels_gainsweep_g0_…`, `g25`, `g50`, `g75`, `g100_t50_b50_m100.json`.
+
 ### Noise at the output, 26 December 2026
 
 Input shorted to ground at the junction of the 1 M and 68 k, generator
@@ -314,10 +365,9 @@ Raw data: `noise_out_56k_gmax_t50_b50_m100_input_shorted.json`,
    in stage 2, which fits a device like Q1. One of the tester reading, the
    stage 2 source resistor value or the assumed stage 1 gain is out by 20
    to 25 %.
-   *Resolved 26 December:* the stage 2 source resistor is 2.07 k and the
-   source voltage now reads 0.278 V. With those, Q2 fits at about −0.66 V,
-   a device like Q1, as the measured gain required. Stage 2's fixed drain
-   resistor is also 8.3 k, not 10 k.
+   *Resolved 26 December:* the stage 2 source voltage now reads 0.278 V,
+   not 0.326 V. With that, Q2 fits at −0.62 to −0.66 V,
+   a device like Q1, as the measured gain required.
 6. **Hard overdrive is less square than simulated.** At 600 mV p-p in and
    maximum gain: 28 % second and 22 % third harmonic, against 18 % and 66 %
    simulated.
@@ -366,6 +416,17 @@ Raw data: `noise_out_56k_gmax_t50_b50_m100_input_shorted.json`,
     pickup in the open wiring (tone stack and pots), not supply ripple.
     Expect the board in its case to be far better; measure again there.
 
+17. **The bright capacitor works as intended:** nothing below 600 Hz, +3 dB
+    at 2 kHz, +6 dB at 4 kHz and +10 dB at 10 kHz with the gain at centre.
+    With the audio-taper pot the lift is still rising at 10 kHz.
+
+18. **The gain control covers clean to square wave.** Below centre the
+    preamp is clean at any playing level (at most 5 % second harmonic);
+    overdrive arrives between centre and three quarters, where the gain
+    rises from 17 to 62; at maximum a 100 mV p-p input is clipped on both
+    halves. The output limits at about 8.6 V p-p. The power amp needs
+    1.5 V p-p, which a 100 mV p-p input reaches at centre.
+
 Changes made to the design as a result (see `PLAN.md`): a 50 k trimmer in
 series with 10 k for each drain load (RV7, RV8); an unfitted resistor
 position R41 in series with C3, shorted by solder jumper JP12, as a gain
@@ -376,13 +437,12 @@ gain, treble and master pots (RV1, RV2, RV4) so that clockwise gives more.
 
 - Measure stage 1 and stage 2 gain separately, with the probe on the stage 1
   drain.
-- Measure stage 1's source resistor and fixed drain resistor.
 - Test more JFETs from the same batch on the tester, to see how they
   cluster.
 - Repeat the noise reading with the input grounded.
 - Listen through the finished preamp before deciding on any gain
   reduction.
-- Sweep the gain control and the bright switch on the complete preamp, and listen to it.
+- Listen to it. Bright capacitor at other gain settings if wanted.
 - Noise again with a cleaner probe arrangement (the spikes limit the floor), and on the finished board.
 - Check the pin order of a Bourns PTD901 with a meter before soldering:
   the board now assumes pin 3 is its clockwise end.
