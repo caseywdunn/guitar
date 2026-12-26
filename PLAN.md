@@ -577,7 +577,7 @@ simulated THD as a lower bound.
 - Both boards stand perpendicular to the panel, component side up,
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
-  150 x 94 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
+  150 x 87 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
 - Still open: the heatsink and how it is fixed, the angle brackets (since replaced by laser-cut ribs, see "Board supports")
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
@@ -975,7 +975,7 @@ fabrication files. The same command gives the same board every time.
 
 | Item | Value |
 |---|---|
-| Board | 125 x 122 mm, two layers, 1.6 mm, 1 oz |
+| Board | 125 x 123 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
 | Vias | 33, 1.2 mm pad, 0.6 mm hole |
@@ -1020,7 +1020,7 @@ C26 especially).
 
 ## Preamp board, routed (24 December 2026)
 
-`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 94 mm, same board
+`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 87 mm, same board
 rules as the power amp. 35 nets, 1244 mm of trace on the bottom, 184 mm on
 top, 16 vias, patch area of 12 x 4 holes. The input jack and stage 1 are at
 one end and the output pads at the other. Design rule check with zones
@@ -1215,17 +1215,17 @@ two have the same envelope and pin spacing.
   rise, with under 2 mm to spare through the panel opening.
 
 The board grew from 125 x 80 to 125 x 110 mm to take them (95 mm at first,
-then 110 mm to open up the spacing, and 122 mm on 26 December 2026 for the
+then 110 mm to open up the spacing, and 123 mm on 26 December 2026 for the
 stage boxes described below). It cannot grow wider: the two boards
 and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 
-- Heatsink spacing: 15 mm from the emitter resistors R31 and R32, 15.7 mm
+- Heatsink spacing: 15 mm from the emitter resistors R31 and R32, 12 mm
   from the sag resistor R37, 5.9 mm between the two heatsinks, 4.5 mm from
   J3, about 10 mm from the back patch area and 4.7 mm from the board edge.
 - In the cabinet the heatsink tops are 39 mm below the underside of the
-  speaker magnet and the heatsinks start 6 mm behind its back (17 mm before
-  the board grew to 122 mm). The board's front edge reaches 13 mm under the
-  magnet, 77 mm below it. The preamp, 94 mm deep, stops 15 mm short of the
+  speaker magnet and the heatsinks start 5 mm behind its back (17 mm before
+  the board grew to 123 mm). The board's front edge reaches 14 mm under the
+  magnet, 77 mm below it. The preamp, 87 mm deep, stops 22 mm short of the
   magnet's back. From the cabinet model, not measured.
 - **Stage boxes and signal arrows (26 December 2026).** On both boards each
   part of the circuit sits in its own box on the top silkscreen, with its
@@ -1236,7 +1236,20 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   pins stand in the gaps between boxes, beside the arrow they interrupt;
   insert G stays inside the input box because it is in the feedback leg,
   not the signal path. The boxes come from `blocks` and named groups in
-  `kicad/gen/layout.py`, the arrows from `arrows`. Magnet as
+  `kicad/gen/layout.py`, the arrows from `arrows`.
+- **Two typefaces.** The explaining layer (box names, the control names
+  MASTER, BASS, TREBLE and GAIN behind the pots, the board name) is in
+  bold Liberation Sans with thick rounded boxes and solid arrows; part
+  references, values and test point names stay in KiCad's stroke font.
+  Each insert lies along the signal, turned so each pin is nearer what it
+  connects to. Arrows run from box edge to box edge, with one from the
+  input jack into stage 1; on the power amp the voltage amp's arrow drops
+  to the output stage on the right of the emitter resistors so the path
+  does not cross itself. The preamp's supply sits under the gain stage,
+  beside the power link, and its patch area is 16 x 8 holes behind stage 2
+  (128 holes, was 124 along the back). The power amp's name, serial box and
+  check boxes run along its front edge. The router keeps vias out from
+  under titles, arrows and box lines, and part labels keep off vias. Magnet as
   measured: 85 mm across, back 83 mm from the mounting face, taken as the
   face against the baffle.
 
@@ -1248,8 +1261,7 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 - Rail holes: in each patch area some columns are square pads tied to a
   rail and labelled on both sides. Back area: two columns of GND, one of
   +36V (before the sag resistor) and one of VCC (after it). Side area: one
-  column of GND and one of VCC. Preamp area (31 x 4, 124 holes, along the back
-  of the board): two columns of GND, one of +12V and one of +24V. The router connects them like any other pad.
+  column of GND and one of VCC. Preamp area (16 x 8, 128 holes, behind stage 2): two columns of GND, one of +12V and one of +24V. The router connects them like any other pad.
 - J2 and J3 stay together at the back edge.
 - The heatsinks and their hardware are not in `kicad/bom.csv`: 2 heatsinks,
   3 insulating pads, 2 bushes, 2 M3 x 12 screws with nuts.

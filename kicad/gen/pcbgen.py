@@ -30,7 +30,11 @@ from layout import PREAMP, POWERAMP
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
 SYSLIB = '/usr/share/kicad/footprints/'
-BLOCK_MARGIN, BLOCK_TEXT = 0.5, 1.0     # functional block boxes: gap round the parts, name height
+BLOCK_MARGIN, BLOCK_TEXT = 0.5, 1.5     # functional block boxes: gap round the parts, name height
+BLOCK_HEAD = 2.4                        # band inside the top of a box for its name
+BLOCK_LINE, BLOCK_R = 0.3, 1.2          # box line width and corner radius
+CONTROL_TEXT, CONTROL_Y = 1.25, 7.7     # control names: height, and distance from the board's front edge
+ARROW_LINE, ARROW_HEAD = 0.5, (1.8, 1.8)    # signal arrows: shaft width; head length and width
 OX, OY = 40.0, 40.0          # board origin on the page
 GAP = 0.9                    # extra space between courtyards, mm
 mm = pcbnew.FromMM
@@ -193,6 +197,16 @@ def tidy_silk(board):
         cb = f.GetCourtyard(pcbnew.F_CrtYd).BBox()
         if cb.GetWidth() > 0:
             yards[f.GetReference() + str(f.GetPosition())] = (f, box(cb))
+    for t0 in board.GetTracks():                      # vias count as pads: no label over one
+        if t0.GetClass() == 'PCB_VIA':
+            pads.append(box(t0.GetBoundingBox(), 0.15))
+    for f in board.GetFootprints():                   # values are on the bottom silkscreen and the legend;
+        v = f.Value()                                 # hidden on the fab layer so they do not sit under the references
+        if v.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab):
+            v.SetVisible(False)
+        for g in f.GraphicalItems():
+            if g.GetClass() == 'PCB_TEXT' and g.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab):
+                g.SetVisible(False)
     fixed = [box(d.GetBoundingBox(), 0.2) for d in board.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS]
     placed, moved, stuck = [], 0, []
     todo = []
@@ -361,6 +375,26 @@ def build(spec):
     if comps:
         raise SystemExit('%s: not placed: %s' % (name, ', '.join(sorted(comps))))
 
+    # insert points: turn each one end for end if that puts its pins nearer what they connect to
+    for ref in spec.get('inserts', []):
+        fp = board.FindFootprintByReference(ref)
+
+        def reach():
+            total = 0.0
+            for pad in fp.Pads():
+                others = [q.GetPosition() for f in board.GetFootprints() if f is not fp
+                          for q in f.Pads() if q.GetNetname() == pad.GetNetname()]
+                if others:
+                    cx = sum(o.x for o in others) / len(others)
+                    cy = sum(o.y for o in others) / len(others)
+                    total += math.hypot(pad.GetPosition().x - cx, pad.GetPosition().y - cy)
+            return total
+        before = reach()
+        centre = fp.GetBoundingBox(False).GetCenter()
+        fp.Rotate(centre, pcbnew.EDA_ANGLE(180, pcbnew.DEGREES_T))
+        if reach() >= before:
+            fp.Rotate(centre, pcbnew.EDA_ANGLE(180, pcbnew.DEGREES_T))
+
     legend(board)
     rework_pads(board)
     bottom_silk(board)
@@ -442,7 +476,7 @@ def build(spec):
     if mk:
         x, y = mk['name']
         top_text(NAME, x, y, 2.6, bold=True, font=FONT)
-        top_text('%s   REV %s' % (spec['board'], REV), x, y + 4.3, 1.1)
+        top_text('%s   REV %s' % (spec['board'], REV), x, y + 4.1, 1.3, bold=True, font=FONT)
         top_text('%s   %s' % (AUTHOR, DATE), x, y + 6.2, 1.0)
         x, y = mk['serial']
         shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_RECT, (x, y), (x + SERIAL_BOX[0], y + SERIAL_BOX[1]), 0.15)
@@ -454,17 +488,17 @@ def build(spec):
             s.SetFilled(True)
             top_text(cap, cx, y + CHECK + 0.6, 0.85)
 
-    # functional blocks: a box round each stage's parts, with its name on the top silkscreen
+    # Didactic layer, top silkscreen: a rounded box round each part of the circuit with its
+    # name inside in the bold sans face, and solid arrows for the signal path. Part names and
+    # values stay in the stroke font, so the two kinds of marking read apart at a glance.
     fps = [f for f in board.GetFootprints() if not f.GetReference().startswith(('PATCH', 'HS'))]
     solid = {id(f): bbox(f) for f in fps}
-    for k, (ax, ay, bx, by) in enumerate(spec.get('arrows', [])):     # names keep off the arrows
-        solid['arrow%d' % k] = (min(ax, bx) - 0.7 + OX, min(ay, by) - 0.7 + OY, max(ax, bx) + 0.7 + OX, max(ay, by) + 0.7 + OY)
     boxes = []
     blocks = [(g[4], [r[0] if isinstance(r, tuple) else r for r in g[3]]) for g in spec['groups'] if len(g) > 4]
     for title, refs in blocks + spec.get('blocks', []):
         bs = [bbox(board.FindFootprintByReference(r)) for r in refs]
         m = BLOCK_MARGIN
-        x0, y0 = min(b[0] for b in bs) - m - OX, min(b[1] for b in bs) - m - OY
+        x0, y0 = min(b[0] for b in bs) - m - OX, min(b[1] for b in bs) - m - BLOCK_HEAD - OY
         x1, y1 = max(b[2] for b in bs) + m - OX, max(b[3] for b in bs) + m - OY
         inside = [f.GetReference() for f in fps if f.GetReference() not in refs
                   and solid[id(f)][0] - OX < x1 and x0 < solid[id(f)][2] - OX
@@ -475,32 +509,63 @@ def build(spec):
             if ob[0] < x1 and x0 < ob[2] and ob[1] < y1 and y0 < ob[3]:
                 print('%s: block %s overlaps block %s' % (name, title, ot))
         boxes.append((title, (x0, y0, x1, y1)))
-        for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, a, b, 0.15)
-        # the name goes just outside the box, above or below it, wherever nothing is in the way
-        tw, th = len(title) * BLOCK_TEXT * 0.92, BLOCK_TEXT
-        for tx, ty in ((x0, y0 - th - 0.5), ((x0 + x1 - tw) / 2, y0 - th - 0.5), (x1 - tw, y0 - th - 0.5),
-                       (x0, y1 + 0.5), (x1 - tw, y1 + 0.5)):
-            tb = (tx - 0.2, ty - 0.2, tx + tw + 0.2, ty + th + 0.2)
-            if tb[0] < 0.8 or tb[1] < 0.8 or tb[2] > w - 0.8 or tb[3] > d - 0.8:
-                continue
-            if any(s[0] - OX < tb[2] and tb[0] < s[2] - OX and s[1] - OY < tb[3] and tb[1] < s[3] - OY
-                   for s in solid.values()):
-                continue
-            top_text(title, tx, ty, BLOCK_TEXT)
-            solid[title] = (tb[0] + OX, tb[1] + OY, tb[2] + OX, tb[3] + OY)
-            break
-        else:
-            print('%s: no clear place for the name of block %s' % (name, title))
+        r, k = BLOCK_R, BLOCK_R * (1 - 0.5 ** 0.5)
+        for a, b in (((x0 + r, y0), (x1 - r, y0)), ((x1, y0 + r), (x1, y1 - r)),
+                     ((x1 - r, y1), (x0 + r, y1)), ((x0, y1 - r), (x0, y0 + r))):
+            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, a, b, BLOCK_LINE)
+        for a, mid, b in (((x1 - r, y0), (x1 - k, y0 + k), (x1, y0 + r)), ((x1, y1 - r), (x1 - k, y1 - k), (x1 - r, y1)),
+                          ((x0 + r, y1), (x0 + k, y1 - k), (x0, y1 - r)), ((x0, y0 + r), (x0 + k, y0 + k), (x0 + r, y0))):
+            arc = pcbnew.PCB_SHAPE(board)
+            arc.SetShape(pcbnew.SHAPE_T_ARC)
+            arc.SetArcGeometry(P(*a), P(*mid), P(*b))
+            arc.SetLayer(pcbnew.F_SilkS)
+            arc.SetWidth(mm(BLOCK_LINE))
+            board.Add(arc)
+        top_text(title, x0 + 1.0, y0 + 0.75, BLOCK_TEXT, bold=True, font=FONT)
 
-    # signal path arrows between the blocks
-    for ax, ay, bx, by in spec.get('arrows', []):
+    # plain names for the controls, behind each one: (part, name)
+    for ref, text in spec.get('control_names', []):
+        c = board.FindFootprintByReference(ref).GetPosition()
+        top_text(text, pcbnew.ToMM(c.x) - OX - len(text) * CONTROL_TEXT * 0.37, CONTROL_Y, CONTROL_TEXT, bold=True, font=FONT)
+
+    # signal arrows run from the edge of one box to the edge of the next
+    edges = dict(boxes)
+
+    def area(what):
+        if isinstance(what, tuple):                     # ('@', x, y): a free end
+            return (what[1], what[2], what[1], what[2])
+        if what in edges:
+            return edges[what]
+        l, t, r, btm = bbox(board.FindFootprintByReference(what))
+        return (l - OX, t - OY, r - OX, btm - OY)
+
+    def side(bx, lo, hi, toward):                       # the edge of a box nearer a coordinate
+        return bx[lo] if abs(bx[lo] - toward) <= abs(bx[hi] - toward) else bx[hi]
+
+    for src, dst, *turns in spec.get('arrows', []):
+        sb, db = area(src), area(dst)
+        axis, v = turns[0]
+        nxt = turns[1][1] if len(turns) > 1 else ((db[0] + db[2]) / 2 if axis == 'y' else (db[1] + db[3]) / 2)
+        pts = [(side(sb, 0, 2, nxt), v) if axis == 'y' else (v, side(sb, 1, 3, nxt))]
+        for axis, v in turns[1:]:
+            pts.append((v, pts[-1][1]) if axis == 'x' else (pts[-1][0], v))
+        px, py = pts[-1]
+        pts.append((side(db, 0, 2, px), py) if turns[-1][0] == 'y' else (px, side(db, 1, 3, py)))
+        (ax, ay), (bx, by) = pts[-2], pts[-1]
         ln = math.hypot(bx - ax, by - ay)
         ux, uy = (bx - ax) / ln, (by - ay) / ln
-        shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, (ax, ay), (bx, by), 0.2)
-        for sgn in (1, -1):
-            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, (bx, by),
-                  (bx - 1.2 * ux - sgn * 0.6 * uy, by - 1.2 * uy + sgn * 0.6 * ux), 0.2)
+        hx, hy = bx - ARROW_HEAD[0] * ux, by - ARROW_HEAD[0] * uy          # base of the head
+        for a, b in zip(pts[:-2], pts[1:-1]):
+            shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, a, b, ARROW_LINE)
+        shape(pcbnew.F_SilkS, pcbnew.SHAPE_T_SEGMENT, (ax, ay), (hx, hy), ARROW_LINE)
+        head = pcbnew.PCB_SHAPE(board)
+        head.SetShape(pcbnew.SHAPE_T_POLY)
+        w2 = ARROW_HEAD[1] / 2
+        head.SetPolyPoints([P(bx, by), P(hx - w2 * uy, hy + w2 * ux), P(hx + w2 * uy, hy - w2 * ux)])
+        head.SetFilled(True)
+        head.SetLayer(pcbnew.F_SilkS)
+        head.SetWidth(mm(0.1))
+        board.Add(head)
 
     terminal_labels(board, spec)
 

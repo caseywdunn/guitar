@@ -336,6 +336,18 @@ def main(name):
             on[(n, cell)] = layers
             centre[(n, cell)] = (x, y)
 
+    # no vias under the top silkscreen's names, arrows and box lines
+    for d in board.GetDrawings():
+        if d.GetLayer() != pcbnew.F_SilkS:
+            continue
+        bb = d.GetBoundingBox()
+        if d.GetClass() == 'PCB_SHAPE' and min(to_mm(bb.GetWidth()), to_mm(bb.GetHeight())) > 3.0:
+            continue                                   # an outline such as the serial number box
+        r = VIA_D / 2 + 0.5
+        i0, i1 = max(0, int((to_mm(bb.GetLeft()) - OX - r) / G)), min(grid.nx - 1, int((to_mm(bb.GetRight()) - OX + r) / G) + 1)
+        j0, j1 = max(0, int((to_mm(bb.GetTop()) - OY - r) / G)), min(grid.ny - 1, int((to_mm(bb.GetBottom()) - OY + r) / G) + 1)
+        grid.holes[j0:j1 + 1, i0:i1 + 1] = True
+
     for k_patch, (pc, pr, pxx, pyy) in enumerate(spec.get('patch', [])):
         # keep tracks out of the spare holes; rail columns stay open so they can be reached
         rl = rails[k_patch] if k_patch < len(rails) else {}
