@@ -274,7 +274,7 @@ def bottom_silk(board):
 
     for fp in board.GetFootprints():
         ref, pads = fp.GetReference(), list(fp.Pads())
-        if ref == 'MH' or not pads:
+        if ref == 'MH' or not pads or fp.IsFlipped():      # a part on the bottom prints its own name there
             continue
         cx = sum(p.GetPosition().x for p in pads) // len(pads)
         cy = sum(p.GetPosition().y for p in pads) // len(pads)

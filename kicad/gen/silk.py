@@ -1,0 +1,247 @@
+"""Find and clear silkscreen collisions on a routed board, both sides.
+
+    /usr/bin/python3 silk.py preamp            report what collides
+    /usr/bin/python3 silk.py preamp fix        move the labels that collide, save, report
+
+A label collides when its box touches a pad, a drilled hole, a via, another
+label, a silkscreen line (of any part, its own included, or of the board:
+boxes, arrows), the board edge, or, on the top, lies under another part's
+body. route.py calls declutter() after routing, when the vias are known.
+
+Labels that may move: part references and test point names, and the bottom
+side's part and pin names. The titles, arrows, boxes, control names and
+patch area labels are fixed, and the labels move away from them. A label
+moves the shortest distance that clears it, keeping its angle.
+"""
+import math
+import os
+import sys
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(os.path.join(HERE, '..'))
+T = pcbnew.ToMM
+GAP = 0.12                     # least space between a label and anything else, mm
+REACH = 9.0                    # a label moves at most this far; one under a heatsink goes to its edge
+SIDES = {pcbnew.F_SilkS: 'top', pcbnew.B_SilkS: 'bottom'}
+
+
+def rect(bb, grow=0.0):
+    return (T(bb.GetLeft()) - grow, T(bb.GetTop()) - grow, T(bb.GetRight()) + grow, T(bb.GetBottom()) + grow)
+
+
+def hit(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def seg_hits(p, q, half, r):
+    """Does the line from p to q, this thick, touch the rectangle r?"""
+    x0, y0, x1, y1 = r[0] - half, r[1] - half, r[2] + half, r[3] + half
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    t0, t1 = 0.0, 1.0
+    for d, lo, hi, s in ((dx, x0, x1, p[0]), (dy, y0, y1, p[1])):
+        if abs(d) < 1e-9:
+            if s < lo or s > hi:
+                return False
+        else:
+            a, b = (lo - s) / d, (hi - s) / d
+            if a > b:
+                a, b = b, a
+            t0, t1 = max(t0, a), min(t1, b)
+            if t0 > t1:
+                return False
+    return True
+
+
+def ring_hits(c, rad, half, r):
+    """Does a circle's line touch the rectangle r?"""
+    nx, ny = min(max(c[0], r[0]), r[2]), min(max(c[1], r[1]), r[3])
+    near = math.hypot(c[0] - nx, c[1] - ny)
+    far = max(math.hypot(c[0] - x, c[1] - y) for x in (r[0], r[2]) for y in (r[1], r[3]))
+    return near <= rad + half and far >= rad - half
+
+
+class Shape:
+    """One silkscreen line, circle, arc or filled area, as a test against a rectangle."""
+    def __init__(self, s, owner):
+        self.owner = owner
+        self.half = T(s.GetWidth()) / 2 + GAP
+        self.box = rect(s.GetBoundingBox(), GAP)
+        k = s.GetShape()
+        pt = lambda v: (T(v.x), T(v.y))
+        self.segs, self.ring, self.solid = [], None, False
+        if k == pcbnew.SHAPE_T_SEGMENT:
+            self.segs = [(pt(s.GetStart()), pt(s.GetEnd()))]
+        elif k == pcbnew.SHAPE_T_CIRCLE and not s.IsSolidFill():
+            self.ring = (pt(s.GetCenter()), T(s.GetRadius()))
+        elif k == pcbnew.SHAPE_T_RECT and not s.IsSolidFill():
+            a, b = pt(s.GetStart()), pt(s.GetEnd())
+            c = [(a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1])]
+            self.segs = list(zip(c, c[1:] + c[:1]))
+        elif k == pcbnew.SHAPE_T_ARC:
+            c, a, m, b = pt(s.GetCenter()), pt(s.GetStart()), pt(s.GetArcMid()), pt(s.GetEnd())
+            rad = math.hypot(a[0] - c[0], a[1] - c[1])
+            ang = [math.atan2(v[1] - c[1], v[0] - c[0]) for v in (a, m, b)]
+            pts = []
+            for u, v in ((ang[0], ang[1]), (ang[1], ang[2])):     # two halves, each less than a half turn
+                d = (v - u + math.pi) % (2 * math.pi) - math.pi
+                pts += [(c[0] + rad * math.cos(u + d * i / 6), c[1] + rad * math.sin(u + d * i / 6)) for i in range(7)]
+            self.segs = list(zip(pts, pts[1:]))
+        else:
+            self.solid = True                      # a filled area: its bounding box
+
+    def hits(self, r):
+        if not hit(self.box, r):
+            return False
+        if self.solid:
+            return True
+        if self.ring:
+            return ring_hits(self.ring[0], self.ring[1], self.half, r)
+        return any(seg_hits(p, q, self.half, r) for p, q in self.segs)
+
+
+class Label:
+    def __init__(self, item, name, owner, movable):
+        self.item, self.name, self.owner, self.movable = item, name, owner, movable
+        self.box = self.start = self.measure()
+
+    def measure(self):
+        # KiCad's box for a text has room for accents and descenders: trim it to the letters
+        trim = min(0.3, 0.16 * T(self.item.GetTextSize().y))
+        return rect(self.item.GetBoundingBox(), -trim)
+
+    def at(self, dx, dy):
+        b = self.start
+        return (b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy)
+
+
+class Side:
+    """Everything on one side of a board that a label there must keep off."""
+    def __init__(self, board, layer):
+        self.layer, self.board = layer, board
+        top = layer == pcbnew.F_SilkS
+        e = board.GetBoardEdgesBoundingBox()
+        self.edge = rect(e, -0.5)
+        self.copper, self.shapes, self.labels, self.bodies = [], [], [], []
+        for f in board.GetFootprints():
+            ref = f.GetReference()
+            for p in f.Pads():
+                if p.GetDrillSize().x > 0 or p.IsOnLayer(pcbnew.F_Cu if top else pcbnew.B_Cu):
+                    self.copper.append(('pad %s.%s' % (ref, p.GetNumber()), rect(p.GetBoundingBox(), GAP)))
+            if top and not f.IsFlipped() and not ref.startswith(('PATCH', 'MH')):
+                f.BuildCourtyardCaches()
+                cb = f.GetCourtyard(pcbnew.F_CrtYd).BBox()
+                if cb.GetWidth() > 0:
+                    self.bodies.append((ref, rect(cb)))
+            for g in f.GraphicalItems():
+                if g.GetLayer() != layer:
+                    continue
+                if g.GetClass() == 'PCB_SHAPE':
+                    self.shapes.append(Shape(g, ref))
+                elif g.GetClass() == 'PCB_TEXT' and g.IsVisible():
+                    self.labels.append(Label(g, '%s text "%s"' % (ref, g.GetText()), ref, False))
+            for fld in f.GetFields():
+                if fld.GetLayer() == layer and fld.IsVisible() and fld.GetText():
+                    what = fld.GetText() if fld.GetText() == ref else '%s (%s)' % (fld.GetText(), ref)
+                    self.labels.append(Label(fld, what, ref, not ref.startswith(('PATCH', 'MH'))))
+        for t in board.GetTracks():
+            if t.GetClass() == 'PCB_VIA':
+                self.copper.append(('via', rect(t.GetBoundingBox(), GAP)))
+        for d in board.GetDrawings():
+            if d.GetLayer() != layer:
+                continue
+            if d.GetClass() == 'PCB_SHAPE':
+                self.shapes.append(Shape(d, None))
+            elif d.GetClass() == 'PCB_TEXT' and d.IsVisible():
+                # the bottom side's part and pin names may move; titles and the top's explaining text stay
+                free = not top and 'DISCRETE' not in d.GetText() and len(d.GetText()) < 16
+                self.labels.append(Label(d, '"%s"' % d.GetText(), None, free))
+
+    def trouble(self, lab, box=None):
+        """What this label touches: a list of short descriptions."""
+        b = box or lab.box
+        out = []
+        if b[0] < self.edge[0] or b[1] < self.edge[1] or b[2] > self.edge[2] or b[3] > self.edge[3]:
+            out.append('the board edge')
+        out += [n for n, r in self.copper if hit(b, r)]
+        seen = set()
+        for s in self.shapes:
+            if s.hits(b):
+                seen.add('a line of %s' % s.owner if s.owner else 'a box, arrow or frame')
+        out += sorted(seen)
+        g = (b[0] - GAP, b[1] - GAP, b[2] + GAP, b[3] + GAP)
+        out += [o.name for o in self.labels if o is not lab and hit(g, o.box)]
+        out += ['under %s' % n for n, r in self.bodies if n != lab.owner and hit(b, r)]
+        return out
+
+    def audit(self):
+        return [(lab, t) for lab in self.labels for t in [self.trouble(lab)] if t]
+
+    def declutter(self):
+        """Move each movable label that collides to the nearest clear spot. Returns the number moved."""
+        moved = 0
+        for _ in range(3):
+            again = False
+            for lab in [l for l in self.labels if l.movable]:
+                why = self.trouble(lab)
+                if not why:
+                    continue
+                reach = REACH + (22.0 if any(w.startswith('under HS') for w in why) else 0.0)
+                spot, r = None, 0.3
+                while spot is None and r <= reach:
+                    n = max(8, int(r * 10))
+                    for k in range(n):
+                        a = 2 * math.pi * k / n
+                        # try straight up, down and sideways first: a label reads best in line with its part
+                        dx, dy = r * math.sin(a), -r * math.cos(a)
+                        if not self.trouble(lab, lab.at(dx, dy)):
+                            spot = (dx, dy)
+                            break
+                    r += 0.3
+                if spot:
+                    p = lab.item.GetPosition()
+                    lab.item.SetPosition(pcbnew.VECTOR2I(p.x + pcbnew.FromMM(spot[0]), p.y + pcbnew.FromMM(spot[1])))
+                    lab.box = lab.start = lab.measure()
+                    moved += 1
+                    again = True
+            if not again:
+                break
+        return moved
+
+
+def declutter(board, quiet=False):
+    """Clear both sides; print what moved and what still collides. Returns the collisions left."""
+    left = []
+    for layer, side_name in SIDES.items():
+        s = Side(board, layer)
+        before = len(s.audit())
+        moved = s.declutter()
+        after = s.audit()
+        print('silkscreen %s: %d labels collided, %d moved, %d still collide' % (side_name, before, moved, len(after)))
+        if not quiet:
+            for lab, why in after:
+                print('  %s%s touches %s' % (lab.name, '' if lab.movable else ' (fixed)', ', '.join(sorted(set(why))[:4])))
+        left += after
+    return left
+
+
+def report(board):
+    n = 0
+    for layer, side_name in SIDES.items():
+        found = Side(board, layer).audit()
+        print('silkscreen %s: %d labels collide' % (side_name, len(found)))
+        for lab, why in found:
+            print('  %s%s touches %s' % (lab.name, '' if lab.movable else ' (fixed)', ', '.join(sorted(set(why))[:4])))
+        n += len(found)
+    return n
+
+
+if __name__ == '__main__':
+    name = sys.argv[1] if len(sys.argv) > 1 else 'preamp'
+    path = os.path.join(OUT, name + '.kicad_pcb')
+    b = pcbnew.LoadBoard(path)
+    if len(sys.argv) > 2 and sys.argv[2] == 'fix':
+        declutter(b)
+        pcbnew.SaveBoard(path, b)
+    else:
+        report(b)

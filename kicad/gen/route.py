@@ -48,6 +48,7 @@ import numpy as np
 import pcbnew
 import layout
 import pcbgen
+import silk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
@@ -660,6 +661,7 @@ def main(name):
         print('patch area: no free space found')
 
     pcbgen.tidy_silk(board)
+    silk.declutter(board)             # both sides, now that the vias are known
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)
 
@@ -715,6 +717,8 @@ def main(name):
             print('  ground link added (%s, %.0f mm) for the pad at x %.1f, y %.1f' % (
                 cls, len(route) * G, cell[1] * G, cell[0] * G))
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        pcbnew.SaveBoard(path, board)
+    if silk.declutter(board, quiet=True) is not None:      # again: ground links may have added vias
         pcbnew.SaveBoard(path, board)
     print('%s: %d nets, %.0f mm on the bottom, %.0f mm on top, %d vias, %d connections not made' % (
         name, len(nets), length[B], length[F], len(vias), len(failed)))

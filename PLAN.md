@@ -1237,6 +1237,14 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   power terminal J3 and the power link pads J8 and J5, and the preamp's
   auxiliary power header J10) join the copper solidly instead; they take
   more heat to solder.
+- **Silkscreen collisions (26 December 2026).** `kicad/gen/silk.py` checks
+  every label on both sides against pads, holes, vias, other labels,
+  silkscreen lines (boxes, arrows and part outlines) and the board edge,
+  and on the top against lying under another part. `route.py` runs it
+  after routing and moves each colliding part or pin name the shortest
+  distance that clears it; titles, arrows and boxes stay put. Both boards
+  report no collisions. `/usr/bin/python3 silk.py <board>` reports,
+  `silk.py <board> fix` repairs a board in place.
 - **Stage boxes and signal arrows (26 December 2026).** On both boards each
   part of the circuit sits in its own box on the top silkscreen, with its
   name, and arrows between the boxes show the signal path. Preamp: STAGE 1,

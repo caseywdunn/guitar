@@ -180,7 +180,7 @@ POWERAMP = {
     # one box per part of the circuit, named on the top silkscreen: (name, parts)
     'blocks': [
         ('SUPPLY', ['D1', 'TP23', 'TP24', 'TP26', 'R39', 'J11', 'C26']),
-        ('VOLTAGE AMP, BIAS, DRIVERS', ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6', 'Q6', 'C20', 'Q9',
+        ('VOLTAGE AMP', ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6', 'Q6', 'C20', 'Q9',
                                         'TP18', 'R30', 'TP31', 'R25']),
         ('INPUT AND FEEDBACK', ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
                                 'TP15', 'TP25', 'JP11', 'J18', 'JP5', 'JP6']),
@@ -192,8 +192,8 @@ POWERAMP = {
     # signal path on the top silkscreen: (from, to, the line the arrow runs along)
     'arrows': [
         ('J6', 'INPUT AND FEEDBACK', ('y', 15.3)),                  # insert F
-        ('INPUT AND FEEDBACK', 'VOLTAGE AMP, BIAS, DRIVERS', ('y', 19.8)),
-        ('VOLTAGE AMP, BIAS, DRIVERS', 'OUTPUT STAGE', ('x', 60.3)),   # right of the emitter resistors, so the path does not cross itself
+        ('INPUT AND FEEDBACK', 'VOLTAGE AMP', ('y', 19.8)),
+        ('VOLTAGE AMP', 'OUTPUT STAGE', ('x', 60.3)),   # right of the emitter resistors, so the path does not cross itself
         ('OUTPUT STAGE', 'EMITTER RESISTORS', ('x', 46.0)),
         ('EMITTER RESISTORS', 'SPEAKER OUTPUT', ('y', 63.5)),
     ],
