@@ -7,16 +7,18 @@ simulations say about it.
 figures and the numbers quoted here are produced by
 [tools/sim_figures.py](../tools/sim_figures.py) from the netlists in
 [sim/](../sim), and the numbers are saved in `data/<board>/sim_summary.json`.
-To regenerate: `conda run -n spice python tools/sim_figures.py`.
+`make` regenerates them whenever a netlist or the script changes (it runs
+`conda run -n spice python tools/sim_figures.py`). The tables below are typed in
+from those files, last brought up to date on 27 December 2026.
 
 ## Summary
 
 | Goal | Result | Verdict |
 |---|---|---|
 | About 15 W into 8 ohms | 15 W at 0.03 % distortion; clipping knee at 17 W | Met |
-| Fender-style voicing | 6 dB mid scoop, 10 dB lift at 3 kHz, 14 dB and 18 dB control ranges | Met |
-| Full clean power available | 0.71 V peak out at the cleanest useful gain setting; 0.70 V needed | Met, with 2 % second harmonic |
-| Gradual onset of clipping | Distortion rises steadily from 1 % to 27 % over the first third of the gain range | Met |
+| Fender-style voicing | 5 dB mid scoop, 10 dB lift at 3 kHz, 14 dB and 16 dB control ranges | Met |
+| Full clean power available | 0.75 V peak out at the cleanest useful gain setting; 0.70 V needed | Met, with 2 % second harmonic |
+| Gradual onset of clipping | Distortion rises steadily from 1 % to 26 % over the first third of the gain range | Met |
 | Asymmetric, even-harmonic distortion | Second harmonic dominates up to 20 % gain | Met at low and medium drive only |
 | Compression at high levels | 4.5 dB at 500 mV, 8.5 dB at 800 mV in | Met |
 | Controlled bass before overdrive | 7 dB less stage 2 gain at 30 Hz than at 1 kHz | Met |
@@ -59,23 +61,23 @@ to be linear. Relative to 1 kHz with both controls at half resistance:
 
 | Setting | 80 Hz | 400 Hz | 1 kHz | 3 kHz | 6 kHz |
 |---|---|---|---|---|---|
-| Bass 50 %, treble 50 % | -3.1 dB | -6.3 dB | 0 dB | +10.7 dB | +6.6 dB |
-| Bass 100 % | -2.4 dB | -6.7 dB | 0 dB | +10.7 dB | +6.6 dB |
-| Bass 0 % | -16.5 dB | -5.6 dB | +1.1 dB | +10.8 dB | +6.6 dB |
-| Treble 100 % | -4.0 dB | -5.7 dB | +4.5 dB | +15.7 dB | +11.9 dB |
-| Treble 0 % | -2.1 dB | -3.7 dB | -5.4 dB | -2.1 dB | -7.7 dB |
+| Bass 50 %, treble 50 % | -4.7 dB | -5.2 dB | 0 dB | +10.3 dB | +6.1 dB |
+| Bass 100 % | -3.1 dB | -5.9 dB | -0.1 dB | +10.3 dB | +6.1 dB |
+| Bass 0 % | -16.6 dB | -5.7 dB | +0.9 dB | +10.5 dB | +6.1 dB |
+| Treble 100 % | -5.2 dB | -4.6 dB | +4.5 dB | +15.2 dB | +11.1 dB |
+| Treble 0 % | -4.2 dB | -3.8 dB | -5.2 dB | -1.2 dB | -6.6 dB |
 
 The scoop around 400 Hz and the rising top are the Fender signature. About
 4 dB of the peak near 4 kHz is the pickup's own resonance into the 1 megohm
 input. Above the peak the response falls away, which removes fizz from the
-overdrive. The bass control is nearly at its maximum by half resistance, so
+overdrive. The bass control has done most of its work by half resistance, so
 most of its useful range is in the lower half.
 
 ### Bass shaping ahead of the overdrive
 
 ![Stage 2 gain against frequency](../plots/preamp/stage2_bass_shelf.png)
 
-Stage 2's gain from its gate to its drain is 23.7 dB at 1 kHz, 19.2 dB at
+Stage 2's gain from its gate to its drain is 23.7 dB at 1 kHz, 19.1 dB at
 100 Hz and 16.7 dB at 30 Hz. Low notes therefore drive the clipping point
 less hard than high ones. The corner moves with the 1 uF source bypass
 capacitor (C3): smaller is tighter, larger is fuller. Stage 1's gain is
@@ -93,13 +95,13 @@ of the wave is rounder than the other. At full gain it is close to a square wave
 
 | Gain pot | Output (peak) | Distortion | 2nd harmonic | 3rd harmonic |
 |---|---|---|---|---|
-| 3 % | 0.43 V | 0.9 % | 0.8 % | 0.3 % |
-| 5 % | 0.71 V | 2.3 % | 2.2 % | 0.4 % |
-| 10 % | 1.41 V | 7.0 % | 7.0 % | 0.7 % |
-| 20 % | 2.74 V | 17.3 % | 17.3 % | 1.3 % |
-| 30 % | 3.71 V | 26.8 % | 18.3 % | 14.9 % |
-| 50 % | 4.27 V | 52.2 % | 9.4 % | 47.9 % |
-| 100 % | 4.23 V | 81.0 % | 17.8 % | 65.6 % |
+| 3 % | 0.45 V | 0.8 % | 0.8 % | 0.3 % |
+| 5 % | 0.75 V | 2.2 % | 2.1 % | 0.4 % |
+| 10 % | 1.49 V | 6.8 % | 6.8 % | 0.7 % |
+| 20 % | 2.89 V | 16.7 % | 16.6 % | 1.3 % |
+| 30 % | 3.91 V | 25.7 % | 17.8 % | 14.2 % |
+| 50 % | 4.49 V | 50.1 % | 9.0 % | 46.0 % |
+| 100 % | 4.45 V | 77.3 % | 17.1 % | 62.9 % |
 
 Three things follow:
 
@@ -111,9 +113,9 @@ Three things follow:
    takes over and the output stops rising. This is the fuzzy region. The
    useful range for the target sound is 5 % to 30 %.
 
-At 5 % the output is 0.71 V peak, which is what the power amp needs for full
-power. Full power is therefore available at 2.3 % distortion. A cleaner
-sound is available at lower volume: 0.9 % at 3 %.
+At 5 % the output is 0.75 V peak, a little over the 0.70 V the power amp needs
+for full power. Full power is therefore available at 2.2 % distortion. A cleaner
+sound is available at lower volume: 0.8 % at 3 %.
 
 ### Touch response
 
@@ -123,12 +125,12 @@ With the gain pot fixed at 30 %:
 
 | Guitar signal (peak) | Output (peak) | Distortion | Compression |
 |---|---|---|---|
-| 30 mV | 0.43 V | 2.6 % | 0 dB |
-| 100 mV | 1.42 V | 8.8 % | 0.1 dB |
-| 200 mV | 2.75 V | 18.2 % | 0.3 dB |
-| 300 mV | 3.71 V | 26.8 % | 1.2 dB |
-| 500 mV | 4.27 V | 52.1 % | 4.5 dB |
-| 800 mV | 4.29 V | 73.0 % | 8.5 dB |
+| 30 mV | 0.45 V | 2.5 % | 0 dB |
+| 100 mV | 1.49 V | 8.5 % | 0.1 dB |
+| 200 mV | 2.90 V | 17.6 % | 0.3 dB |
+| 300 mV | 3.91 V | 25.7 % | 1.2 dB |
+| 500 mV | 4.49 V | 49.9 % | 4.5 dB |
+| 800 mV | 4.50 V | 69.7 % | 8.5 dB |
 
 Light playing is nearly clean, a normal attack is at the edge of breakup, and
 a hard attack is compressed and overdriven. Backing off the guitar's volume

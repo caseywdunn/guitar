@@ -231,6 +231,12 @@ t, (v,) = tran(PRE, ['v(out)'], params={'gpos': 0.05, 'vin': 0.3})
 h = harmonics(t, v)
 p['clean_gain5'] = {'out_Vpk': round(float(h[0]), 2), 'thd_pct': round(float(thd(h)), 2)}
 
+# recovery stage headroom: its collector's swing at the cleanest useful and at full gain
+p['recovery_collector_swing_V'] = {}
+for g in (0.05, 1.0):
+    t, (v,) = tran(PRE, ['v(c4)'], params={'gpos': g, 'vin': 0.3})
+    p['recovery_collector_swing_V']['gain %d %%' % round(g * 100)] = [round(float(v.min()), 1), round(float(v.max()), 1)]
+
 # =====================================================================
 # Power amp
 # =====================================================================

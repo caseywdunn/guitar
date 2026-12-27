@@ -38,9 +38,9 @@ and small-room volume with a single-coil guitar:
 
 | Quality | What the simulation shows |
 |---|---|
-| Fender voicing | Mids scooped 6 dB at 400 Hz and a 10 dB lift at 3 kHz with both controls at half resistance. Bass control range 14 dB at 80 Hz; treble range 18 dB at 3 kHz. |
-| Clean tone at full power | With the gain pot at 5 % the preamp delivers the 0.7 V peak the power amp needs for 15 W, at 2.3 % distortion that is almost all second harmonic. |
-| Gradual breakup | Distortion rises smoothly with the gain pot: 2 % at 5 %, 7 % at 10 %, 17 % at 20 %, 27 % at 30 %. |
+| Fender voicing | Mids scooped 5 dB at 400 Hz and a 10 dB lift at 3 kHz with both controls at half resistance. Bass control range 14 dB at 80 Hz; treble range 16 dB at 3 kHz. |
+| Clean tone at full power | With the gain pot at 5 % the preamp delivers the 0.7 V peak the power amp needs for 15 W, at 2.2 % distortion that is almost all second harmonic. |
+| Gradual breakup | Distortion rises smoothly with the gain pot: 2 % at 5 %, 7 % at 10 %, 17 % at 20 %, 26 % at 30 %. |
 | Even-harmonic character | Up to 20 % on the gain pot the second harmonic is at least ten times the third. |
 | Compression | At 30 % gain, a 500 mV pick attack comes out 4.5 dB quieter than straight gain would give, and an 800 mV one 8.5 dB quieter. |
 | Tight bass into the overdrive | The overdrive stage has 7 dB less gain at 30 Hz than at 1 kHz. |

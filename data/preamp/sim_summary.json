@@ -161,5 +161,15 @@
  "clean_gain5": {
   "out_Vpk": 0.75,
   "thd_pct": 2.18
+ },
+ "recovery_collector_swing_V": {
+  "gain 5 %": [
+   13.9,
+   15.4
+  ],
+  "gain 100 %": [
+   5.0,
+   21.9
+  ]
  }
 }
