@@ -7,11 +7,34 @@ copper; the top costs more per millimetre, and a via costs as much as
 10 mm of trace, so the top is used for short links where the bottom would
 need a long detour. Ground is not
 routed: every ground pad is a plated hole that joins the ground zones on
-both layers. Net order is tried several ways and the best result kept.
+both layers. Net order is tried several ways, in parallel, and the best
+result kept. A connection that finds no way through rips up the nets in its
+way, is routed, and those nets are routed again.
+
+Running the orders in parallel, ripping up the nets that block a
+connection, keeping existing copper and routing only what changed, and
+ending with a rule check are ideas taken from Andy Haas's KiCadRoutingTools
+(https://github.com/drandyhaas/KiCadRoutingTools, MIT licence), read on
+26 December 2026. Only the ideas, from its README and configuration notes:
+none of its code is used here, and this is a far simpler router.
+
+The result is remembered (kicad/gen/.route/, not in git). A rerun with the
+same pads and obstacles reuses it without searching. A rerun where some
+moved keeps every net whose pads are where they were and whose tracks are
+still legal, and routes only the rest; if that leaves a connection unmade
+the board is routed from scratch instead. FULL=1 always routes from scratch,
+which is the result to use for a board that is going to be ordered, since it
+does not depend on what was routed before.
+
 After routing, a patch area of spare plated holes is placed in the largest
-free space, the zones are refilled and the board is saved. Check the result
-with kicad-cli pcb drc; this script only reports what it could not connect.
+free space, the zones are refilled, the board is saved and KiCad's design
+rule check is run on it.
 """
+import collections
+import hashlib
+import multiprocessing
+import pickle
+import time
 import heapq
 import math
 import os
@@ -102,12 +125,20 @@ class Grid:
         return g
 
 
-def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1)):
-    """Cheapest path from any source cell (l, j, i) to the target (j, i) on a layer in tl."""
+RIP_COST = 20.0                # in grid steps, for each cell of another net's track crossed when looking for blockers
+
+
+def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1), over=None):
+    """Cheapest path from any source cell (l, j, i) to the target (j, i) on a layer in tl.
+
+    With over (the grid as routed so far) the search runs on grid, the fixed
+    obstacles only, and may cross the tracks in over at a price: the path
+    then shows which nets are in the way."""
     nx, ny = grid.nx, grid.ny
     ok = [((a == 0) | (a == nid)).tobytes() for a in grid.occ[cls]]
     via = (((grid.occ['pwr'][B] == 0) | (grid.occ['pwr'][B] == nid)) &
            ((grid.occ['pwr'][F] == 0) | (grid.occ['pwr'][F] == nid)) & ~grid.holes).tobytes()
+    pen = [((a != 0) & (a != nid)).tobytes() for a in over.occ[cls]] if over else None
     tj, ti = target
     size = nx * ny
     best = {}
@@ -139,6 +170,7 @@ def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1)):
             return path[::-1]
         mult = TOP_COST if l == F else 1.0
         okl = ok[l]
+        penl = pen[l] if pen else None
         for dj, di, c in steps:
             j2, i2 = j + dj, i + di
             if not (0 <= j2 < ny and 0 <= i2 < nx):
@@ -148,6 +180,8 @@ def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1)):
                 continue
             k2 = l * size + p
             g2 = g + c * mult
+            if penl and penl[p]:
+                g2 += RIP_COST
             if g2 < best.get(k2, 1e18):
                 best[k2] = g2
                 dy, dx = abs(j2 - tj), abs(i2 - ti)
@@ -161,35 +195,223 @@ def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1)):
     return None
 
 
-def route_all(grid0, nets, order, allow_top, on):
-    """Returns (failures, edges, vias, top length) for one net order."""
+def replay(grid0, nets, routed):
+    """The grid with these routed nets' tracks and vias marked on it."""
     grid = grid0.copy()
-    edges, vias, failed, top = {}, [], [], 0
-    for name in order:
+    for name, (es, vs) in routed.items():
+        nid, cls, _ = nets[name]
+        for l, e in es.items():
+            for j, i in {c for pair in e for c in pair}:
+                grid.disc((l,), i * G, j * G, WIDTH[cls] / 2, nid)
+        for j, i in vs:
+            grid.disc((B, F), i * G, j * G, VIA_D / 2, nid)
+            grid.hole(i * G, j * G, VIA_DRILL)
+    return grid
+
+
+def blockers(grid0, grid, nets, name, tree, t, tl, routed):
+    """Routed nets whose tracks stand between this net's tree and the pad t.
+
+    Rip-up and reroute, after KiCadRoutingTools (see the top of this file)."""
+    nid, cls, _ = nets[name]
+    path = astar(grid0, nid, cls, tree, t, True, tl, over=grid)
+    if not path:
+        return []                                  # shut in by pads and fixed obstacles: nothing to rip up
+    names = {nets[n][0]: n for n in routed}
+    found = set()
+    r = int(math.ceil((CLR + WIDTH['pwr']) / G))   # where two nets' clearances overlap the grid only says "taken"
+    for k, (l, j, i) in enumerate(path):
+        layers = (B, F) if k and path[k - 1][0] != l else (l,)
+        for ll in layers:
+            v = grid.occ['pwr' if len(layers) > 1 else cls][ll][j, i]
+            if v == -1:
+                near = grid.occ[cls][ll][max(0, j - r):j + r + 1, max(0, i - r):i + r + 1]
+                found |= {names[x] for x in np.unique(near) if x in names and x != nid}
+            elif v in names and v != nid:
+                found.add(names[v])
+    return sorted(found)
+
+
+def route_all(grid0, nets, order, on, kept=None):
+    """Route the nets in order on top of the kept ones. Returns (failed, routed):
+    failed is [(net, pad cell)], routed is {net: ({layer: unit steps}, [via cells])}."""
+    routed = dict(kept or {})
+    grid = replay(grid0, nets, routed)
+    queue = collections.deque(order)
+    rips, budget, failed = collections.Counter(), 2 * len(nets) + 10, {}
+    while queue:
+        name = queue.popleft()
         nid, cls, pads = nets[name]
         tw = WIDTH[cls]
         tree = [(l, j, i) for (j, i) in pads[:1] for l in on[(name, (j, i))]]
         todo = list(pads[1:])
+        es, vs, fl, rip = {}, [], [], None
         while todo:
             t = min(todo, key=lambda p: min((p[0] - s[1]) ** 2 + (p[1] - s[2]) ** 2 for s in tree))
             todo.remove(t)
-            path = astar(grid, nid, cls, tree, t, allow_top, on[(name, t)])
+            path = astar(grid, nid, cls, tree, t, True, on[(name, t)])
             if not path:
-                failed.append((name, t))
+                if rips[name] < 3 and budget > 0:
+                    rip = blockers(grid0, grid, nets, name, tree, t, on[(name, t)], routed)
+                    if rip:
+                        break
+                fl.append(t)
                 tree += [(l, t[0], t[1]) for l in on[(name, t)]]
                 continue
             for a, b in zip(path, path[1:]):
                 if a[0] != b[0]:
-                    vias.append((name, a[1], a[2]))
+                    vs.append((a[1], a[2]))
                     grid.disc((B, F), a[2] * G, a[1] * G, VIA_D / 2, nid)
                     grid.hole(a[2] * G, a[1] * G, VIA_DRILL)
                 else:
-                    edges.setdefault((name, a[0]), set()).add((a[1:], b[1:]) if a[1:] < b[1:] else (b[1:], a[1:]))
-                    top += a[0] == F
+                    es.setdefault(a[0], set()).add((a[1:], b[1:]) if a[1:] < b[1:] else (b[1:], a[1:]))
             for l, j, i in path:
                 grid.disc((l,), i * G, j * G, tw / 2, nid)
             tree += path + [(l, t[0], t[1]) for l in on[(name, t)]]      # a through-hole pad is on both layers
-    return failed, edges, vias, top, grid
+        if rip:                                    # clear the way, route this net, then the ones ripped up
+            rips[name] += 1
+            budget -= 1
+            for other in rip:
+                del routed[other]
+                failed.pop(other, None)
+            grid = replay(grid0, nets, routed)
+            queue.extendleft(reversed([name] + rip))
+            continue
+        routed[name] = (es, vs)
+        if fl:
+            failed[name] = fl
+    return [(n, t) for n in failed for t in failed[n]], routed
+
+
+def score(res):
+    """Fewest connections not made, then least copper (a via counts as 10 mm, top copper double)."""
+    failed, routed = res
+    steps = sum(len(e) for es, _ in routed.values() for e in es.values())
+    top = sum(len(e) for es, _ in routed.values() for l, e in es.items() if l == F)
+    vias = sum(len(vs) for _, vs in routed.values())
+    return (len(failed), steps + 40 * vias + top), vias, steps, top
+
+
+_JOB = {}
+
+
+def _one(k):
+    j = _JOB
+    return route_all(j['grid'], j['nets'], j['orders'][k], j['on'], j['kept'])
+
+
+def best_of(grid, nets, orders, on, kept=None, what=''):
+    """Route every order, each in its own process, and keep the best."""
+    # parallel tries: prompted by KiCadRoutingTools' attention to speed
+    _JOB.update(grid=grid, nets=nets, orders=orders, on=on, kept=kept)
+    n = max(1, min(len(orders), os.cpu_count() or 1, int(os.environ.get('JOBS', '64'))))
+    if n > 1:
+        with multiprocessing.get_context('fork').Pool(n) as pool:
+            results = pool.map(_one, range(len(orders)))
+    else:
+        results = [_one(k) for k in range(len(orders))]
+    best = None
+    for k, res in enumerate(results):
+        sc, vias, steps, top = score(res)
+        print('%sorder %d: %d unrouted, %d vias, %.0f mm in all, %.0f mm on top' % (what, k, sc[0], vias, steps * G, top * G))
+        if best is None or sc < best[0]:           # the earliest of equals, as when they ran one after another
+            best = (sc, res)
+    return best
+
+
+def orders_for(nets, names, tries):
+    def span(n):
+        p = nets[n][2]
+        return (max(a[0] for a in p) - min(a[0] for a in p)) + (max(a[1] for a in p) - min(a[1] for a in p))
+    base = sorted(names, key=lambda n: (nets[n][1] != 'pwr', span(n)))
+    orders = [base, sorted(names, key=span), sorted(names, key=lambda n: -span(n))]
+    rnd = random.Random(1)
+    for _ in range(tries):
+        o = base[:]
+        rnd.shuffle(o)
+        orders.append(o)
+    return [list(o) for o in dict.fromkeys(tuple(o) for o in orders)]
+
+
+def still_legal(grid0, nets, name, es, vs):
+    """Do a net's remembered tracks and vias clear today's pads and obstacles?"""
+    nid, cls, pads = nets[name]
+    own = set(pads)
+    for l, e in es.items():
+        a = grid0.occ[cls][l]
+        for c in {c for pair in e for c in pair}:
+            if c not in own and a[c] not in (0, nid):
+                return False
+    for c in vs:
+        if grid0.holes[c] or any(grid0.occ['pwr'][l][c] not in (0, nid) for l in (B, F)):
+            return False
+    return True
+
+
+def solve(name, grid, nets, on, centre):
+    """The routing for this board: remembered, partly remembered, or from scratch.
+
+    Keeping copper that is still good and routing only the rest follows
+    KiCadRoutingTools' routing of chosen nets around protected tracks."""
+    tries = int(os.environ.get('TRIES', '12'))
+    h = hashlib.sha256(repr((G, CLR, EDGE, WIDTH, VIA_D, VIA_DRILL, HOLE_GAP, TOP_COST, VIA_COST, RIP_COST, tries)).encode())
+    for c in sorted(grid.occ):
+        for a in grid.occ[c]:
+            h.update(a.tobytes())
+    h.update(grid.holes.tobytes())
+    sig = {n: (nets[n][1], tuple((c, on[(n, c)], centre[(n, c)]) for c in nets[n][2])) for n in nets}
+    h.update(repr((sorted(nets.items()), sorted(sig.items()))).encode())
+    fp = h.hexdigest()
+    store = os.path.join(HERE, '.route', name + '.pkl')
+    old = None
+    if os.path.exists(store) and not os.environ.get('FULL'):
+        try:
+            old = pickle.load(open(store, 'rb'))
+        except Exception:
+            old = None
+    t0 = time.time()
+    if old and old['fp'] == fp:
+        res, how = old['res'], 'pads and obstacles unchanged: routing reused'
+    else:
+        res = None
+        if old:
+            kept = {n: old['res'][1][n] for n in nets
+                    if n in old['res'][1] and old['sig'].get(n) == sig[n]
+                    and n not in {f for f, _ in old['res'][0]} and still_legal(grid, nets, n, *old['res'][1][n])}
+            rest = [n for n in nets if n not in kept]
+            if kept:
+                print('keeping %d nets, routing %d: %s' % (len(kept), len(rest), ' '.join(sorted(rest))))
+                sc, res = best_of(grid, nets, orders_for(nets, rest, tries) if rest else [[]], on, kept, 'partial ')
+                how = '%d nets kept, %d routed again' % (len(kept), len(rest))
+                if sc[0]:
+                    print('partial routing left %d connections unmade: routing from scratch' % sc[0])
+                    res = None
+        if res is None:
+            sc, res = best_of(grid, nets, orders_for(nets, list(nets), tries), on)
+            how = 'routed from scratch'
+        os.makedirs(os.path.dirname(store), exist_ok=True)
+        pickle.dump({'fp': fp, 'sig': sig, 'res': res}, open(store, 'wb'))
+    print('%s (%.0f s)' % (how, time.time() - t0))
+    return res
+
+
+def drc(path):
+    """KiCad's design rule check on the saved board: print the errors, by kind.
+
+    KiCadRoutingTools ends its flow with a rule check; so does this."""
+    rpt = os.path.join(tempfile.mkdtemp(), 'drc.rpt')
+    subprocess.run(['kicad-cli', 'pcb', 'drc', '--severity-all', '--refill-zones', '-o', rpt, path], capture_output=True)
+    kinds, shown = collections.Counter(), []
+    for blk in re.split(r'\n(?=\[)', open(rpt).read()):
+        m = re.match(r'\[(\w+)\]', blk)
+        if not m or '; error' not in blk:
+            continue
+        kinds[m.group(1)] += 1
+        if 'HS' not in blk:                        # the heatsinks stand over their transistors by design
+            shown.append(' | '.join(x.strip() for x in blk.split('\n')[:4]))
+    print('design rule check: %s' % (', '.join('%d %s' % (v, k) for k, v in sorted(kinds.items())) or 'no errors'))
+    for line in shown[:12]:
+        print('  ' + line[:230])
 
 
 def segments(edge_set):
@@ -358,27 +580,10 @@ def main(name):
     nets = {n: (ids[n], 'pwr' if n in POWER else 'sig', pads_of[n])
             for n in pads_of if n != 'GND' and len(pads_of[n]) > 1}
 
-    def span(n):
-        p = nets[n][2]
-        return (max(a[0] for a in p) - min(a[0] for a in p)) + (max(a[1] for a in p) - min(a[1] for a in p))
-
-    base = sorted(nets, key=lambda n: (nets[n][1] != 'pwr', span(n)))
-    orders = [base, sorted(nets, key=span), sorted(nets, key=lambda n: -span(n))]
-    rnd = random.Random(1)
-    for _ in range(int(os.environ.get('TRIES', '12'))):
-        o = base[:]
-        rnd.shuffle(o)
-        orders.append(o)
-    best = None
-    for k, order in enumerate(orders):
-        res = route_all(grid, nets, order, True, on)
-        total = sum(len(e) for e in res[1].values())
-        score = (len(res[0]), total + 40 * len(res[2]) + res[3])
-        print('order %d: %d unrouted, %d vias, %.0f mm in all, %.0f mm on top' % (
-            k, score[0], len(res[2]), total * G, res[3] * G))
-        if best is None or score < best[0]:
-            best = (score, res)
-    failed, edges, vias, top, grid = best[1]
+    failed, routed = solve(name, grid, nets, on, centre)
+    edges = {(n, l): e for n, (es, _) in routed.items() for l, e in es.items()}
+    vias = [(n, j, i) for n, (_, vs) in routed.items() for j, i in vs]
+    grid = replay(grid, nets, routed)
 
     netinfo = board.GetNetInfo()
 
@@ -504,6 +709,7 @@ def main(name):
         name, len(nets), length[B], length[F], len(vias), len(failed)))
     for n, t in failed:
         print('  NOT ROUTED: %s to the pad at x %.1f, y %.1f' % (n, t[1] * G, t[0] * G))
+    drc(path)
 
 
 def fab(name):
