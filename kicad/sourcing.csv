@@ -42,7 +42,7 @@ WP7113LSURDK,1,2,10,3082,$0.18,$1.80,,604-WP7113LSURDK,2570,$0.18,$1.80,Active,7
 1N4148,1,2,10,843119,$0.0430,$0.43,,512-1N4148,345001,$0.0600,$0.60,Active,1N4148FS-ND,Small Signal Switching Diodes 100V Io/200mA BULK
 0031.1081,1,2,2,661,$7.70,$15.40,,693-0031.1081,5161,$7.89,$15.78,Active,486-1746-ND,Fuse Holder FEF SLOTTED IP40
 1715022,2,4,4,7815,$1.45,$5.80,,651-1715022,5579,$1.16,$4.64,Active,277-1258-ND,Fixed Terminal Blocks 2P 5mm 90DEG
-54-00402,1,2,2,not found,,,,,2862,$5.38,$10.76,Active,839-54-00402-ND,CONN JACK PNL MNT 5.5X2.5MM
+712A,1,2,2,11940,$4.76,$9.52,,502-712A,23890,$4.76,$9.52,Active,SC1048-ND,DC Power Connectors 2.5MM ROUND W/NUT
 2N3906BU,1,2,10,39746,$0.17,$1.74,,512-2N3906BU,643810,$0.0500,$0.50,Obsolete,2156-2N3906BU-ND,Bipolar Transistors - BJT PNP Transistor General Purpose
 BD13916STU,3,6,6,8300,$1.12,$6.72,,512-BD13916STU,2070,$1.13,$6.78,Active,BD13916STU-ND,Bipolar Transistors - BJT NPN Epitaxial Sil
 BD140-16,1,2,2,16629,$1.01,$2.02,,511-BD140-16,7152,$1.70,$3.40,Active,497-14760-5-ND,Bipolar Transistors - BJT PNP Silicon Trnsistr
@@ -70,4 +70,4 @@ LEDCR-174,1,2,2,1702,$0.89,$1.78,,144-LEDCR-174,3428,$0.89,$1.78,Active,RPC1751-
 60900213421,11,22,100,332177,$0.26,$26.30,,710-60900213421,92411,$0.25,$24.99,Active,732-2678-ND,Headers & Wire Housings WR-PHD 2.54mm Jumper with Test Point
 0001.2509,1,2,4,11796,$0.86,$3.44,,693-0001.2509,13711,$1.03,$4.12,Active,486-1773-ND,"Cartridge Fuses SPT 5x20 Fuse, Footprint/size: 5x20.mm, Rated current: 3.15A, Mounting:cartridge, Fuse characteristic: time lag, Version: 00"
 61304011121,1,2,2,31649,$1.53,$3.06,,710-61304011121,25197,$1.46,$2.92,Active,732-5334-ND,Headers & Wire Housings WR-PHD 2.54mm Hdr 40 P Single Str Gold
-TOTAL,182,364,976,,,$267.81,,,,,$270.45,,,"lines with no price: Mouser 1, Digi-Key 4; without rounding up: Mouser $219.99, Digi-Key $219.38"
+TOTAL,182,364,976,,,$277.33,,,,,$269.21,,,"lines with no price: Mouser 0, Digi-Key 4; without rounding up: Mouser $229.51, Digi-Key $218.14"

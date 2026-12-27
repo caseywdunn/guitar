@@ -151,7 +151,7 @@ The findings above describe commit `7eeeb66`. These changes were then made in th
 | Q5 reverse base-emitter voltage | D3, a 1N4148 from base to emitter beside Q5, on the board and in both power amp decks. [The check](../tools/check_overdrive.py) now gives 0.59 V with it and 7.56 V without, fails above 5 V, and runs in `make check`. |
 | D1 relied on the adapter blowing F1 | D1 is now a series SB560 Schottky after J3, in the same footprint. It costs about 0.5 V of supply. |
 | F1 had no fuse and no DC rating | Four Schurter 0001.2509 cartridges (300 V DC) are on the order. The holder still has no published DC rating. |
-| J7 rated 24 V by its maker | Tensility 54-00402: hole 10.9 mm with one flat. It is about 12 mm deep behind the panel, so it no longer reaches C26. Digi-Key only. |
+| J7 rated 24 V by its maker | Kept: the Switchcraft 712A stays, so that every part comes from Mouser. Its voltage rating for a 36 V supply is still to be confirmed with Switchcraft. The jack moved 4 mm along the panel, which leaves about 4.5 mm between its body and C26. |
 | Lead sizes against holes | TO-126 holes 1.2 mm, TO-220 1.3 mm, test loops 1.05 mm, pot pins 1.1 mm. |
 | J10 12 V pin after R20 | The pin now comes from U2's output, ahead of R20, and the note says 10 mA. |
 | Decoupling | 100 nF film at U1 input (C29), U1 output and U2 input (C30), U2 output (C31), and from VCC to ground behind Q10's heatsink (C28). |

@@ -144,9 +144,8 @@ def hardware(tmp):
     m.cyl('z', (px, pz, 0), 4.0, 15.0, BLACK)
     m.cyl('z', (px, pz, -T - 33), 33.0, 12.7, BLACK)
     px, pz = L.WIRED['J7']
-    m.cyl('z', (px, pz, 0), 2.5, 13.5, BLACK)            # Tensility 54-00402: bezel
-    m.cyl('z', (px, pz, -T - 12.1), 12.1, 11.0, BLACK)   # 17.6 mm overall, so 12.1 mm behind a 3 mm panel
-    m.cyl('z', (px, pz, -T - 3.6), 3.6, 15.0, STEEL)     # washer and 13 mm nut
+    m.cyl('z', (px, pz, 0), 2.5, 13.5, BLACK)
+    m.cyl('z', (px, pz, -T - 21), 21.0, 11.0, BLACK)     # Switchcraft 712A: 11 mm dia, 21 mm behind the panel
     px, pz = L.WIRED['H1']
     m.cyl('z', (px, pz, 0), 2.5, 7.5, STEEL)
     m.cyl('z', (px, pz, -T - 13), 13.0, 4.0, STEEL)
@@ -196,7 +195,7 @@ def assembly(tmp, board_rot, board_sign, extra=()):
     b.Add(s)
     for ref, px in L.PX.items():
         circle(px, L.JACK_AXIS - L.POT_AXIS if ref == 'J1' else 0, 11.4 if ref == 'J1' else 7.2)
-    for ref, d in (('SW1', 6.5), ('D2', 6.9), ('SW2', 12.7), ('F1', 12.7), ('J7', 10.9), ('H1', 4.3)):
+    for ref, d in (('SW1', 6.5), ('D2', 6.9), ('SW2', 12.7), ('F1', 12.7), ('J7', 8.0), ('H1', 4.3)):
         circle(L.WIRED[ref][0], L.WIRED[ref][1], d)
     for sx in (-L.SCREW_DX, 0, L.SCREW_DX):
         for sz in (-L.SCREW_DY / 2, L.SCREW_DY / 2):

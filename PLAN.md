@@ -735,7 +735,7 @@ Changes made to match what is stocked:
 | Gain pot RV1 | PTD901-1015K-A504. The leading 1 means 10 % tolerance; same pins as the 20 % parts |
 | All four pots | 15 mm shaft, not 20 mm; the bushing is then 5 mm long, not 7 mm. Check this against the 3 mm panel, washer and nut, and the knobs |
 | C19, 220 uF | No 8 mm part exists in stock at 50 V. Footprint changed to 10 mm, 5 mm pitch; C19 moved one place along its row |
-| J7, DC jack | Back to Tensility 54-00402 (27 December): 48 V 10 A, hole 10.9 mm with one flat (9.8 mm across), nut inside, about 12 mm deep behind the panel. Switchcraft rates the 712A at 24 V, below the 36 V supply. Tensility is not sold by Mouser, so this one part comes from Digi-Key (839-54-00402-ND). The rest of this row is the earlier 712A choice. Tensility 54-00402 is not sold by Mouser. Now Switchcraft 712A: 5.5 x 2.5 mm, 48 V 5 A (the fuse is 3.15 A), 5/16-32 thread. The panel hole is a plain 8.0 mm round hole in place of 10.9 mm with flats (amp_panel.svg). The thread is 5.5 mm long, so 2.5 mm stands proud of the 3 mm panel for the washer and nut |
+| J7, DC jack | Tensility 54-00402 is not sold by Mouser. Now Switchcraft 712A: 5.5 x 2.5 mm, 48 V 5 A (the fuse is 3.15 A), 5/16-32 thread. The panel hole is a plain 8.0 mm round hole in place of 10.9 mm with flats (amp_panel.svg). The thread is 5.5 mm long, so 2.5 mm stands proud of the 3 mm panel for the washer and nut |
 | Q9, BD140 | onsemi BD14016STU is obsolete; ST BD140-16 (same gain group) |
 | J2, J3 | Phoenix 1715022 (MKDS 1,5/2, 5.00 mm), the part the footprint is drawn for |
 | Electrolytics | 10 uF Wurth, 22 uF KEMET, 2200 uF Nichicon UHW (16 x 33.5 mm), 4700 uF Rubycon 50PK (18 x 40 mm, 41.5 mm seated) |

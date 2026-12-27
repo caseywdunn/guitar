@@ -898,10 +898,10 @@ OTHER = {
             'Rubycon', '50PK4700MEFC18X40'),
     'JP1': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: fitted only when '
             'the power amp is not connected', '', ''),
-    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A, M11 x 1.0 thread, fitted from outside '
-           'with the washer and 13 mm nut inside; hole 10.9 mm with one flat, 9.8 mm across; bezel '
-           '13.5 mm dia; about 12 mm deep behind a 3 mm panel. Solder cups: centre pin and sleeve. '
-           'Digi-Key only (839-54-00402-ND)', 'Tensility', '54-00402'),
+    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 5 A, 5/16-32 thread 5.5 mm long, nut on '
+           'the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: '
+           'centre pin, sleeve, sleeve shunt (not used). Distributors list 48 V; Switchcraft\'s own '
+           'page is reported to say 24 V: confirm for the 36 V supply', 'Switchcraft', '712A'),
     'F1': ('', 'Panel fuse holder, Schurter FEF, for a 5 x 20 mm fuse (hole 12.7 mm with 12.0 mm flat). '
            'The fuse is a separate line: Schurter 0001.2509, 3.15 A slow-blow, rated 300 V DC',
            'Schurter', '0031.1081'),

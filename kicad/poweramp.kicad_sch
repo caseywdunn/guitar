@@ -12929,7 +12929,7 @@
 				)
 			)
 		)
-		(property "Spec" "DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A, M11 x 1.0 thread, fitted from outside with the washer and 13 mm nut inside; hole 10.9 mm with one flat, 9.8 mm across; bezel 13.5 mm dia; about 12 mm deep behind a 3 mm panel. Solder cups: centre pin and sleeve. Digi-Key only (839-54-00402-ND)"
+		(property "Spec" "DC jack 5.5 x 2.5 mm, panel mount, 5 A, 5/16-32 thread 5.5 mm long, nut on the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: centre pin, sleeve, sleeve shunt (not used). Distributors list 48 V; Switchcraft's own page is reported to say 24 V: confirm for the 36 V supply"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects
@@ -12938,7 +12938,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Tensility"
+		(property "Manufacturer" "Switchcraft"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects
@@ -12947,7 +12947,7 @@
 				)
 			)
 		)
-		(property "MPN" "54-00402"
+		(property "MPN" "712A"
 			(at 284.48 96.52 0)
 			(hide yes)
 			(effects

@@ -215,7 +215,7 @@ WIRED = {
     'SW2': (44.0, 25.0),      # power switch, 3 mm higher than the rest so its body clears C19 (17.5 mm tall at most)
     'D2': (64.0, 22.0),       # power light; its pads J11 are at panel x 109 to 114
     'F1': (88.0, 22.0),       # fuse holder
-    'J7': (116.0, 22.0),      # DC input
+    'J7': (112.0, 22.0),      # DC input: its 21 mm body passes C26 (board x up to 20), 4.5 mm clear
     'H1': (138.0, 22.0),      # earth stud
 }
 # The wired parts sit 22 mm above the knob line, so their bodies clear the
