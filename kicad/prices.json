@@ -2187,6 +2187,105 @@
    "Stock": "5052"
   }
  },
+ "BD139-16": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.56
+    ],
+    [
+     50,
+     0.7324
+    ],
+    [
+     100,
+     0.6511
+    ],
+    [
+     500,
+     0.50834
+    ],
+    [
+     1000,
+     0.46238
+    ],
+    [
+     2000,
+     0.42371
+    ],
+    [
+     5000,
+     0.38187
+    ],
+    [
+     10000,
+     0.35601
+    ]
+   ],
+   "Datasheet": "https://www.st.com/resource/en/datasheet/bd139.pdf",
+   "Description": "TRANS NPN 80V 1.5A SOT-32-3",
+   "DigiKey": "497-12750-5-ND",
+   "Lead": "20 weeks",
+   "MPN": "BD139-16",
+   "Manufacturer": "STMicroelectronics",
+   "Price1": "$1.56",
+   "Price10": "$1.56",
+   "Status": "Active",
+   "Stock": "6679"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.09
+    ],
+    [
+     10,
+     0.675
+    ],
+    [
+     100,
+     0.533
+    ],
+    [
+     500,
+     0.34
+    ],
+    [
+     1000,
+     0.251
+    ],
+    [
+     2000,
+     0.222
+    ],
+    [
+     4000,
+     0.192
+    ],
+    [
+     10000,
+     0.168
+    ],
+    [
+     24000,
+     0.133
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Bipolar Transistors - BJT NPN Silicon Trnsistr",
+   "Lead": "140 Days",
+   "MPN": "BD139-16",
+   "Manufacturer": "STMicroelectronics",
+   "Mouser": "511-BD139-16",
+   "Price1": "$1.09",
+   "Price10": "$0.675",
+   "Status": "",
+   "Stock": "11844"
+  }
+ },
  "BD13916STU": {
   "digikey": {
    "Breaks": [

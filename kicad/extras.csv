@@ -10,3 +10,4 @@
 "hardware","boards, ribs, heatsinks","12","Nut M3","steel hex, 5.5 mm across flats, 2.4 mm thick; fits the 5.6 x 2.6 mm rib pockets","Keystone","4708","",""
 "hardware","J9,JP1,JP2,JP3,JP4,JP5,JP7,JP8,JP9,JP10,JP11","11","Jumper shunt","Shunt for 2.54 mm pin headers, 2 way, rated 3 A: closes the insert points, the test input, the test load, the sag link and the feedback link. JP6 takes the shunt moved from JP5","Wurth","60900213421","","100"
 "hardware","F1","1","Fuse 3.15 A T","5 x 20 mm, time-lag, ceramic, 250 V AC / 300 V DC, breaks 1500 A; fits the F1 holder. Buy spares","Schurter","0001.2509","","4"
+"hardware","Q7","2","BD139-16 spare","NPN 80 V 1.5 A, TO-126 (SOT-32), leads 15.3 to 16 mm. Spare for Q7 only: Q7 bolts to the heatsink 18 mm above the board and needs about 13 mm of lead; use this if the onsemi BD13916STU arrives with short leads. ST numbers the pins 1 = B, 2 = C, 3 = E, the reverse of the board: go by E-C-B","STMicroelectronics","BD139-16","",""

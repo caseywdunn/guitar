@@ -903,8 +903,10 @@ OTHER = {
             'the power amp is not connected', '', ''),
     'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 5 A, 5/16-32 thread 5.5 mm long, nut on '
            'the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: '
-           'centre pin, sleeve, sleeve shunt (not used). Distributors list 48 V; Switchcraft\'s own '
-           'page is reported to say 24 V: confirm for the 36 V supply', 'Switchcraft', '712A'),
+           'centre pin, sleeve, sleeve shunt (not used). Switchcraft\'s catalogue rates '
+           'the contacts 5 A at 12 V DC resistive (distributors list 48 V); no panel jack Mouser sells '
+           'is rated for 36 V, so plug in before switching the supply on. Only about 2.5 mm of thread '
+           'is left on a 3 mm panel: fit the nut without the washer if needed', 'Switchcraft', '712A'),
     'F1': ('', 'Panel fuse holder, Schurter FEF, for a 5 x 20 mm fuse (hole 12.7 mm with 12.0 mm flat). '
            'The fuse is a separate line: Schurter 0001.2509, 3.15 A slow-blow, rated 300 V DC',
            'Schurter', '0031.1081'),

@@ -69,5 +69,6 @@ LEDCR-174,1,2,2,1702,$0.89,$1.78,,144-LEDCR-174,3428,$0.89,$1.78,Active,RPC1751-
 4708,12,24,30,8733,$0.0720,$2.16,,534-4708,not found,,,,,Screws & Fasteners STEEL HEX NUT
 60900213421,11,22,100,332177,$0.26,$26.30,,710-60900213421,92411,$0.25,$24.99,Active,732-2678-ND,Headers & Wire Housings WR-PHD 2.54mm Jumper with Test Point
 0001.2509,1,2,4,11796,$0.86,$3.44,,693-0001.2509,13711,$1.03,$4.12,Active,486-1773-ND,"Cartridge Fuses SPT 5x20 Fuse, Footprint/size: 5x20.mm, Rated current: 3.15A, Mounting:cartridge, Fuse characteristic: time lag, Version: 00"
+BD139-16,2,4,4,11844,$1.09,$4.36,,511-BD139-16,6679,$1.56,$6.24,Active,497-12750-5-ND,Bipolar Transistors - BJT NPN Silicon Trnsistr
 61304011121,1,2,2,31649,$1.53,$3.06,,710-61304011121,25197,$1.46,$2.92,Active,732-5334-ND,Headers & Wire Housings WR-PHD 2.54mm Hdr 40 P Single Str Gold
-TOTAL,182,364,976,,,$277.69,,,,,$268.22,,,"lines with no price: Mouser 0, Digi-Key 4; without rounding up: Mouser $229.25, Digi-Key $217.66"
+TOTAL,184,368,980,,,$282.05,,,,,$274.46,,,"lines with no price: Mouser 0, Digi-Key 4; without rounding up: Mouser $233.61, Digi-Key $223.90"
