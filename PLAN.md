@@ -1295,8 +1295,11 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   +36V (before the sag resistor) and one of VCC (after it). Side area: one
   column of GND and one of VCC. Preamp area (16 x 8, 128 holes, behind stage 2): two columns of GND, one of +12V and one of +24V. The router connects them like any other pad.
 - J2 and J3 stay together at the back edge.
-- The heatsinks and their hardware are not in `kicad/bom.csv`: 2 heatsinks,
-  3 insulating pads, 2 bushes, 2 M3 x 12 screws with nuts.
+- Parts that are not in the schematics (heatsinks, insulating pads, bushes,
+  screws, nuts, knobs, sockets, LED clip, jumper shunts) are kept by hand in
+  `kicad/extras.csv` and merged into `kicad/bom.csv` by `bom.py`. Its
+  "Order at least" column sets a floor on the order quantity: 100 for the
+  shunts (11 fitted per amp).
 
 ### Name and board markings
 

@@ -1362,6 +1362,73 @@
    "Stock": "8504"
   }
  },
+ "60900213421": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.3
+    ],
+    [
+     10,
+     0.295
+    ],
+    [
+     50,
+     0.2718
+    ],
+    [
+     100,
+     0.2499
+    ],
+    [
+     500,
+     0.22706
+    ]
+   ],
+   "Datasheet": "https://www.we-online.com/catalog/datasheet/60900213421.pdf",
+   "Description": "JUMPER W/TEST PNT 1X2PINS 2.54MM",
+   "DigiKey": "732-2678-ND",
+   "Lead": "14 weeks",
+   "MPN": "60900213421",
+   "Manufacturer": "W\u00fcrth Elektronik",
+   "Price1": "$0.30",
+   "Price10": "$0.29",
+   "Status": "Active",
+   "Stock": "92411"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.31
+    ],
+    [
+     50,
+     0.286
+    ],
+    [
+     100,
+     0.263
+    ],
+    [
+     500,
+     0.239
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Headers & Wire Housings WR-PHD 2.54mm Jumper with Test Point",
+   "Lead": "98 Days",
+   "MPN": "60900213421",
+   "Manufacturer": "Wurth Elektronik",
+   "Mouser": "710-60900213421",
+   "Price1": "$0.31",
+   "Price10": "$0.31",
+   "Status": "",
+   "Stock": "332177"
+  }
+ },
  "61304011121": {
   "digikey": {
    "Breaks": [

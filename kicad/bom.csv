@@ -135,3 +135,4 @@
 "hardware","D2","1","LED clip and ring","for a 5 mm LED; panel hole 6.8 to 7.0 mm, panel 0.8 to 3.2 mm thick","Essentra","LEDCR-174",""
 "hardware","boards and ribs","10","Screw M3 x 10","nylon, pan head, Phillips; boards to ribs and ribs to panel. The rib slots are 9 mm deep, so no longer than 10 mm","Essentra","50M030050P010",""
 "hardware","boards, ribs, heatsinks","12","Nut M3","steel hex, 5.5 mm across flats, 2.4 mm thick; fits the 5.6 x 2.6 mm rib pockets","Keystone","4708",""
+"hardware","J9,JP1,JP2,JP3,JP4,JP5,JP7,JP8,JP9,JP10,JP11","11","Jumper shunt","Shunt for 2.54 mm pin headers, 2 way, rated 3 A: closes the insert points, the test input, the test load, the sag link and the feedback link. JP6 takes the shunt moved from JP5","Wurth","60900213421",""

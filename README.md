@@ -36,6 +36,9 @@ The amplifier is designed and simulated; it has not been built yet.
 | Netlist | [preamp.cir](sim/preamp/preamp.cir) | [poweramp.cir](sim/poweramp/poweramp.cir), [with sag](sim/poweramp/poweramp_sag.cir) |
 
 Bill of materials for both boards: [kicad/bom.csv](kicad/bom.csv).
+Parts that are not in the schematics (heatsinks, knobs, insulators, screws, jumper shunts) are kept by hand in
+[kicad/extras.csv](kicad/extras.csv) and merged into it; prices and order quantities are in
+[kicad/sourcing.csv](kicad/sourcing.csv).
 
 ### Mechanical
 

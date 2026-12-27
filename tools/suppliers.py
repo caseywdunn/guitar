@@ -244,6 +244,13 @@ def main(argv):
             build[m] = build.get(m, 0) + -(-n * AMPS // 40)
             print('%s: %d pins to cut per amp, %d strip(s) of 40 for %d amps' % (m, n, -(-n * AMPS // 40), AMPS))
 
+        floor = {}                            # kicad/extras.csv can ask for more: "Order at least"
+        xp = os.path.join(os.path.dirname(BOM), 'extras.csv')
+        if os.path.exists(xp):
+            for x in csv.DictReader(open(xp, newline='')):
+                if x.get('Order at least', '').strip():
+                    floor[x['MPN']] = int(x['Order at least'])
+
         def order_qty(r, q):                  # round inexpensive parts up, for the price break and for spares
             u1 = unit_at(r, 1) if r else None
             if u1 is None or u1 >= CHEAP:
@@ -290,7 +297,7 @@ def main(argv):
         for m, q in need.items():
             mo, dk = cached(m)
             per, b = q, build[m]
-            q = order_qty(mo or dk, b)
+            q = max(order_qty(mo or dk, b), floor.get(m, 0))
             mu, mt = cost('Mouser', mo, q, b)
             du, dt = cost('DigiKey', dk, q, b)
             out.append({'MPN': m, 'Qty per amp': per, cols[2]: b, 'Order qty': q,
