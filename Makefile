@@ -1,7 +1,8 @@
 # Discrete 15: rebuild what is out of date, and collect the files to send out.
 #
 #   make            everything below that is out of date: schematics, boards, cut files,
-#                   parts lists, the pictures in kicad/render and the wiring diagram
+#                   parts lists, the pictures in kicad/render, the wiring diagram and the
+#                   simulation figures in plots/ (those need the `spice` conda environment)
 #   make order      the same, then copy the files to send out into order/
 #   make stale      list what is out of date, without building anything
 #   make check      netlists against the simulation, silkscreen collisions,
@@ -17,6 +18,10 @@ SCH  := kicad/preamp.kicad_sch kicad/poweramp.kicad_sch
 FAB  := kicad/fab/preamp.zip kicad/fab/poweramp.zip
 CUT  := amp_panel.svg brackets.svg test_stand.svg attenuator.svg
 BUY  := kicad/bom.csv kicad/sourcing.csv kicad/mouser_order.csv
+SPICE := conda run -n spice
+PLOT := $(addprefix plots/preamp/,harmonics_vs_gain.png overdrive_waveforms.png stage2_bass_shelf.png tone_controls.png touch_response.png) \
+        $(addprefix plots/poweramp/,clipping.png response_and_damping.png sag.png thd_vs_power.png) \
+        plots/attenuator/attenuation.png $(addprefix data/,$(addsuffix /sim_summary.json,preamp poweramp attenuator))
 REN  := kicad/render
 RENDER   := --quality basic --background opaque
 PIC_ASM  := $(addprefix $(REN)/,assembly_front.png assembly_rear.png test_stand_3d.png test_stand_panel_rear.png test_stand_panel_front.png)
@@ -26,7 +31,7 @@ PIC  := $(foreach b,preamp poweramp,$(REN)/$(b)_top.png $(REN)/$(b)_bottom.png $
         $(REN)/preamp_3d_bottom.png $(PIC_ASM) $(PIC_CAB) $(PIC_FLAT)
 
 .PHONY: all order stale check prices
-all: $(SCH) $(FAB) $(CUT) $(BUY) $(PIC) docs/wiring.svg
+all: $(SCH) $(FAB) $(CUT) $(BUY) $(PIC) docs/wiring.svg $(PLOT)
 
 # schematics
 $(SCH) &: $(GEN)/build.py $(GEN)/schgen.py $(GEN)/sexpr.py
@@ -80,6 +85,11 @@ $(REN)/test_stand.png: WIDTH := 2107
 $(REN)/attenuator.png: WIDTH := 1637
 $(PIC_FLAT): $(REN)/%.png: %.svg
 	inkscape --pipe --export-type=png --export-width=$(WIDTH) --export-background=white -o - < $< > $@
+
+# simulation figures and the numbers the docs quote (needs ngspice, numpy and matplotlib:
+# the `spice` conda environment). plots/tillman holds bench measurements and has no rule.
+$(PLOT) &: tools/sim_figures.py $(wildcard sim/*.lib sim/preamp/*.cir sim/poweramp/*.cir sim/attenuator/*.cir)
+	$(SPICE) python tools/sim_figures.py
 
 # wiring diagram
 docs/wiring.svg: $(GEN)/wiring.py $(GEN)/layout.py
