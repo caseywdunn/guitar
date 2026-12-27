@@ -1244,8 +1244,9 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   printed beside it, so it can be read for probing on a built board.
   Electrolytics' values, and transistors' and regulators' part numbers,
   are printed in small text against the reference where there is room
-  (`silk.attach_numbers`); there is none for U1 (78L24) on the preamp or
-  C24 on the power amp. D1's part number is inside its outline. All values
+  (`silk.attach_numbers`); failing that the reference moves up to 6 mm
+  to take the number with it (U1 on the preamp). There is no room for
+  C24's value on the power amp. D1's part number is inside its outline. All values
   remain on the bottom and the legend.
   Rows of parts are 2.3 mm apart to leave a line for references, which is
   why the boards grew to 150 x 92 and 125 x 126 mm. A ground pad that

@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
 T = pcbnew.ToMM
 GAP = 0.12                     # least space between a label and anything else, mm
+PAIR_REACH = 6.0               # a reference moves at most this far to take its part number with it
 REACH = 9.0                    # a label moves at most this far; one under a heatsink goes to its edge
 SIDES = {pcbnew.F_SilkS: 'top', pcbnew.B_SilkS: 'bottom'}
 
@@ -247,8 +248,32 @@ def attach_numbers(side):
                 side.labels.append(lab)
                 break
         else:
-            v.SetVisible(False)
-            without.append(ref)
+            # No room against the reference where it stands: move the reference and the
+            # number together, side by side, to the nearest spot that takes both.
+            rl = mine[0]
+            rw, rh = rb[2] - rb[0], rb[3] - rb[1]
+            spot, rad = None, 0.3
+            while spot is None and rad <= PAIR_REACH:
+                n = max(8, int(rad * 10))
+                for k in range(n):
+                    a = 2 * math.pi * k / n
+                    x0, yc = rb[0] + rad * math.sin(a), cy - rad * math.cos(a)
+                    nr = (x0, yc - rh / 2, x0 + rw, yc + rh / 2)
+                    nv = (x0 + rw + g, yc - h / 2, x0 + rw + g + w, yc + h / 2)
+                    if not side.trouble(rl, nr) and not side.trouble(lab, nv):
+                        spot = (x0 - rb[0], yc - cy, (nv[0] + nv[2]) / 2, yc)
+                        break
+                rad += 0.3
+            if spot:
+                q = r.GetPosition()
+                r.SetPosition(pcbnew.VECTOR2I(q.x + pcbnew.FromMM(spot[0]), q.y + pcbnew.FromMM(spot[1])))
+                rl.box = rl.start = rl.measure()
+                v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(spot[2]), pcbnew.FromMM(spot[3])))
+                lab.box = lab.start = lab.measure()
+                side.labels.append(lab)
+            else:
+                v.SetVisible(False)
+                without.append(ref)
     return without
 
 
