@@ -58,7 +58,9 @@ EDGE = 0.8                     # copper to board edge
 WIDTH = {'sig': 0.5, 'pwr': 1.2}   # 1.2 mm of 1 oz copper carries the 2 A peaks with little heating
 VIA_D, VIA_DRILL = 1.2, 0.6
 HOLE_GAP = 0.5                 # least wall between a via's hole and any other hole
-POWER = {'VCC', '+36V', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
+POWER = layout.POWER
+NEAR, NEAR_COST = 1.3, float(os.environ.get('NEAR', 3))   # a track this close (mm) to a ground pad costs this much a step:
+                                                          # close tracks cut the pad's spokes to the ground copper
 ACCESS = 6.0                   # patch holes stay this far from connectors, jumpers and trimmers
 SCREW_R = 3.4                  # keep copper traces clear of the M3 screw heads
 TOP_COST, VIA_COST = float(os.environ.get('TOP', 2.5)), float(os.environ.get('VIA', 40))   # in grid steps
@@ -77,6 +79,7 @@ class Grid:
             for a in self.occ[c]:
                 a[:n, :] = a[-n:, :] = a[:, :n] = a[:, -n:] = -1
         self.holes = np.zeros((self.ny, self.nx), bool)     # too near a drilled hole for a via
+        self.near = np.zeros((self.ny, self.nx), np.uint8)  # beside a ground pad: allowed, at a cost
 
     def _mark(self, a, ys, xs, mask, nid):
         sub = a[ys, xs]
@@ -122,6 +125,7 @@ class Grid:
         g.nx, g.ny = self.nx, self.ny
         g.occ = {c: [a.copy() for a in self.occ[c]] for c in self.occ}
         g.holes = self.holes.copy()
+        g.near = self.near                 # never changes after the pads are marked
         return g
 
 
@@ -139,6 +143,7 @@ def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1), over=None):
     via = (((grid.occ['pwr'][B] == 0) | (grid.occ['pwr'][B] == nid)) &
            ((grid.occ['pwr'][F] == 0) | (grid.occ['pwr'][F] == nid)) & ~grid.holes).tobytes()
     pen = [((a != 0) & (a != nid)).tobytes() for a in over.occ[cls]] if over else None
+    near = grid.near.tobytes()
     tj, ti = target
     size = nx * ny
     best = {}
@@ -180,6 +185,8 @@ def astar(grid, nid, cls, sources, target, allow_top, tl=(0, 1), over=None):
                 continue
             k2 = l * size + p
             g2 = g + c * mult
+            if near[p]:
+                g2 += NEAR_COST
             if penl and penl[p]:
                 g2 += RIP_COST
             if g2 < best.get(k2, 1e18):
@@ -359,6 +366,7 @@ def solve(name, grid, nets, on, centre):
         for a in grid.occ[c]:
             h.update(a.tobytes())
     h.update(grid.holes.tobytes())
+    h.update(grid.near.tobytes() + repr(NEAR_COST).encode())
     sig = {n: (nets[n][1], tuple((c, on[(n, c)], centre[(n, c)]) for c in nets[n][2])) for n in nets}
     h.update(repr((sorted(nets.items()), sorted(sig.items()))).encode())
     fp = h.hexdigest()
@@ -551,6 +559,9 @@ def main(name):
                 continue
             nid = ids.setdefault(n, len(ids) + 1)
             bb = pad.GetBoundingBox()
+            if n == 'GND' and not ref.startswith('PATCH'):
+                grid.near[max(0, int((to_mm(bb.GetTop()) - OY - NEAR) / G)):int((to_mm(bb.GetBottom()) - OY + NEAR) / G) + 2,
+                          max(0, int((to_mm(bb.GetLeft()) - OX - NEAR) / G)):int((to_mm(bb.GetRight()) - OX + NEAR) / G) + 2] = 1
             grid.rect(layers, to_mm(bb.GetLeft()) - OX, to_mm(bb.GetTop()) - OY,
                       to_mm(bb.GetRight()) - OX, to_mm(bb.GetBottom()) - OY, nid)
             cell = (int(round(y / G)), int(round(x / G)))

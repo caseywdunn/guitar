@@ -121,6 +121,9 @@ HS_WEB, HS_PAD = 0.785, 0.2                    # half web thickness (1.57 mm web
 TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
 
+# nets that carry the output stage and supply currents: wide tracks, and solid ground joins on their parts
+POWER = {'VCC', '+36V', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
+
 POWERAMP = {
     'name': 'poweramp',
     'title': 'DISCRETE 15 POWER AMP',

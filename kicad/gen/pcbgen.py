@@ -25,7 +25,7 @@ import tempfile
 import pcbnew
 import sexpr
 from sexpr import find
-from layout import PREAMP, POWERAMP
+from layout import PREAMP, POWERAMP, POWER
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
@@ -570,6 +570,18 @@ def build(spec):
         board.Add(head)
 
     terminal_labels(board, spec)
+
+    # Ground pads of parts on the heavy-current nets (output transistor, reservoir
+    # capacitors, power terminals) join the ground copper solidly: a spoke or two
+    # is thin for 2 A peaks. They take more heat to solder than the others.
+    solid_ground = []
+    for f in board.GetFootprints():
+        if any(p.GetNetname() in POWER for p in f.Pads()):
+            for p in f.Pads():
+                if p.GetNetname() == 'GND':
+                    p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+                    solid_ground.append('%s.%s' % (f.GetReference(), p.GetNumber()))
+    print('solid ground joins:', ' '.join(sorted(solid_ground)) or 'none')
 
     # ground zones on both layers, with thermal spokes so ground pads solder
     # and desolder easily. Traces go on the bottom, so the top stays whole.

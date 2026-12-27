@@ -1229,6 +1229,14 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   the board grew to 123 mm). The board's front edge reaches 14 mm under the
   magnet, 77 mm below it. The preamp, 87 mm deep, stops 22 mm short of the
   magnet's back. From the cabinet model, not measured.
+- **Ground joins (26 December 2026).** Ground pads join the ground copper
+  through four spokes. Tracks run close to a ground pad used to cut spokes
+  away (eight pads were left with one spoke on a layer), so the router now
+  charges for running within 1.3 mm of a ground pad, and none are cut. The
+  ground pads of parts on the heavy-current nets (Q11, C26, D1, R38, the
+  power terminal J3 and the power link pads J8 and J5, and the preamp's
+  auxiliary power header J10) join the copper solidly instead; they take
+  more heat to solder.
 - **Stage boxes and signal arrows (26 December 2026).** On both boards each
   part of the circuit sits in its own box on the top silkscreen, with its
   name, and arrows between the boxes show the signal path. Preamp: STAGE 1,
