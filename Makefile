@@ -3,7 +3,8 @@
 #   make            everything below that is out of date
 #   make order      the same, then copy the files to send out into order/
 #   make stale      list what is out of date, without building anything
-#   make check      netlists against the simulation, silkscreen collisions
+#   make check      netlists against the simulation, silkscreen collisions,
+#                   and Q5's reverse voltage with the preamp overdriven (needs ngspice)
 #   make prices     look every price up again (needs the supplier keys)
 #
 # After a fresh clone, file times say nothing about what is newer, so the
@@ -52,6 +53,7 @@ prices:
 check: all
 	cd $(GEN) && $(PY) check.py
 	cd $(GEN) && $(PY) silk.py preamp && $(PY) silk.py poweramp
+	$(PY) tools/check_overdrive.py
 
 stale:
 	@$(MAKE) -n all | grep -v "^make" || echo "nothing is out of date"

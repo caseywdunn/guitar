@@ -36,6 +36,8 @@ def sim_nets(path):
             terms = [(f[0], n) for n in f[1:3]]
         elif kind in ROLES:
             terms = [(f[0] + '.' + r, n) for r, n in zip(ROLES[kind], f[1:4])]
+        elif kind == 'D':
+            terms = [(f[0] + '.' + r, n) for r, n in zip('AK', f[1:3])]
         else:
             continue
         for t, n in terms:
@@ -79,6 +81,8 @@ def terminals(ref, pin, func, simref):
             return {'1': [names[0]], '2': names, '3': [names[1]]}[pin]
         return names
     if ref.startswith('Q'):
+        return [names[0] + '.' + func.split('_')[0]]
+    if ref.startswith('D'):
         return [names[0] + '.' + func.split('_')[0]]
     return names
 

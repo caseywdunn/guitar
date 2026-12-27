@@ -96,7 +96,7 @@ PREAMP = {
         # follower, behind the tone stack
         (49, 50.3, 22, ['C8', 'R10', 'R11', 'R12', 'C9', 'Q3', 'TP6', 'R13'], 'FOLLOWER'),
         # supply regulators
-        (10.5, 46.0, 30.5, ['TP9', 'U1', 'C14', 'TP10', 'U2', 'C15', 'C13', 'C16', 'TP11', 'R19', 'R20', 'J10'], 'SUPPLY'),
+        (10.5, 46.0, 30.5, ['TP9', ('C29', 90), 'U1', ('C30', 90), 'C14', 'TP10', 'U2', ('C31', 90), 'C15', 'C13', 'C16', 'TP11', 'R19', 'R20', 'J10'], 'SUPPLY'),
     ],
     # signal path on the top silkscreen: (from, to, then the line each leg runs along). The
     # ends land on the box edges. Each insert point stands in the gap beside its arrow.
@@ -122,7 +122,7 @@ TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the w
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
 
 # nets that carry the output stage and supply currents: wide tracks, and solid ground joins on their parts
-POWER = {'VCC', '+36V', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
+POWER = {'VCC', '+36V', '/DC_IN', '/MID', '/SPK', '/SPK_RTN', '/Q10_E', '/Q11_E'}
 
 POWERAMP = {
     'name': 'poweramp',
@@ -165,6 +165,8 @@ POWERAMP = {
         ('TP22', 14.5, 58.3, 0),      # speaker test point, behind the output capacitor
         ('R25', 30.2, 37.0, 0),        # Q5 collector load, beside Q6
         ('TP31', 36.2, 23.3, 0),     # Q6 base, just behind Q6
+        ('D3', 84.9, 22.5, 0),       # Q5 clamp, just behind Q5: cathode at the emitter end
+        ('C28', 97.5, 113.8, 0),     # supply bypass, just behind Q10's heatsink
     ],
     'groups': [
         # power entry
@@ -182,7 +184,7 @@ POWERAMP = {
         ('SUPPLY', ['D1', 'TP23', 'TP24', 'TP26', 'R39', 'J11', 'C26']),
         ('VOLTAGE AMP', ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6', 'Q6', 'C20', 'Q9',
                                         'TP18', 'R30', 'TP31', 'R25']),
-        ('INPUT AND FEEDBACK', ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
+        ('INPUT AND FEEDBACK', ['R33', 'R24', 'D3', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
                                 'TP15', 'TP25', 'JP11', 'J18', 'JP5', 'JP6']),
         ('SPEAKER OUTPUT', ['C24', 'R38', 'R34', 'C23', 'TP22']),
         ('EMITTER RESISTORS', ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
@@ -210,14 +212,15 @@ WIRED = {
     # Power parts, left to right: switch, light, fuse, then the DC input beside the earth stud.
     # The supply wire runs one way, jack to fuse to switch; the switch's wires run back to J3
     # at the board's back edge.
-    'SW2': (44.0, 22.0),      # power switch
+    'SW2': (44.0, 25.0),      # power switch, 3 mm higher than the rest so its body clears C19 (17.5 mm tall at most)
     'D2': (64.0, 22.0),       # power light; its pads J11 are at panel x 109 to 114
     'F1': (88.0, 22.0),       # fuse holder
     'J7': (116.0, 22.0),      # DC input
     'H1': (138.0, 22.0),      # earth stud
 }
 # The wired parts sit 22 mm above the knob line, so their bodies clear the
-# parts on the boards below them (lowest point about 17 mm above the board).
+# parts on the boards below them (lowest point about 17 mm above the board);
+# the power switch, the deepest of them, sits at 25 mm.
 
 # ---- board supports: laser-cut ribs under the boards ----------------------
 # Each rib is a 3 mm plate standing on edge under a board, at right angles to

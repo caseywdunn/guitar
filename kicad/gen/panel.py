@@ -16,6 +16,7 @@ OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'amp_p
 MARGIN = 5.0
 CX = MARGIN + (L.PANEL_W + KERF) / 2
 CY = MARGIN + (L.PANEL_H + KERF) / 2
+TAB_W, TAB_H, TAB_Z = 3.0, 1.8, 6.0      # pot locating tab slot: width, height, distance below the shaft
 el = []
 
 
@@ -74,6 +75,13 @@ for ref, px in L.PX.items():
         hole(px, L.JACK_AXIS - L.POT_AXIS, 11.4)
     else:
         hole(px, 0, 7.2)
+        # The Bourns PTD901 has a locating tab 2.0 mm wide and 0.8 mm thick that stands
+        # 0.8 +/- 0.2 mm proud of its mounting face, 6.0 mm below the shaft axis (toward the
+        # board). The drawing does not say whether 6.0 is to the tab's centre or an edge, so
+        # the slot covers both: 3.0 x 1.8 mm. It lets the pot sit flush, which the board's
+        # 5 mm pin setback assumes, and it is hidden by the 18.5 mm knob.
+        el.append('<rect x="%.3f" y="%.3f" width="%.3f" height="%.3f"/>' % (
+            X(px - TAB_W / 2) + KERF / 2, Y(-TAB_Z + TAB_H / 2) + KERF / 2, TAB_W - KERF, TAB_H - KERF))
     text(px, 15, L.LEGEND[ref])
 
 # the amp's name, upper left, inside the cabinet opening
@@ -89,13 +97,13 @@ hole(px, pz, 6.9)
 text(px, pz - 16, 'ON')
 px, pz = L.WIRED['SW2']
 hole(px, pz, 12.7)
-text(px, pz - 16, 'POWER')
+text(px, 6, 'POWER')                # on the same line as the other legends; the switch sits 3 mm higher
 px, pz = L.WIRED['F1']
 d_hole(px, pz, 12.7, 12.0, 1)
 text(px, pz - 16, 'FUSE')
 text(px, pz - 21, 'T 3.15 A')
 px, pz = L.WIRED['J7']
-hole(px, pz, 8.0)                   # Switchcraft 712A, 5/16-32 thread
+d_hole(px, pz, 10.9, 9.8, 1)        # Tensility 54-00402, M11 thread with one flat
 text(px, pz - 16, '36 V DC')
 text(px, pz - 21, 'CENTRE +')
 px, pz = L.WIRED['H1']

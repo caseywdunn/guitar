@@ -529,7 +529,7 @@ def main(name):
     court, access = [], [(lx - 33, ly - 2, lx + 33, ly + 2)]
     # the panel switches, jacks, fuse and light hang over the front of the board
     px0 = {'preamp': layout.PRE_PX0, 'poweramp': layout.PA_PX0}[name]
-    behind = {'SW1': (7, 14), 'SW2': (8, 24), 'F1': (8, 37), 'J7': (7, 19), 'D2': (4, 16), 'H1': (4, 17)}
+    behind = {'SW1': (7, 14), 'SW2': (8, 24), 'F1': (8, 37), 'J7': (8, 15), 'D2': (4, 16), 'H1': (4, 17)}
     for ref, (px, pz) in layout.WIRED.items():          # half width, depth behind the panel
         hw, dep = behind[ref]
         access.append((px0 - px - hw, 0, px0 - px + hw, dep))

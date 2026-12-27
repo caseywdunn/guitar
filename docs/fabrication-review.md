@@ -141,3 +141,23 @@ I checked [the Mouser upload](../kicad/mouser_order.csv) against [the BOM](../ki
 6. Test the preamp separately with JP1 fitted, J10 unloaded and master down. Verify the regulators, filtered rail and drain trims. Power down, discharge, remove JP1 and connect J4–J6 and J5–J8. Scope startup and shutdown, hum, low-level square-wave response, clipping and recovery in both supply modes. Verify Q5 reverse voltage on the revised circuit, speaker power limit and temperatures in the actual enclosure before connecting the speaker.
 
 This review covers the saved design, selected component drawings, supplier listings, fabrication data and numerical models. Physical fit, actual adapter behavior, acoustic performance, parasitic oscillation, fault clearing and thermal stability still require a first article. No boards, order files or cut files were changed.
+
+## Changes made after this review (27 December 2026)
+
+The findings above describe commit `7eeeb66`. These changes were then made in the generator, and the boards, panel, parts lists and renders rebuilt. Both boards route completely; the preamp has no rule errors and the power amp only the twelve heatsink courtyard errors described above.
+
+| Finding | Change |
+|---|---|
+| Q5 reverse base-emitter voltage | D3, a 1N4148 from base to emitter beside Q5, on the board and in both power amp decks. [The check](../tools/check_overdrive.py) now gives 0.59 V with it and 7.56 V without, fails above 5 V, and runs in `make check`. |
+| D1 relied on the adapter blowing F1 | D1 is now a series SB560 Schottky after J3, in the same footprint. It costs about 0.5 V of supply. |
+| F1 had no fuse and no DC rating | Four Schurter 0001.2509 cartridges (300 V DC) are on the order. The holder still has no published DC rating. |
+| J7 rated 24 V by its maker | Tensility 54-00402: hole 10.9 mm with one flat. It is about 12 mm deep behind the panel, so it no longer reaches C26. Digi-Key only. |
+| Lead sizes against holes | TO-126 holes 1.2 mm, TO-220 1.3 mm, test loops 1.05 mm, pot pins 1.1 mm. |
+| J10 12 V pin after R20 | The pin now comes from U2's output, ahead of R20, and the note says 10 mA. |
+| Decoupling | 100 nF film at U1 input (C29), U1 output and U2 input (C30), U2 output (C31), and from VCC to ground behind Q10's heatsink (C28). |
+| Pot locating tab | A 3.0 x 1.8 mm slot under each pot hole. The pots are fitted without their washers. |
+| SW2 over C19 | SW2 is 3 mm higher on the panel. |
+| Shoulder washer sized for #4 | Aavid 7721-9PPSG, the one in the series listed for M3. Its 3.56 mm shoulder is close to the tab hole, so the dry fit still applies. |
+| Stale text | OSH Park cost, the D1 notes and the J10 note are corrected in [PLAN.md](../PLAN.md), [design.md](design.md) and [wiring.svg](wiring.svg). C27 carries the not-fitted flag. |
+
+Not changed: output short-circuit protection, power-on muting, a speaker power limit, base stoppers, the C20 socket, the heatsink fit checks and the rest of the dry-fit list. The speaker stays at 15 W in the documents because the owned driver is the older 15 W version.

@@ -118,5 +118,5 @@
 <text x="20" y="710" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Neither speaker wire is ground: the return passes through R38 on the board. Do not ground it anywhere else.</text>
 <text x="20" y="730" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">The panel is not metal, so the boards are grounded only through the wires shown.</text>
 <text x="20" y="750" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">Run each pair of wires together. J4-J6 carries low-level signal: keep it short and away from the speaker wires.</text>
-<text x="20" y="770" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">F1 is in the positive lead before SW2. D1 on the power amp board blows F1 if the supply is reversed.</text>
+<text x="20" y="770" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="normal">F1 is in the positive lead before SW2. D1 on the power amp board, in series after J3, blocks a reversed supply.</text>
 </svg>

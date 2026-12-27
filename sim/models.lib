@@ -18,6 +18,9 @@
 + Vjc=.75 Fc=.5 Cje=8.063p Mje=.3677 Vje=.75 Tr=33.42n Tf=179.3p Itf=.4
 + Vtf=4 Xtf=6 Rb=10)
 
+* Small-signal diode (Q5's reverse base-emitter clamp in the power amp)
+.model D1N4148 D(Is=4.35n N=1.906 Rs=0.65 Cjo=4p M=0.333 Vj=0.75 Tt=5n Bv=110 Ibv=0.1u)
+
 * Power and driver transistors: generic models built from datasheet-typical
 * figures (gain, fT, capacitances, saturation), not vendor models. Good for
 * bias, gain, clipping level and stability margins; distortion figures from

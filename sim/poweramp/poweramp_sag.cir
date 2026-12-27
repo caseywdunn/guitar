@@ -26,6 +26,7 @@ Rb2 b1 0 100k
 * Q1 input transistor
 Q1 c1 b1 e1 Q2N3906
 Rc1 c1 0 1.2k
+Dbe b1 e1 D1N4148
 * feedback: gain = 1 + 4.7k/220
 Rfb mid e1 4.7k
 Rg e1 gx 220

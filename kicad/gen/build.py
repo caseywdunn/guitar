@@ -18,6 +18,7 @@ REV = 'A'
 R, C, CP = 'Device:R', 'Device:C', 'Device:C_Polarized'
 POT, TRIM = 'Device:R_Potentiometer', 'Device:R_Potentiometer_Trim'
 JFET = 'Device:Q_NJFET_DSG'
+D1_SYM, D1_VALUE = 'Diode:1N5822', 'SB560'      # the symbol is a generic axial Schottky
 
 
 
@@ -330,8 +331,9 @@ s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: 
        'JP1 connects a 56k load in place of the power amp input: fit its shunt only when\n'
        'the power amp is not connected.\n'
        'JP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\n'
-       'with an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\n'
-       'from the 24 V and 12 V rails together).',
+       'with an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (10 mA at most\n'
+       'from the 24 V and 12 V pins together). Its 12 V pin is the regulator output, ahead of R20, so that an\n'
+       'add-on does not pull down the filtered +12 V rail of the JFET stages.',
        (12, 78.5))
 
 # supply: +36 V from the power amp board, regulated to +24 V and +12 V
@@ -348,6 +350,7 @@ s.power('PWR_FLAG', (20, GY), rot=180)
 _, a, b = two(s, R, '220', 24, PY, horiz=True)
 _, ca, cb = two(s, CP, '100u', 29, 93)
 s.wire(b, (33, PY))
+s.label('U1_IN', (26, PY))
 s.wire((29, PY), ca)
 s.wire(cb, (29, GY))
 s.power('PWR_FLAG', (31, PY))
@@ -365,6 +368,7 @@ u.ref_at, u.val_at = (0, -2.9, None), (0, -1.9, None)
 s.wire(u.pin(2), (50, GY))
 _, ca, cb = two(s, CP, '10u', 57, 93)
 s.wire(u.pin(1), (60.5, PY))
+s.label('12V_AUX', (53.5, PY))
 s.wire((57, PY), ca)
 s.wire(cb, (57, GY))
 _, a, b = two(s, R, '220', 62, PY, horiz=True)
@@ -377,11 +381,24 @@ s.power('PWR_FLAG', (70, 89))
 s.wire(cb, (67, GY))
 j = s.part('J10', 'Connector_Generic:Conn_01x04', 'Aux power', 83, 89)
 j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 4.6, None)
-for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('+12V', 75), ('GND', 79)), 1):
+for n, (rail, x) in enumerate((('+36V', 79), ('+24V', 77), ('12V_AUX', 76), ('GND', 79)), 1):
     px, py = j.pin(n)
     s.wire((px, py), (x, py))
-    s.power(rail, (x, py))
-s.text('Supply: 36 V in, 24 V and 12 V regulators', (12, 84), 1.8)
+    if rail == '12V_AUX':       # the regulator's output, ahead of R20: see the note above
+        s.label(rail, (x, py))
+    else:
+        s.power(rail, (x, py))
+# 100 nF close to each regulator pin (ST's data sheet asks for 0.33 uF in and 0.1 uF out;
+# the electrolytics are further away). Explicit references: added after the rest was numbered.
+for ref, rail, x in (('C29', 'U1_IN', 58), ('C30', '+24V', 66), ('C31', '12V_AUX', 74)):
+    _, ca, cb = two(s, C, '100n', x, 76, ref=ref)
+    s.wire(ca, (x, 73.5))
+    if rail.startswith('+'):
+        s.power(rail, (x, 73.5))
+    else:
+        s.label(rail, (x, 73.5))
+    s.power('GND', cb)
+s.text('Regulator bypass, at the pins: C29 U1 in, C30 U1 out and U2 in, C31 U2 out', (56, 70.5))
 # a ground pin beside each insert point, for the add-on circuit's ground
 for n, (ref, x) in enumerate((('J12', 24), ('J13', 34), ('J14', 44), ('J15', 54), ('J16', 64))):
     j = s.part(ref, 'Connector_Generic:Conn_01x01', 'GND', x, 22)
@@ -427,7 +444,8 @@ _, ra, rb = two(s, R, 'link', 12.5, Y, horiz=True, ref='R40')
 s.wire(j.pin(1), ra)
 _, ja, jb = jumper(s, 'JP10', 'Insert F', 16, Y)
 assert ja == rb and jb == a, (ja, rb, jb, a)
-_, ca, cb = two(s, C, 'n.f.', 14, 53, ref='C27')
+c27, ca, cb = two(s, C, 'n.f.', 14, 53, ref='C27')
+c27.dnp = True
 s.wire((14, Y), ca)
 s.power('GND', cb)
 s.wire(j.pin(2), (10, 49), (10, 53))
@@ -457,6 +475,13 @@ q5 = s.part('Q5', 'Transistor_BJT:2N3906', '2N3906', 32, Y, mirror='x', simref='
 s.wire(b, q5.pin(2))
 E1 = (33, 40)
 s.wire(q5.pin(1), E1)
+# Reverse base-emitter clamp. With the preamp overdriven and the master full the base is
+# driven up to 8 V above the emitter, past the 2N3906's 5 V rating (tools/check_overdrive.py);
+# the diode holds it to 0.6 V.
+d3 = s.part('D3', 'Diode:1N4148', '1N4148', 29, 45, rot=270, simref='Dbe')
+d3.ref_at, d3.val_at = (-1.1, -0.5, 'right'), (-1.1, 0.5, 'right')
+s.wire(d3.pin(2), (29, Y))
+s.wire(d3.pin(1), (29, 42), (33, 42))
 _, a, b = two(s, R, '220', 37.5, 40, horiz=True, simref='Rg')
 s.wire(E1, a)
 jp, ja, jb = jumper(s, 'JP11', 'Insert G', 42, 42, vertical=True)
@@ -541,6 +566,10 @@ q10 = s.part('Q10', 'Transistor_BJT:TIP41C', 'TIP41C', 86, 40, simref='Q6')
 s.wire(q8.pin(1), (73, 40), q10.pin(1))
 s.wire(q10.pin(2), (87, 36))
 s.power('VCC', (87, 36))
+# local supply bypass: the reservoir is 120 mm of track away
+_, ca, cb = two(s, C, '100n', 90, 37.5, ref='C28')
+s.wire((87, 36), ca)
+s.power('GND', cb)
 q11 = s.part('Q11', 'Transistor_BJT:TIP42C', 'TIP42C', 86, 60, mirror='x', simref='Q7')
 s.wire(q9.pin(1), (73, 60), q11.pin(1))
 s.wire(q11.pin(2), (87, 64))
@@ -623,15 +652,18 @@ s.wire(f1.pin(2), sw.pin(1))
 j = s.part('J3', 'Connector_Generic:Conn_01x02', 'Power in', 138, PY)
 j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 2.6, None)
 s.wire(sw.pin(2), j.pin(1))
-s.wire((131, PY), (131, 26))
-s.power('+36V', (131, 26))
-s.power('PWR_FLAG', (129, PY))
-d1 = s.part('D1', 'Diode:1N5404', '1N5404', 131, 32.5, rot=270)
+s.label('DC_IN', (132, PY))
+# D1 in series: a reversed supply is blocked, whatever the adapter's current limit.
+# (As a shunt it relied on a 4 A adapter blowing a 3.15 A slow fuse.) Schottky, about 0.5 V.
+d1 = s.part('D1', D1_SYM, D1_VALUE, 131, 25.5, rot=270)
 d1.ref_at, d1.val_at = (1.1, -0.5, 'left'), (1.1, 0.5, 'left')
-s.wire((131, PY), d1.pin(1))
+s.wire((131, PY), d1.pin(2))
+s.wire(d1.pin(1), (131, 23))
+s.power('+36V', (131, 23))
+s.wire((131, 24), (134, 24))
+s.power('PWR_FLAG', (134, 24))
 GR = 36
 s.wire(jk.pin(2), (116, 31), (116, GR), (142, GR))
-s.wire((131, 34), (131, GR))
 s.wire(j.pin(2), (134, 30), (134, GR))
 s.power('GND', (124, GR))
 s.power('PWR_FLAG', (120, GR), rot=180)
@@ -661,7 +693,7 @@ s.wire((114, 14), (114, 10), ja)
 s.wire(jb, (122, 10), (122, 14))
 s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.', (130, 13))
 s.text('J7, F1, SW2 and H1 are on the panel and wired to J3.\n'
-       'D1 blows the fuse if the supply is reversed.', (110, 40))
+       'D1 is in series with the supply: it blocks a reversed supply and drops about 0.5 V.', (110, 40))
 
 # a ground pin beside each insert point
 for ref, y in (('J17', 60), ('J18', 65)):
@@ -866,17 +898,22 @@ OTHER = {
             'Rubycon', '50PK4700MEFC18X40'),
     'JP1': (HDR2, 'Pin header, 2 way, 2.54 mm, with a jumper shunt: fitted only when '
             'the power amp is not connected', '', ''),
-    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 5 A, 5/16-32 thread 5.5 mm long, nut on '
-           'the outside; round hole 8.0 mm; body 11 mm dia, 21 mm deep behind the panel. Lugs: '
-           'centre pin, sleeve, sleeve shunt (not used)', 'Switchcraft', '712A'),
-    'F1': ('', 'Fuse 5 x 20 mm, 3.15 A slow-blow (Littelfuse 02183.15MXP), in panel holder Schurter FEF '
-           '(hole 12.7 mm with 12.0 mm flat)', 'Schurter', '0031.1081'),
+    'J7': ('', 'DC jack 5.5 x 2.5 mm, panel mount, 48 V 10 A, M11 x 1.0 thread, fitted from outside '
+           'with the washer and 13 mm nut inside; hole 10.9 mm with one flat, 9.8 mm across; bezel '
+           '13.5 mm dia; about 12 mm deep behind a 3 mm panel. Solder cups: centre pin and sleeve. '
+           'Digi-Key only (839-54-00402-ND)', 'Tensility', '54-00402'),
+    'F1': ('', 'Panel fuse holder, Schurter FEF, for a 5 x 20 mm fuse (hole 12.7 mm with 12.0 mm flat). '
+           'The fuse is a separate line: Schurter 0001.2509, 3.15 A slow-blow, rated 300 V DC',
+           'Schurter', '0031.1081'),
     'SW2': ('', 'SPST toggle, 6 A 125 V AC/DC, panel mount, 12.7 mm hole', 'Carling', '110-63'),
     'H1': ('', 'M4 x 16 screw, two nuts, washers and a solder tag (earth stud)', '', ''),
     'J11': (WIRE2, 'Wire pads: power light on the panel (pin 1 to the LED anode)', '', ''),
     'D2': ('', 'LED, 5 mm, red, high efficiency (100 mcd at 2 mA), in a panel clip for a '
            '6.9 mm hole (Essentra LEDCR-174 clip and ring)', 'Kingbright', 'WP7113LSURDK'),
-    'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Rectifier 3 A 400 V, DO-201AD', 'onsemi', '1N5404G'),
+    'D1': ('Diode_THT:D_DO-201AD_P15.24mm_Horizontal', 'Schottky rectifier 5 A 60 V, DO-201AD, in series with the '
+           'supply (reverse polarity protection; 0.65 V at 5 A)', 'Vishay', 'SB560-E3/54'),
+    'D3': ('Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal', 'Signal diode 100 V 200 mA, DO-35: Q5 reverse '
+           'base-emitter clamp, cathode to the emitter', 'onsemi', '1N4148'),
     'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input (the -AP suffix is the '
            'taped, formed-lead version, the one Digi-Key stocks)', 'STMicroelectronics', 'L78L24ACZ-AP'),
     'U2': (TO92, '12 V 100 mA regulator, TO-92', 'STMicroelectronics', 'L78L12ACZ'),
@@ -927,12 +964,13 @@ def annotate(p):
     elif lib == POT:
         fp = PTD901
         spec = ('9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; '
-                'panel hole 7.2 mm')
+                'panel hole 7.2 mm and a slot for the locating tab; nut without the washer '
+                '(2 mm of thread stands proud of a 3 mm panel)')
         mfr, mpn = 'Bourns', POTS[v]
     elif lib == TP:
         fp = 'TestPoint:TestPoint_Keystone_5000-5004_Miniature'
         gnd = v == 'GND'
-        spec = ('Test point loop, 1.0 mm hole, %s; expected DC level %s. '
+        spec = ('Test point loop, 1.05 mm hole, %s; expected DC level %s. '
                 'A loop of component lead also works' % ('black' if gnd else 'red', p.level))
         mfr, mpn = 'Keystone', '5001' if gnd else '5000'
     elif lib == TRIM:

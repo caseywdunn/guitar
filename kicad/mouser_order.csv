@@ -3,7 +3,7 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 810-FG28C0G1H221JNT6,10,FG28C0G1H221JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm
 80-R82DC4100AA60J,8,R82DC4100AA60J,Film Capacitors 63V 1 uF 105C 5% 2 Pin LS=5 mm AEC-Q200
 810-FG28C0G1H471JNT6,10,FG28C0G1H471JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm
-505-MKS20.1/63/5,4,MKS2C031001A00JSSD,Film Capacitors .1UF      63V   5%
+505-MKS20.1/63/5,12,MKS2C031001A00JSSD,Film Capacitors .1UF      63V   5%
 505-MKS20.047/63/5,2,MKS2C024701A00JSSD,Film Capacitors 63 VDC 0.047 uF 5%
 710-860160672009,10,860160672009,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 10uF 20% Radial
 80-EST226M050AC3JA,10,EST226M050AC3JA,Aluminum Electrolytic Capacitors - Radial Leaded 50V 22uF 105C 5k Hour Radial
@@ -37,11 +37,11 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 810-FG28C0G1H101JNT6,10,FG28C0G1H101JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
 647-UHW1H222MHD,2,UHW1H222MHD,Aluminum Electrolytic Capacitors - Radial Leaded 2200uF 50 Volts 20%
 232-50PK4700MEFC18X4,2,50PK4700MEFC18X40,Aluminum Electrolytic Capacitors - Radial Leaded GENERAL PURPOSE ELECTROLYTIC CAPACITORS
-863-1N5404G,10,1N5404G,Rectifiers 400V 3A Standard
+625-SB560-E3,2,SB560-E3/54,Schottky Diodes & Rectifiers 5.0 Amp 60 Volt 220A IFSM @ 8.3ms
 604-WP7113LSURDK,10,WP7113LSURDK,Single Color LEDs 5MM LOW CURRENT RED LED LAMP
+512-1N4148,10,1N4148,Small Signal Switching Diodes 100V Io/200mA BULK
 693-0031.1081,2,0031.1081,Fuse Holder FEF SLOTTED IP40
 651-1715022,4,1715022,Fixed Terminal Blocks 2P 5mm 90DEG
-502-712A,2,712A,DC Power Connectors 2.5MM ROUND W/NUT
 512-2N3906BU,10,2N3906BU,Bipolar Transistors - BJT PNP Transistor General Purpose
 512-BD13916STU,6,BD13916STU,Bipolar Transistors - BJT NPN Epitaxial Sil
 511-BD140-16,2,BD140-16,Bipolar Transistors - BJT PNP Silicon Trnsistr
@@ -60,11 +60,12 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 532-529802B25G,4,529802B02500G,"Heat Sinks Heat Sink, TO220, Vertical, 3.7 Degree C/W, 2.67mm Hole, 38.1x18.29x3.17mm"
 5164-1106WA,8,1106WA,Knobs & Dials 6mm x 18 Teeth Molded Spline
 951-SP400-007-00-54,10,SP400-0.007-00-54,"Thermal Interface Products Sil-Pad, 0.007"" Thickness, 19.05x12.7mm, Sil-Pad TSP900/400, IDH 2191243"
-532-7721-7PPS,10,7721-7PPSG,"Heat Sinks Polyphenylene Sulfide PPS Shoulder Washers, Screw Size #4, 5.46x0.81mm"
+532-7721-9PPS,10,7721-9PPSG,"Heat Sinks Shoulder Washers, Polyphenylene Sulfide, 7.62mm OD, 3.97mm ID, 2.62mm H"
 534-29314,10,29314,Screws & Fasteners M3 12.0mm Screw Zinc Plated Steel
 200-SS103T2,6,SS-103-T-2,Headers & Wire Housings .100 Single Row Screw Machine Socket Strip
 144-LEDCR-174,2,LEDCR-174,"LED Mounting Hardware LED Clip and Ring,Black,T-1-3/4 LED"
 144-50M030050P010,25,50M030050P010,"Screws & Fasteners Pan Phillips Screw, M3 X .5 Thread, 10MM Lg"
 534-4708,30,4708,Screws & Fasteners STEEL HEX NUT
 710-60900213421,100,60900213421,Headers & Wire Housings WR-PHD 2.54mm Jumper with Test Point
+693-0001.2509,4,0001.2509,"Cartridge Fuses SPT 5x20 Fuse, Footprint/size: 5x20.mm, Rated current: 3.15A, Mounting:cartridge, Fuse characteristic: time lag, Version: 00"
 710-61304011121,2,61304011121,Headers & Wire Housings WR-PHD 2.54mm Hdr 40 P Single Str Gold

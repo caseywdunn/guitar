@@ -10,24 +10,28 @@
 <circle cx="39.064" cy="64.034" r="5.636"/>
 <text x="39.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">INPUT</text>
 <circle cx="69.064" cy="65.064" r="3.537"/>
+<rect x="67.627" y="70.227" width="2.873" height="1.673"/>
 <text x="69.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">GAIN</text>
 <circle cx="103.064" cy="65.064" r="3.537"/>
+<rect x="101.627" y="70.227" width="2.873" height="1.673"/>
 <text x="103.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">TREBLE</text>
 <circle cx="133.064" cy="65.064" r="3.537"/>
+<rect x="131.627" y="70.227" width="2.873" height="1.673"/>
 <text x="133.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">BASS</text>
 <circle cx="163.064" cy="65.064" r="3.537"/>
+<rect x="161.627" y="70.227" width="2.873" height="1.673"/>
 <text x="163.064" y="50.064" class="lbl" text-anchor="middle" style="font-size:4px">MASTER</text>
 <text x="25.064" y="28.064" class="lbl" text-anchor="start" style="font-size:7px;font-weight:bold;letter-spacing:1px">DISCRETE 15</text>
 <circle cx="86.064" cy="43.064" r="3.187"/>
 <text x="86.064" y="35.064" class="lbl" text-anchor="middle" style="font-size:4px">BRIGHT</text>
 <circle cx="231.064" cy="43.064" r="3.387"/>
 <text x="231.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">ON</text>
-<circle cx="211.064" cy="43.064" r="6.286"/>
+<circle cx="211.064" cy="40.064" r="6.286"/>
 <text x="211.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">POWER</text>
 <path d="M252.181,37.477 L257.946,37.477 A6.286,6.286 0 1 1 252.181,37.477 Z"/>
 <text x="255.064" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">FUSE</text>
 <text x="255.064" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">T 3.15 A</text>
-<circle cx="283.063" cy="43.064" r="3.937"/>
+<path d="M279.802,38.777 L286.325,38.777 A5.386,5.386 0 1 1 279.802,38.777 Z"/>
 <text x="283.063" y="59.064" class="lbl" text-anchor="middle" style="font-size:4px">36 V DC</text>
 <text x="283.063" y="64.064" class="lbl" text-anchor="middle" style="font-size:4px">CENTRE +</text>
 <circle cx="305.063" cy="43.064" r="2.087"/>

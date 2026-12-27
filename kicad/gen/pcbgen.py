@@ -47,6 +47,12 @@ CHECK = 6.35                  # solid boxes to mark by hand
 CHECKS = ('BUILT', 'TEST')
 FONT = 'Liberation Sans'      # the name only; small text stays in KiCad's stroke font
 RING = 0.5                   # least annular ring on two-lead parts, for rework
+# Plated hole sizes, where the library footprint's hole is at or under the largest lead the
+# data sheets allow (the diagonal of a rectangular lead at both maximum dimensions):
+# TO-126 0.90 x 0.63 mm = 1.10; TO-220 narrow section 0.96 x 0.61 mm = 1.14; Keystone asks
+# for 1.02 mm. OSH Park's drill tolerance is +/- 0.064 mm.
+DRILL = {'TO-126-3_Vertical': 1.2, 'TO-220-3_Vertical': 1.3,
+         'TestPoint_Keystone_5000-5004_Miniature': 1.05}
 MODELS = {'Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm': 'sk129.wrl',
           'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
           'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}
@@ -86,6 +92,10 @@ def load(fpid):
     if fp is None:
         raise KeyError(fpid)
     fp.SetFPID(pcbnew.LIB_ID(lib, name))
+    if name in DRILL:
+        for pad in fp.Pads():
+            if pad.GetDrillSize().x > 0:
+                pad.SetDrillSize(pcbnew.VECTOR2I(mm(DRILL[name]), mm(DRILL[name])))
     if name in MODELS:                 # block models written by assembly.py
         fp.Models().clear()
         md = pcbnew.FP_3DMODEL()
@@ -314,7 +324,8 @@ def inside_values(board):
         v.SetPosition(pcbnew.VECTOR2I(mm((own[0] + own[2]) / 2), mm((own[1] + own[3]) / 2)))
         vb = box(v.GetBoundingBox(), -0.12)
         fits = vb[0] > own[0] and vb[1] > own[1] and vb[2] < own[2] and vb[3] < own[3]
-        if not fits or any(hit(vb, box(p.GetBoundingBox(), 0.1)) for p in f.Pads()):
+        small = 'DO-35' in str(f.GetFPID().GetLibItemName())      # a glass diode's outline is narrower than the text
+        if small or not fits or any(hit(vb, box(p.GetBoundingBox(), 0.1)) for p in f.Pads()):
             v.SetVisible(False)                   # no room inside: the value stays on the bottom and the legend
 
 

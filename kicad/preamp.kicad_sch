@@ -5713,13 +5713,13 @@
 	(wire
 		(pts
 			(xy 205.74 259.08)
-			(xy 190.5 259.08)
+			(xy 193.04 259.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c132641c-2b50-5875-983c-a17e750df1c0")
+		(uuid "7039e18e-dbea-5c30-9cc4-ee325332c250")
 	)
 	(wire
 		(pts
@@ -5734,6 +5734,39 @@
 	)
 	(wire
 		(pts
+			(xy 147.32 219.71)
+			(xy 147.32 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9262780-db2c-5b08-ae52-a842b866b2ba")
+	)
+	(wire
+		(pts
+			(xy 167.64 219.71)
+			(xy 167.64 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63967c0b-38cb-552b-98e6-6e8b931a187b")
+	)
+	(wire
+		(pts
+			(xy 187.96 219.71)
+			(xy 187.96 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52f3972b-f360-58b3-a797-6244d2f6e115")
+	)
+	(wire
+		(pts
 			(xy 55.88 86.36)
 			(xy 50.8 86.36)
 		)
@@ -5741,7 +5774,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b571b9bf-4a91-5c74-8c53-3137c0c2d7f3")
+		(uuid "47cd839a-4360-594f-9458-dd04a2ac75f2")
 	)
 	(wire
 		(pts
@@ -5752,7 +5785,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "56d45a3b-43b7-58a9-bc11-2e97010473b0")
+		(uuid "cd4d5d52-a8a5-5626-99f0-cad9834075b0")
 	)
 	(wire
 		(pts
@@ -5763,7 +5796,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ad83ad9-37ec-56a8-89cf-aecf28df1e89")
+		(uuid "1f21e21b-88ee-50dd-8c96-428194ffc7b5")
 	)
 	(wire
 		(pts
@@ -5774,7 +5807,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9b6a538a-c567-5a1e-a698-72451b4682eb")
+		(uuid "d2cf19d0-8c1c-5fdd-a6cb-45d6179986f9")
 	)
 	(wire
 		(pts
@@ -5785,7 +5818,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f17ae607-eb70-5acc-b041-c70ee87f7072")
+		(uuid "46045462-dff7-5ec4-bec0-d4f4441a8548")
 	)
 	(wire
 		(pts
@@ -5796,7 +5829,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9cdc8b3a-4efa-52dc-9626-21883f6fea38")
+		(uuid "7796597b-adda-5c8d-bbf6-4be162f1a8af")
 	)
 	(wire
 		(pts
@@ -5807,7 +5840,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e908b52c-aaa2-54a3-9f26-33d85768da1d")
+		(uuid "32a3665e-23fc-5970-9490-a11fc9a87947")
 	)
 	(wire
 		(pts
@@ -5818,7 +5851,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3810a6aa-fba8-5d98-a836-d02827149d68")
+		(uuid "5f60cb72-e86c-5f1c-90ad-ab2747dcb22d")
 	)
 	(wire
 		(pts
@@ -5829,7 +5862,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "921ee81e-0a18-5b8e-b1c2-ded0ee105f65")
+		(uuid "619c34cb-0db9-5837-b016-64437335a569")
 	)
 	(wire
 		(pts
@@ -5840,7 +5873,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "99ec8d65-50fd-5972-bba1-7b69144a402f")
+		(uuid "52f0b473-e762-585c-9df2-61db271bd8d5")
 	)
 	(wire
 		(pts
@@ -5851,7 +5884,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9fcbad6c-5304-519c-a59c-49e030062e9d")
+		(uuid "2a760924-5a31-5bf5-9964-e0f667ae23a0")
 	)
 	(wire
 		(pts
@@ -5862,7 +5895,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4fbd2481-77c2-547a-a499-6756acd7ea82")
+		(uuid "ee66a39b-e7f9-5ef1-95aa-d977e0f6a048")
 	)
 	(wire
 		(pts
@@ -5873,7 +5906,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f380dd1-0ea6-525d-9146-e19f5ac5abb6")
+		(uuid "c19cd917-5d4b-570a-8269-e4ba6b599197")
 	)
 	(wire
 		(pts
@@ -5884,7 +5917,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c9adeb58-2927-5760-9b0d-1d73bd42ec33")
+		(uuid "60da62f3-13a2-56cd-b371-2eb7e8d51349")
 	)
 	(wire
 		(pts
@@ -5895,7 +5928,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f94fd41f-6025-58ae-a0c1-c08a5a84dd2e")
+		(uuid "f83fe569-7793-5389-8545-a8fbe2ea47b5")
 	)
 	(wire
 		(pts
@@ -5906,7 +5939,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "85d8184a-6758-542f-a9a0-d8e50d7a09cf")
+		(uuid "21f79faf-9af4-5b42-a8e4-b799784e1222")
 	)
 	(wire
 		(pts
@@ -5917,7 +5950,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45b19540-22b0-5047-972b-cffe84ed2c7e")
+		(uuid "855149c4-1148-5675-9c2c-1ed1d660e7ed")
 	)
 	(wire
 		(pts
@@ -5928,7 +5961,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8211217-411b-554e-b09e-b63130457c3e")
+		(uuid "ce939f64-c049-57c0-9885-0bcf968263b6")
 	)
 	(wire
 		(pts
@@ -5939,7 +5972,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8a98ec0-155a-5f67-9dd5-2220068ba6ca")
+		(uuid "71ea3ddd-679e-54d2-a762-9383066c1a6d")
 	)
 	(wire
 		(pts
@@ -5950,7 +5983,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cfca86da-faf1-5837-ba59-c5e3e6334428")
+		(uuid "bf46f842-053c-5042-bcfc-3d05a582d0b2")
 	)
 	(wire
 		(pts
@@ -5961,7 +5994,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b8120e46-0201-52ac-ba54-d8503c90c80f")
+		(uuid "09f3bf80-7862-5a2c-b960-4ce3c097b503")
 	)
 	(wire
 		(pts
@@ -5972,7 +6005,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "df92916f-7dcc-5409-b2d9-f13cbaf3b17f")
+		(uuid "bd7d7ebc-8995-58da-992d-2084cde57f22")
 	)
 	(wire
 		(pts
@@ -5983,7 +6016,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "14d83e5d-45aa-5ff9-be8d-c56befb8cb07")
+		(uuid "c34068e7-65e7-5a6e-bd1c-435ff129bb9a")
 	)
 	(wire
 		(pts
@@ -5994,7 +6027,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4e04b4b4-68e3-566d-a982-5211ba283d4e")
+		(uuid "12e71fc6-81b2-59da-b922-e08bfc4fdc2b")
 	)
 	(text "GAIN"
 		(exclude_from_sim no)
@@ -6216,7 +6249,7 @@
 		)
 		(uuid "3d4d1341-a06f-513a-b730-6163503a1604")
 	)
-	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\nload adjusts from 10 k to 60 k. Stage current = source voltage (TP28, TP29) / 2.2 k.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (20 mA at most\nfrom the 24 V and 12 V rails together)."
+	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\nload adjusts from 10 k to 60 k. Stage current = source voltage (TP28, TP29) / 2.2 k.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (10 mA at most\nfrom the 24 V and 12 V pins together). Its 12 V pin is the regulator output, ahead of R20, so that an\nadd-on does not pull down the filtered +12 V rail of the JFET stages."
 		(exclude_from_sim no)
 		(at 30.48 229.87 0)
 		(effects
@@ -6225,18 +6258,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "567b0f87-f2c8-5ba0-bd21-a50093cee4e9")
+		(uuid "dcbe9e97-f158-5e9c-8706-450255c2f34f")
 	)
-	(text "Supply: 36 V in, 24 V and 12 V regulators"
+	(text "Regulator bypass, at the pins: C29 U1 in, C30 U1 out and U2 in, C31 U2 out"
 		(exclude_from_sim no)
-		(at 30.48 243.84 0)
+		(at 142.24 209.55 0)
 		(effects
 			(font
-				(size 1.8 1.8)
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c5463a10-a371-5cd6-aa35-9fb540440cb2")
+		(uuid "ea96a5b3-9d7a-5f36-a957-d3cf5b866c0d")
 	)
 	(text "Insert grounds: J14 is beside JP7 (insert A), J12 beside JP4 (B), J15 beside JP8 (C),\nJ16 beside JP9 (D), J13 beside JP3 (E)"
 		(exclude_from_sim no)
@@ -6461,6 +6494,56 @@
 			(justify left bottom)
 		)
 		(uuid "19b57f1b-eb1c-568a-9ea4-72436b8d1884")
+	)
+	(label "U1_IN"
+		(at 66.04 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89f37312-6693-5269-bd8d-c6553314035b")
+	)
+	(label "12V_AUX"
+		(at 135.89 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9e1d463e-d742-53bd-9745-414210053397")
+	)
+	(label "12V_AUX"
+		(at 193.04 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6174d873-6282-5cf0-8c27-f15678dcc3f5")
+	)
+	(label "U1_IN"
+		(at 147.32 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "05c2e8bb-877b-53a8-a6c6-affcb8e97a1e")
+	)
+	(label "12V_AUX"
+		(at 187.96 217.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "14f35527-f036-5e00-b240-cca742df8f3f")
 	)
 	(label "Q1_D"
 		(at 86.36 152.4 0)
@@ -7614,7 +7697,7 @@
 				)
 			)
 		)
-		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm"
+		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm and a slot for the locating tab; nut without the washer (2 mm of thread stands proud of a 3 mm panel)"
 			(at 116.84 157.48 0)
 			(hide yes)
 			(effects
@@ -9211,7 +9294,7 @@
 				)
 			)
 		)
-		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm"
+		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm and a slot for the locating tab; nut without the washer (2 mm of thread stands proud of a 3 mm panel)"
 			(at 241.3 144.78 0)
 			(hide yes)
 			(effects
@@ -9500,7 +9583,7 @@
 				)
 			)
 		)
-		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm"
+		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm and a slot for the locating tab; nut without the washer (2 mm of thread stands proud of a 3 mm panel)"
 			(at 241.3 175.26 0)
 			(hide yes)
 			(effects
@@ -12000,7 +12083,7 @@
 				)
 			)
 		)
-		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm"
+		(property "Spec" "9 mm right-angle pot, M7 bushing 5 mm long, 15 mm knurled shaft, audio taper; panel hole 7.2 mm and a slot for the locating tab; nut without the washer (2 mm of thread stands proud of a 3 mm panel)"
 			(at 381 154.94 0)
 			(hide yes)
 			(effects
@@ -12372,7 +12455,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
 			(at 279.4 223.52 0)
 			(hide yes)
 			(effects
@@ -12456,7 +12539,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 8.3 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 8.3 V. A loop of component lead also works"
 			(at 294.64 223.52 0)
 			(hide yes)
 			(effects
@@ -12540,7 +12623,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
 			(at 309.88 223.52 0)
 			(hide yes)
 			(effects
@@ -12624,7 +12707,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 6.6 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 6.6 V. A loop of component lead also works"
 			(at 325.12 223.52 0)
 			(hide yes)
 			(effects
@@ -12708,7 +12791,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
 			(at 340.36 223.52 0)
 			(hide yes)
 			(effects
@@ -12792,7 +12875,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 9.6 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 9.6 V. A loop of component lead also works"
 			(at 355.6 223.52 0)
 			(hide yes)
 			(effects
@@ -12876,7 +12959,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 14.6 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 14.6 V. A loop of component lead also works"
 			(at 370.84 223.52 0)
 			(hide yes)
 			(effects
@@ -12960,7 +13043,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
 			(at 279.4 241.3 0)
 			(hide yes)
 			(effects
@@ -13044,7 +13127,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 36 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 36 V. A loop of component lead also works"
 			(at 294.64 241.3 0)
 			(hide yes)
 			(effects
@@ -13184,7 +13267,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 24 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 24 V. A loop of component lead also works"
 			(at 309.88 241.3 0)
 			(hide yes)
 			(effects
@@ -13324,7 +13407,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 12 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 12 V. A loop of component lead also works"
 			(at 325.12 241.3 0)
 			(hide yes)
 			(effects
@@ -13464,7 +13547,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
 			(at 340.36 241.3 0)
 			(hide yes)
 			(effects
@@ -13604,7 +13687,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
 			(at 355.6 241.3 0)
 			(hide yes)
 			(effects
@@ -13744,7 +13827,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, black; expected DC level 0 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
 			(at 370.84 241.3 0)
 			(hide yes)
 			(effects
@@ -13884,7 +13967,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
 			(at 279.4 259.08 0)
 			(hide yes)
 			(effects
@@ -13968,7 +14051,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
 			(at 294.64 259.08 0)
 			(hide yes)
 			(effects
@@ -14052,7 +14135,7 @@
 				)
 			)
 		)
-		(property "Spec" "Test point loop, 1.0 mm hole, red; expected DC level 2.1 V. A loop of component lead also works"
+		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 2.1 V. A loop of component lead also works"
 			(at 309.88 259.08 0)
 			(hide yes)
 			(effects
@@ -15522,62 +15605,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+12V")
-		(at 190.5 259.08 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "1b126c08-d83e-58d2-97b5-55dcbfd9103f")
-		(property "Reference" "#PWRPR36"
-			(at 190.5 259.08 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V"
-			(at 190.5 255.524 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 190.5 259.08 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 259.08 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0c5048cc-08dd-5af7-b82f-72bda9289168")
-		)
-		(instances
-			(project "preamp"
-				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR36")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 200.66 261.62 0)
 		(unit 1)
@@ -15585,8 +15612,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "038d3873-1e76-5477-9ae4-b9613a2c8027")
-		(property "Reference" "#PWRPR37"
+		(uuid "1b126c08-d83e-58d2-97b5-55dcbfd9103f")
+		(property "Reference" "#PWRPR36"
 			(at 200.66 261.62 0)
 			(hide yes)
 			(effects
@@ -15622,12 +15649,497 @@
 			)
 		)
 		(pin "1"
+			(uuid "0c5048cc-08dd-5af7-b82f-72bda9289168")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 147.32 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "25ce38b3-5755-537d-b598-75908a085ddf")
+		(property "Reference" "C29"
+			(at 150.62 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 150.62 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 147.32 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Polyester film, 63 V or more, 5 %, 5 mm pitch, body 7.2 x 2.5 mm"
+			(at 147.32 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "WIMA"
+			(at 147.32 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MKS2C031001A00JSSD"
+			(at 147.32 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4753051b-2b73-582b-b064-5449c2f2c308")
+		)
+		(pin "2"
+			(uuid "328b894b-4808-57a9-bc35-bf4127be97dd")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "C29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 147.32 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "038d3873-1e76-5477-9ae4-b9613a2c8027")
+		(property "Reference" "#PWRPR37"
+			(at 147.32 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 147.32 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
 			(uuid "5d4a2820-9f66-5327-9c63-9ecd49d80bf3")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
 					(reference "#PWRPR37")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 167.64 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8b40768-009a-5967-9056-e97cb2179fa9")
+		(property "Reference" "C30"
+			(at 170.94 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 170.94 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 167.64 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Polyester film, 63 V or more, 5 %, 5 mm pitch, body 7.2 x 2.5 mm"
+			(at 167.64 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "WIMA"
+			(at 167.64 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MKS2C031001A00JSSD"
+			(at 167.64 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "05233c2d-a457-5ba0-8818-553ee4127de1")
+		)
+		(pin "2"
+			(uuid "cd816efc-cbd5-5e51-9928-ac3657cb3f63")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+24V")
+		(at 167.64 217.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b84d02b-df44-5ad0-baa6-18fb435bfbe9")
+		(property "Reference" "#PWRPR38"
+			(at 167.64 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+24V"
+			(at 167.64 213.614 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 217.17 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "98142736-0265-5780-9ec7-62c90ce8bf69")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 167.64 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
+		(property "Reference" "#PWRPR39"
+			(at 167.64 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 167.64 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 187.96 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5a13893-8bb1-5b4e-9baa-bbc1a16afd82")
+		(property "Reference" "C31"
+			(at 191.26 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 191.26 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 187.96 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "Polyester film, 63 V or more, 5 %, 5 mm pitch, body 7.2 x 2.5 mm"
+			(at 187.96 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "WIMA"
+			(at 187.96 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MKS2C031001A00JSSD"
+			(at 187.96 223.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "45ec1cab-e2b1-5034-aa20-24954584d87e")
+		)
+		(pin "2"
+			(uuid "7c6c3f93-9969-5bbc-852c-83996ba5daee")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 187.96 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5ed1824-6ed3-5e96-b38f-ab14e80a7a59")
+		(property "Reference" "#PWRPR40"
+			(at 187.96 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 187.96 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 187.96 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 187.96 227.33 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "efdd400e-c907-5a28-b3cf-6bacd8c47cc3")
+		)
+		(instances
+			(project "preamp"
+				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
+					(reference "#PWRPR40")
 					(unit 1)
 				)
 			)
@@ -15723,8 +16235,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3b84d02b-df44-5ad0-baa6-18fb435bfbe9")
-		(property "Reference" "#PWRPR38"
+		(uuid "e32d77cc-89fa-5ca8-a3b6-5962287d3b15")
+		(property "Reference" "#PWRPR41"
 			(at 50.8 91.44 0)
 			(hide yes)
 			(effects
@@ -15760,12 +16272,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "98142736-0265-5780-9ec7-62c90ce8bf69")
+			(uuid "1a1a5653-c581-577e-a0e4-1f3605db9893")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR38")
+					(reference "#PWRPR41")
 					(unit 1)
 				)
 			)
@@ -15861,8 +16373,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e6c2ac8b-8e54-523f-8f4c-d2ae50639a8c")
-		(property "Reference" "#PWRPR39"
+		(uuid "ce24ecde-e6c3-50fb-b1ac-4f4f261f0533")
+		(property "Reference" "#PWRPR42"
 			(at 76.2 91.44 0)
 			(hide yes)
 			(effects
@@ -15898,12 +16410,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62e041fb-92ba-59c2-9f85-ae853bd3987b")
+			(uuid "c3475faf-1ebe-5508-866c-abf08c1492d2")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR39")
+					(reference "#PWRPR42")
 					(unit 1)
 				)
 			)
@@ -15999,8 +16511,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5ed1824-6ed3-5e96-b38f-ab14e80a7a59")
-		(property "Reference" "#PWRPR40"
+		(uuid "314cf374-2b10-5ad7-b5bd-46e67aed2ed3")
+		(property "Reference" "#PWRPR43"
 			(at 101.6 91.44 0)
 			(hide yes)
 			(effects
@@ -16036,12 +16548,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "efdd400e-c907-5a28-b3cf-6bacd8c47cc3")
+			(uuid "53f162b3-3cb2-5cf8-9a52-e912104b15c3")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR40")
+					(reference "#PWRPR43")
 					(unit 1)
 				)
 			)
@@ -16137,8 +16649,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e32d77cc-89fa-5ca8-a3b6-5962287d3b15")
-		(property "Reference" "#PWRPR41"
+		(uuid "378642d7-39db-5ddd-8e37-3e035532e283")
+		(property "Reference" "#PWRPR44"
 			(at 127 91.44 0)
 			(hide yes)
 			(effects
@@ -16174,12 +16686,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a1a5653-c581-577e-a0e4-1f3605db9893")
+			(uuid "8483908b-2651-5642-bc01-b19f4c0a4557")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR41")
+					(reference "#PWRPR44")
 					(unit 1)
 				)
 			)
@@ -16275,8 +16787,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ce24ecde-e6c3-50fb-b1ac-4f4f261f0533")
-		(property "Reference" "#PWRPR42"
+		(uuid "cef6ecbe-54b5-5c65-81c5-fdced02eb239")
+		(property "Reference" "#PWRPR45"
 			(at 152.4 91.44 0)
 			(hide yes)
 			(effects
@@ -16312,12 +16824,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3475faf-1ebe-5508-866c-abf08c1492d2")
+			(uuid "ec332f8f-a7f3-55fa-984c-7360505f705f")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR42")
+					(reference "#PWRPR45")
 					(unit 1)
 				)
 			)
@@ -16683,8 +17195,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "314cf374-2b10-5ad7-b5bd-46e67aed2ed3")
-		(property "Reference" "#PWRPR43"
+		(uuid "84bb56af-8240-560b-9110-e904e3a4ae8c")
+		(property "Reference" "#PWRPR46"
 			(at 35.56 199.39 0)
 			(hide yes)
 			(effects
@@ -16720,12 +17232,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "53f162b3-3cb2-5cf8-9a52-e912104b15c3")
+			(uuid "0c7751e5-dd84-5efe-9ca9-629a0fbbc660")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR43")
+					(reference "#PWRPR46")
 					(unit 1)
 				)
 			)
@@ -16824,8 +17336,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "378642d7-39db-5ddd-8e37-3e035532e283")
-		(property "Reference" "#PWRPR44"
+		(uuid "99bf671f-c6bf-506e-ba73-863bdb3711f2")
+		(property "Reference" "#PWRPR47"
 			(at 58.42 195.58 0)
 			(hide yes)
 			(effects
@@ -16861,12 +17373,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8483908b-2651-5642-bc01-b19f4c0a4557")
+			(uuid "9968facb-51af-5102-b811-e17bd826bf09")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR44")
+					(reference "#PWRPR47")
 					(unit 1)
 				)
 			)
@@ -17052,8 +17564,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cef6ecbe-54b5-5c65-81c5-fdced02eb239")
-		(property "Reference" "#PWRPR45"
+		(uuid "4c5a7bbb-e66e-572d-ac5d-6d796c90a849")
+		(property "Reference" "#PWRPR48"
 			(at 401.32 143.51 0)
 			(hide yes)
 			(effects
@@ -17089,12 +17601,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec332f8f-a7f3-55fa-984c-7360505f705f")
+			(uuid "59587405-20cc-50f2-b71a-2d11e45783d9")
 		)
 		(instances
 			(project "preamp"
 				(path "/f5a08976-8b60-5739-a047-324cbcf9386e"
-					(reference "#PWRPR45")
+					(reference "#PWRPR48")
 					(unit 1)
 				)
 			)

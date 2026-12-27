@@ -341,8 +341,11 @@ Chosen supply:
   the panel has an M4 earth stud wired to ground at the power input.
 
 Power entry, on the panel and wired to the power amp board:
-DC jack, 3.15 A slow-blow fuse, power switch. A 1N5404 across the
-supply on the board blows the fuse if the supply is reversed.
+DC jack, 3.15 A slow-blow fuse (Schurter 0001.2509, rated 300 V DC),
+power switch. An SB560 Schottky diode in series on the board, after the
+power terminal, blocks a reversed supply and drops about 0.5 V. (It was a
+1N5404 across the supply, which relied on the 4 A adapter blowing a
+3.15 A slow fuse.)
 
 Internal power distribution:
 
@@ -732,7 +735,7 @@ Changes made to match what is stocked:
 | Gain pot RV1 | PTD901-1015K-A504. The leading 1 means 10 % tolerance; same pins as the 20 % parts |
 | All four pots | 15 mm shaft, not 20 mm; the bushing is then 5 mm long, not 7 mm. Check this against the 3 mm panel, washer and nut, and the knobs |
 | C19, 220 uF | No 8 mm part exists in stock at 50 V. Footprint changed to 10 mm, 5 mm pitch; C19 moved one place along its row |
-| J7, DC jack | Tensility 54-00402 is not sold by Mouser. Now Switchcraft 712A: 5.5 x 2.5 mm, 48 V 5 A (the fuse is 3.15 A), 5/16-32 thread. The panel hole is a plain 8.0 mm round hole in place of 10.9 mm with flats (amp_panel.svg). The thread is 5.5 mm long, so 2.5 mm stands proud of the 3 mm panel for the washer and nut |
+| J7, DC jack | Back to Tensility 54-00402 (27 December): 48 V 10 A, hole 10.9 mm with one flat (9.8 mm across), nut inside, about 12 mm deep behind the panel. Switchcraft rates the 712A at 24 V, below the 36 V supply. Tensility is not sold by Mouser, so this one part comes from Digi-Key (839-54-00402-ND). The rest of this row is the earlier 712A choice. Tensility 54-00402 is not sold by Mouser. Now Switchcraft 712A: 5.5 x 2.5 mm, 48 V 5 A (the fuse is 3.15 A), 5/16-32 thread. The panel hole is a plain 8.0 mm round hole in place of 10.9 mm with flats (amp_panel.svg). The thread is 5.5 mm long, so 2.5 mm stands proud of the 3 mm panel for the washer and nut |
 | Q9, BD140 | onsemi BD14016STU is obsolete; ST BD140-16 (same gain group) |
 | J2, J3 | Phoenix 1715022 (MKDS 1,5/2, 5.00 mm), the part the footprint is drawn for |
 | Electrolytics | 10 uF Wurth, 22 uF KEMET, 2200 uF Nichicon UHW (16 x 33.5 mm), 4700 uF Rubycon 50PK (18 x 40 mm, 41.5 mm seated) |
@@ -756,7 +759,8 @@ Still to check before ordering:
   Mouser, dimensions from the makers' drawings: knobs Davies 1106WA (6 mm,
   18 teeth, matching the PTD901 knurled shaft); three Sil-Pad 400 TO-220
   pads (the TO-126 shape is not stocked, so Q7 gets a TO-220 pad); two
-  Aavid 7721-7PPSG shoulder washers; Samtec SS-103-T-2 socket strips for
+  Aavid 7721-9PPSG shoulder washers (the one in the series listed for M3:
+  2.97 mm bore, 3.56 x 1.22 mm shoulder; it replaced the #4 size 7721-7PPSG); Samtec SS-103-T-2 socket strips for
   C3, C5 and C20; Essentra LEDCR-174 clip and ring for D2; M3 screws and
   nuts. No stand-offs: the boards sit on the ribs.
   - The LED hole in the panel went from 6.4 to 6.9 mm for this clip (6.8 to
@@ -765,8 +769,8 @@ Still to check before ordering:
   - The rib screws are nylon M3 x 10: no stocked steel M3 x 10 was found,
     and the 9 mm rib slots rule out M3 x 12.
   - Not checked: the knob's bore depth (not dimensioned), the socket
-    strip's tail diameter against the 0.8 mm holes, and whether the M3
-    screw clears the 2.95 mm bore of the shoulder washer (sold for #4).
+    strip's tail diameter against the 0.8 mm holes, and the 3.56 mm
+    shoulder of the washer in the transistor's tab hole (try it dry).
 - **OSH Park limits.** Both boards pass KiCad's rule check set to OSH
   Park's published 2-layer limits (6 mil trace and space, 10 mil drill,
   5 mil annular ring, 15 mil to the board edge). Smallest features here:
@@ -850,8 +854,9 @@ numbers did not change). Each has a ground pin beside it:
 - The feedback resistor itself is not broken out: opening that path
   removes the DC feedback and the output goes to a rail.
 - J10, "Aux power": +36 V, +24 V, +12 V and ground for add-on circuits. The
-  24 V and 12 V rails can spare about 20 mA together before the 220 ohm
-  dropper starves the 24 V regulator.
+  24 V and 12 V pins can supply 10 mA together: more heats R19 (0.25 W) and
+  the regulators. The 12 V pin is the regulator's output, ahead of R20, so
+  an add-on does not pull down the JFET stages' filtered rail.
 
 A missing shunt on JP3 or JP4 means no sound: check them first.
 
@@ -954,7 +959,8 @@ after the values have settled.
 **Supplier.** First choice OSH Park (US-made, two-layer boards are 1.6 mm,
 1 oz, ENIG with silkscreen on both sides, accepts the KiCad board file
 directly, sold in threes by area). At their per-area price the two boards
-come to roughly 160 dollars for three sets; check the current price.
+come to roughly 229 dollars for three sets (5 dollars a square inch for
+three copies; 21.4 and 24.4 square inches); check the current price.
 AdvancedPCB and Sunstone are the domestic alternatives to quote for boards
 this size. Supplier details are from memory and need checking before
 ordering.

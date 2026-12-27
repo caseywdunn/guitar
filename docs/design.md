@@ -202,8 +202,8 @@ build works. Each is a jumper or a header.
   the rear [amp panel](../amp_panel.svg). The pots and input jack are
   board-mounted on the preamp's front edge and hold it to the panel.
 - Power comes in on the panel through a DC jack, a fuse and a switch, with a
-  power light beside the switch. A diode
-  on the power amp board blows the fuse if the supply is reversed.
+  power light beside the switch. A Schottky
+  diode in series on the power amp board blocks a reversed supply.
 - The [attenuator](../attenuator.svg) mounts on the cabinet's back frame
   above the open-back port.
 

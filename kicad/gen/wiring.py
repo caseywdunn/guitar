@@ -131,7 +131,7 @@ notes = [
     'Neither speaker wire is ground: the return passes through R38 on the board. Do not ground it anywhere else.',
     'The panel is not metal, so the boards are grounded only through the wires shown.',
     'Run each pair of wires together. J4-J6 carries low-level signal: keep it short and away from the speaker wires.',
-    'F1 is in the positive lead before SW2. D1 on the power amp board blows F1 if the supply is reversed.',
+    'F1 is in the positive lead before SW2. D1 on the power amp board, in series after J3, blocks a reversed supply.',
 ]
 for i, t in enumerate(notes):
     text(20, 690 + 20 * i, t, size=12, anchor='start', color=INK)
