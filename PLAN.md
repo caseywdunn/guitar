@@ -1000,7 +1000,9 @@ fabrication files. The same command gives the same board every time.
 - Patch areas of 131 spare holes; GND, +36V and VCC test loops are close by.
 - Silkscreen on both sides. Top: references, test point names. Bottom:
   reference and value of each part, connector pin names, name, version, date.
-- Mounting holes kept clear of traces for M3 screw heads.
+- Mounting holes (3.2 mm, unplated) have no copper within 6.5 mm across on either side, so a
+  screw head never bears on solder mask over the ground fill; a 5.8 mm silkscreen ring on the top
+  marks the largest head or washer.
 - Already there: test loops on every node, trimmers for midpoint and idle
   current, jumpers for sag and for current feedback.
 

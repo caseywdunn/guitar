@@ -44,6 +44,10 @@ mm = pcbnew.FromMM
 NAME, REV, AUTHOR, DATE = 'DISCRETE 15', 'A', 'Casey Dunn', '2026-12-25'
 CORNER_R = 2.0      # default board corner radius, mm; a board's 'corner_r' overrides it; 0 for square corners
 SERIAL_BOX = (45.0, 7.5)      # outlined box for a printed serial number label
+# mounting holes (3.2 mm, unplated, for M3): copper kept out to HOLE_CLEAR across, and a silkscreen
+# ring HEAD_MAX across for the largest screw head or washer. The preamp's holes are 3.5 mm from two
+# edges, which is what limits both figures.
+HOLE_CLEAR, HEAD_MAX = 6.5, 5.8
 CHECK = 6.35                  # solid boxes to mark by hand
 CHECKS = ('BUILT', 'TEST')
 FONT = 'Liberation Sans'      # the name only; small text stays in KiCad's stroke font
@@ -529,7 +533,18 @@ def build(spec):
         h.SetReference('MH')
         h.Reference().SetVisible(False)
         h.SetPosition(P(hx, hy))
+        # no copper under the screw head on either side: the ground fill and any track stay
+        # outside HOLE_CLEAR, and a ring on the top marks the largest head or washer
+        for pad in h.Pads():
+            pad.SetLocalClearance(mm(HOLE_CLEAR / 2 - 1.6))
         board.Add(h)
+        ring = pcbnew.PCB_SHAPE(board)
+        ring.SetShape(pcbnew.SHAPE_T_CIRCLE)
+        ring.SetCenter(P(hx, hy))
+        ring.SetEnd(P(hx + HEAD_MAX / 2, hy))
+        ring.SetLayer(pcbnew.F_SilkS)
+        ring.SetWidth(mm(0.15))
+        board.Add(ring)
 
     def shape(layer, kind, a, b, width=0.1):
         s = pcbnew.PCB_SHAPE(board)
