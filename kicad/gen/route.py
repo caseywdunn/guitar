@@ -560,7 +560,7 @@ def main(name):
                 continue
             nid = ids.setdefault(n, len(ids) + 1)
             bb = pad.GetBoundingBox()
-            if n == 'GND' and not ref.startswith('PATCH'):
+            if n == 'GND':
                 grid.near[max(0, int((to_mm(bb.GetTop()) - OY - NEAR) / G)):int((to_mm(bb.GetBottom()) - OY + NEAR) / G) + 2,
                           max(0, int((to_mm(bb.GetLeft()) - OX - NEAR) / G)):int((to_mm(bb.GetRight()) - OX + NEAR) / G) + 2] = 1
             grid.rect(layers, to_mm(bb.GetLeft()) - OX, to_mm(bb.GetTop()) - OY,
@@ -571,7 +571,10 @@ def main(name):
             centre[(n, cell)] = (x, y)
 
     # no vias under the top silkscreen's names, arrows and box lines
-    for d in board.GetDrawings():
+    values = [f.Value() for f in board.GetFootprints() if f.Value().IsVisible() and f.Value().GetLayer() == pcbnew.F_SilkS]
+    values += [g for f in board.GetFootprints() if f.GetReference().startswith('PATCH')
+               for g in f.GraphicalItems() if g.GetClass() == 'PCB_TEXT']        # the patch areas' rail names
+    for d in list(board.GetDrawings()) + values:   # and none under a value printed inside a part's outline
         if d.GetLayer() != pcbnew.F_SilkS:
             continue
         bb = d.GetBoundingBox()
@@ -661,7 +664,7 @@ def main(name):
         print('patch area: no free space found')
 
     pcbgen.tidy_silk(board)
-    silk.declutter(board)             # both sides, now that the vias are known
+    silk.declutter(board, numbers=True)   # both sides, now that the vias are known
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)
 
@@ -724,6 +727,24 @@ def main(name):
         name, len(nets), length[B], length[F], len(vias), len(failed)))
     for n, t in failed:
         print('  NOT ROUTED: %s to the pad at x %.1f, y %.1f' % (n, t[1] * G, t[0] * G))
+    # A ground pad that the tracks have still left short of spokes is joined to the
+    # ground copper solidly instead (more heat to solder, no thin neck).
+    rpt = os.path.join(tempfile.mkdtemp(), 'drc.rpt')
+    subprocess.run(['kicad-cli', 'pcb', 'drc', '--severity-all', '--refill-zones', '-o', rpt, path], capture_output=True)
+    short = set()
+    for blk in open(rpt).read().split('\n['):
+        if blk.startswith('starved_thermal'):
+            short |= {(r, num) for num, r in re.findall(r'PTH pad (\S+) \[GND\] of (\S+)', blk)}
+    for ref, num in sorted(short):
+        for f in board.GetFootprints():
+            if f.GetReference() == ref:
+                for pad in f.Pads():
+                    if pad.GetNumber() == num and pad.GetNetname() == 'GND':
+                        pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    if short:
+        print('solid ground join, for want of spokes: %s' % ' '.join(sorted({'%s.%s' % x for x in short})))
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        pcbnew.SaveBoard(path, board)
     drc(path)
 
 

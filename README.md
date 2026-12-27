@@ -16,6 +16,8 @@ The amplifier is designed and simulated; it has not been built yet.
   stage by stage, and the reasons for each design decision.
 - **[docs/results.md](docs/results.md)** — simulation results set against each design goal,
   with figures, and what simulation does not show.
+- **[docs/preferences.md](docs/preferences.md)** — the design preferences the boards follow:
+  two typefaces, references outside and values inside, blocks, arrows, bench features.
 - **[PLAN.md](PLAN.md)** — working notes: component values, review notes and history.
 - **[builds/](builds/README.md)** — bench records, one file per built device (breadboards and
   serial-numbered boards).

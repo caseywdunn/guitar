@@ -143,7 +143,9 @@ class Side:
             for fld in f.GetFields():
                 if fld.GetLayer() == layer and fld.IsVisible() and fld.GetText():
                     what = fld.GetText() if fld.GetText() == ref else '%s (%s)' % (fld.GetText(), ref)
-                    self.labels.append(Label(fld, what, ref, not ref.startswith(('PATCH', 'MH'))))
+                    # a value printed inside its part's outline stays there; names may move
+                    names = fld.GetText() == ref or ref.startswith('TP')
+                    self.labels.append(Label(fld, what, ref, names and not ref.startswith(('PATCH', 'MH'))))
         for t in board.GetTracks():
             if t.GetClass() == 'PCB_VIA':
                 self.copper.append(('via', rect(t.GetBoundingBox(), GAP)))
@@ -209,13 +211,57 @@ class Side:
         return moved
 
 
-def declutter(board, quiet=False):
+def attach_numbers(side):
+    """Print each transistor's and regulator's part number, and each value that did not fit
+    inside its part's outline (electrolytics), against the part's reference where there is
+    room: right of it, left, below or above. Returns the parts left without."""
+    without = []
+    for f in side.board.GetFootprints():
+        ref = f.GetReference()
+        if f.IsFlipped() or not (ref[0] in 'QURCD' and ref[1:].isdigit()):
+            continue
+        mine = [l for l in side.labels if l.item.GetText() == ref and l.owner == ref]
+        v = f.Value()
+        if not mine or v.GetLayer() != side.layer or v.IsVisible():
+            continue
+        rb, r = mine[0].box, f.Reference()
+        v.SetVisible(True)
+        v.SetTextAngle(r.GetTextAngle())
+        v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+        v.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        lab = Label(v, '%s (%s)' % (v.GetText(), ref), ref, False)
+        w, h = lab.box[2] - lab.box[0], lab.box[3] - lab.box[1]
+        cx, cy, g = (rb[0] + rb[2]) / 2, (rb[1] + rb[3]) / 2, 0.45
+        f.BuildCourtyardCaches()
+        ob = rect(f.GetCourtyard(pcbnew.F_CrtYd).BBox())      # failing that, against the part itself
+        ox, oy = (ob[0] + ob[2]) / 2, (ob[1] + ob[3]) / 2
+        for x, y in ((rb[2] + g + w / 2, cy), (rb[0] - g - w / 2, cy), (cx, rb[3] + g + h / 2), (cx, rb[1] - g - h / 2),
+                     (rb[0] + w / 2, rb[3] + g + h / 2), (rb[2] - w / 2, rb[3] + g + h / 2),
+                     (rb[0] + w / 2, rb[1] - g - h / 2), (rb[2] - w / 2, rb[1] - g - h / 2),
+                     (ox, ob[3] + g + h / 2), (ox, ob[1] - g - h / 2), (ob[2] + g + w / 2, oy), (ob[0] - g - w / 2, oy),
+                     (ob[0] + w / 2, ob[3] + g + h / 2), (ob[2] - w / 2, ob[3] + g + h / 2),
+                     (ob[0] + w / 2, ob[1] - g - h / 2), (ob[2] - w / 2, ob[1] - g - h / 2)):
+            v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(x), pcbnew.FromMM(y)))
+            lab.box = lab.start = lab.measure()
+            if not side.trouble(lab):
+                side.labels.append(lab)
+                break
+        else:
+            v.SetVisible(False)
+            without.append(ref)
+    return without
+
+
+def declutter(board, quiet=False, numbers=False):
     """Clear both sides; print what moved and what still collides. Returns the collisions left."""
     left = []
     for layer, side_name in SIDES.items():
         s = Side(board, layer)
         before = len(s.audit())
         moved = s.declutter()
+        if numbers and layer == pcbnew.F_SilkS:
+            none = attach_numbers(s)
+            print('part numbers and can values beside their references%s' % ('; no room for ' + ' '.join(sorted(none)) if none else ''))
         after = s.audit()
         print('silkscreen %s: %d labels collided, %d moved, %d still collide' % (side_name, before, moved, len(after)))
         if not quiet:

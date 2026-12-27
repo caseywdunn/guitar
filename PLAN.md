@@ -577,7 +577,7 @@ simulated THD as a lower bound.
 - Both boards stand perpendicular to the panel, component side up,
   and pass through the 296 x 92 mm opening in the back frame. Trial
   placement (kicad/gen/pcbgen.py, unrouted): the preamp fits on
-  150 x 87 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
+  150 x 92 mm (60 mm before the bench fixtures, insert points and marking strip were added) and the power amp on 125 x 80 mm.
 - Still open: the heatsink and how it is fixed, the angle brackets (since replaced by laser-cut ribs, see "Board supports")
   that hold the power amp board to the panel (their panel holes are
   marked but not cut), routing, and pad sizes for home etching.
@@ -975,7 +975,7 @@ fabrication files. The same command gives the same board every time.
 
 | Item | Value |
 |---|---|
-| Board | 125 x 123 mm, two layers, 1.6 mm, 1 oz |
+| Board | 125 x 126 mm, two layers, 1.6 mm, 1 oz |
 | Traces | 0.5 mm signal; 1.2 mm for the supply, midpoint, emitter and speaker nets |
 | Clearance | 0.4 mm or more between copper of different nets; 0.6 mm to the board edge |
 | Vias | 33, 1.2 mm pad, 0.6 mm hole |
@@ -1020,7 +1020,7 @@ C26 especially).
 
 ## Preamp board, routed (24 December 2026)
 
-`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 87 mm, same board
+`/usr/bin/python3 kicad/gen/route.py preamp`. 150 x 92 mm, same board
 rules as the power amp. 35 nets, 1244 mm of trace on the bottom, 184 mm on
 top, 16 vias, patch area of 12 x 4 holes. The input jack and stage 1 are at
 one end and the output pads at the other. Design rule check with zones
@@ -1215,7 +1215,7 @@ two have the same envelope and pin spacing.
   rise, with under 2 mm to spare through the panel opening.
 
 The board grew from 125 x 80 to 125 x 110 mm to take them (95 mm at first,
-then 110 mm to open up the spacing, and 123 mm on 26 December 2026 for the
+then 110 mm to open up the spacing, and 126 mm on 26 December 2026 for the
 stage boxes described below). It cannot grow wider: the two boards
 and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 
@@ -1223,11 +1223,12 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   from the sag resistor R37, 5.9 mm between the two heatsinks, 1.1 mm from
   the corner of J3, about 7 mm from the back patch area and 3.7 mm from the
   board edge. The blocks were respaced on 26 December 2026 so the boxes
-  have even gaps, which moved the heatsinks 3.3 mm back and 1 mm right.
+  have even gaps and room for part references, which moved the heatsinks
+  6.3 mm back and 1 mm right in all.
 - In the cabinet the heatsink tops are 39 mm below the underside of the
-  speaker magnet and the heatsinks start 2 mm behind its back (17 mm before
-  the board grew to 123 mm). The board's front edge reaches 14 mm under the
-  magnet, 77 mm below it. The preamp, 87 mm deep, stops 22 mm short of the
+  speaker magnet and the heatsinks reach 1 mm under its back edge (they were
+  17 mm clear of it before the board grew). The board's front edge reaches
+  17 mm under the magnet, 77 mm below it. The preamp, 92 mm deep, stops 17 mm short of the
   magnet's back. From the cabinet model, not measured.
 - **Ground joins (26 December 2026).** Ground pads join the ground copper
   through four spokes. Tracks run close to a ground pad used to cut spokes
@@ -1237,6 +1238,19 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   power terminal J3 and the power link pads J8 and J5, and the preamp's
   auxiliary power header J10) join the copper solidly instead; they take
   more heat to solder.
+- **Values inside, references outside (26 December 2026).** On the top, each
+  resistor's and unpolarised capacitor's value is printed inside its
+  outline, where it guides assembly and is then covered; its reference is
+  printed beside it, so it can be read for probing on a built board.
+  Electrolytics' values, and transistors' and regulators' part numbers,
+  are printed in small text against the reference where there is room
+  (`silk.attach_numbers`); there is none for U1 (78L24) on the preamp or
+  C24 on the power amp. D1's part number is inside its outline. All values
+  remain on the bottom and the legend.
+  Rows of parts are 2.3 mm apart to leave a line for references, which is
+  why the boards grew to 150 x 92 and 125 x 126 mm. A ground pad that
+  routing leaves short of spokes is given a solid join automatically
+  (Q9 pin 2 on the power amp).
 - **Silkscreen collisions (26 December 2026).** `kicad/gen/silk.py` checks
   every label on both sides against pads, holes, vias, other labels,
   silkscreen lines (boxes, arrows and part outlines) and the board edge,

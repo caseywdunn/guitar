@@ -197,8 +197,8 @@ build works. Each is a jumper or a header.
 
 ## Construction
 
-- Two boards, [preamp](../kicad/render/preamp_3d.png) (150 x 87 mm) and
-  [power amp](../kicad/render/poweramp_3d.png) (125 x 123 mm), stand behind
+- Two boards, [preamp](../kicad/render/preamp_3d.png) (150 x 92 mm) and
+  [power amp](../kicad/render/poweramp_3d.png) (125 x 126 mm), stand behind
   the rear [amp panel](../amp_panel.svg). The pots and input jack are
   board-mounted on the preamp's front edge and hold it to the panel.
 - Power comes in on the panel through a DC jack, a fuse and a switch, with a

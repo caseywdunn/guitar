@@ -32,11 +32,13 @@ OUT = os.path.abspath(os.path.join(HERE, '..'))
 SYSLIB = '/usr/share/kicad/footprints/'
 BLOCK_MARGIN, BLOCK_TEXT = 0.5, 1.5     # functional block boxes: gap round the parts, name height
 BLOCK_HEAD = 2.4                        # band inside the top of a box for its name
+VALUE_TEXT = 0.7                  # part values printed inside their outlines
 BLOCK_LINE, BLOCK_R = 0.3, 1.2          # box line width and corner radius
 CONTROL_TEXT, CONTROL_Y = 1.25, 7.7     # control names: height, and distance from the board's front edge
 ARROW_LINE, ARROW_HEAD = 0.5, (1.8, 1.8)    # signal arrows: shaft width; head length and width
 OX, OY = 40.0, 40.0          # board origin on the page
-GAP = 0.9                    # extra space between courtyards, mm
+GAP = 0.9                    # extra space between courtyards in a row, mm
+ROW_GAP = 2.3                # between rows: room for a line of part references
 mm = pcbnew.FromMM
 NAME, REV, AUTHOR, DATE = 'DISCRETE 15', 'A', 'Casey Dunn', '2026-12-25'
 CORNER_R = 2.0      # default board corner radius, mm; a board's 'corner_r' overrides it; 0 for square corners
@@ -220,13 +222,18 @@ def tidy_silk(board):
         own = box(f.GetCourtyard(pcbnew.F_CrtYd).BBox())
         if own[2] - own[0] <= 0:
             own = box(f.GetBoundingBox(False, False))
-        p = field.GetPosition()
-        inside = own[0] < t(p.x) < own[2] and own[1] < t(p.y) < own[3]
-        if inside and len(list(f.Pads())) == 2 and not name.startswith(('TP', 'JP', 'J')):
-            placed.append(box(field.GetBoundingBox(), 0.1))     # printed under the part's body: leave it
-            continue
-        todo.append((f, field, own))
-    for f, field, own in sorted(todo, key=lambda q: (q[2][1], q[2][0])):
+        todo.append((f, field, own, False))
+        if name[0] in 'QU' and name[1:].isdigit():
+            # a transistor's or regulator's part number, where there is room for it
+            v = f.Value()
+            v.SetLayer(pcbnew.F_SilkS)
+            v.SetVisible(True)
+            v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
+            v.SetTextThickness(mm(0.11))
+            v.SetVisible(False)                   # silk.py sets it against the reference once that has settled
+    numbers = []
+    # references first, so a part number never takes a reference's place
+    for f, field, own, extra in sorted(todo, key=lambda q: (q[3], q[2][1], q[2][0])):
         size = t(field.GetTextSize().x)
         w, h = len(field.GetText()) * size * 0.95 + 0.3, size * 1.35
         cx, cy = (own[0] + own[2]) / 2, (own[1] + own[3]) / 2
@@ -253,10 +260,62 @@ def tidy_silk(board):
             moved += 1
             break
         else:
+            if extra:
+                field.SetVisible(False)           # no room: the number is on the bottom and the legend
+                numbers.append(f.GetReference())
+                continue
             placed.append(box(field.GetBoundingBox(), 0.1))
             stuck.append(f.GetReference())
     print('silkscreen: %d labels placed clear, %d left where they were%s' % (
         moved, len(stuck), ' (' + ' '.join(sorted(stuck)) + ')' if stuck else ''))
+    if numbers:
+        print('silkscreen: no room for the part number of %s' % ' '.join(sorted(numbers)))
+
+
+def inside_values(board):
+    """Print each resistor's and unpolarised capacitor's value inside its outline on the top.
+
+    It guides assembly and is then covered by the part; the reference goes
+    beside the part (tidy_silk), where it can still be read for probing.
+    Done before routing, so that no via is put under a value."""
+    t = pcbnew.ToMM
+
+    def box(bb, grow=0.0):
+        return (t(bb.GetLeft()) - grow, t(bb.GetTop()) - grow, t(bb.GetRight()) + grow, t(bb.GetBottom()) + grow)
+
+    def hit(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    for f in board.GetFootprints():
+        name = f.GetReference()
+        v = f.Value()
+        if v.GetLayer() in (pcbnew.F_Fab, pcbnew.B_Fab):
+            v.SetVisible(False)
+        if f.IsFlipped() or not (name[0] in 'RCD' and name[1:].isdigit() and len(list(f.Pads())) == 2):
+            continue
+        if str(f.GetFPID().GetLibItemName()).startswith('CP_'):
+            # a round can's outline is full of pads and polarity marks: silk.py prints
+            # its value against its reference instead, where there is room
+            v.SetLayer(pcbnew.F_SilkS)
+            v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
+            v.SetTextThickness(mm(0.11))
+            v.SetVisible(False)
+            continue
+        f.BuildCourtyardCaches()
+        own = box(f.GetCourtyard(pcbnew.F_CrtYd).BBox())
+        tall = own[3] - own[1] > own[2] - own[0]
+        v.SetLayer(pcbnew.F_SilkS)
+        v.SetVisible(True)
+        v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
+        v.SetTextThickness(mm(0.11))
+        v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+        v.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+        v.SetTextAngleDegrees(90 if tall else 0)
+        v.SetPosition(pcbnew.VECTOR2I(mm((own[0] + own[2]) / 2), mm((own[1] + own[3]) / 2)))
+        vb = box(v.GetBoundingBox(), -0.12)
+        fits = vb[0] > own[0] and vb[1] > own[1] and vb[2] < own[2] and vb[3] < own[3]
+        if not fits or any(hit(vb, box(p.GetBoundingBox(), 0.1)) for p in f.Pads()):
+            v.SetVisible(False)                   # no room inside: the value stays on the bottom and the legend
 
 
 def bottom_silk(board):
@@ -365,7 +424,7 @@ def build(spec):
             box = add(ref, cx, cy, rot, corner=True, bottom=bool(bottom))
             if box[2] > x0 + width and cx > x0:      # wrap to the next row
                 fp = board.FindFootprintByReference(ref)
-                cx, cy, rowh = x0, cy + rowh + GAP, 0.0
+                cx, cy, rowh = x0, cy + rowh + ROW_GAP, 0.0
                 dx, dy = cx - box[0], cy - box[1]
                 fp.Move(pcbnew.VECTOR2I(mm(dx), mm(dy)))
                 box = (box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy)
@@ -398,6 +457,7 @@ def build(spec):
     legend(board)
     rework_pads(board)
     bottom_silk(board)
+    inside_values(board)
 
     for fpid, ref, ex, ey, erot in spec.get('extras', []):      # heatsinks: on the board, not in the schematic
         e = load(fpid)
