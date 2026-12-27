@@ -124,5 +124,8 @@ svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%gmm" height="%gmm" viewB
        '.ref{stroke:#0000ff;stroke-dasharray:2 1}'
        '.lbl{font-family:sans-serif;fill:#0000ff}</style>\n%s\n</svg>\n') % (
     w + 2 * MARGIN, h + 2 * MARGIN, w + 2 * MARGIN, h + 2 * MARGIN, '\n'.join(el))
+import cutnote
+svg = cutnote.stamp(svg, 'amp_panel.svg: Discrete 15 amp panel', cutnote.ACRYLIC,
+                    ('Cut sizes allow for a %.3f mm kerf.' % KERF,))
 open(OUT, 'w').write(svg)
 print('wrote', OUT)

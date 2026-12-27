@@ -88,7 +88,7 @@ def main():
                   % (ox + 18, oy + 15, name, board))
         y += L.RIB_FRONT + 6
         wmax = max(wmax, depth)
-    for i, t in enumerate(('3 mm sheet, same as the panel.', 'Tabs at left go through the panel;',
+    for i, t in enumerate(('3 mm acrylic, same as the panel.', 'Tabs at left go through the panel;',
                            'the board sits on the raised lands on top.',
                            'M3 x 10 screw and M3 nut in every slot: 10 in all.')):
         el.append('<text x="8" y="%.1f" class="lbl" style="font-size:3.5px">%s</text>' % (y + 2 + 5 * i, t))
@@ -96,6 +96,9 @@ def main():
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%gmm" height="%gmm" viewBox="0 0 %g %g">\n'
            '<style>path{fill:none;stroke:#ff0000;stroke-width:0.2}'
            '.lbl{font-family:sans-serif;fill:#0000ff}</style>\n%s\n</svg>\n') % (w, h, w, h, '\n'.join(el))
+    import cutnote
+    svg = cutnote.stamp(svg, 'brackets.svg: Discrete 15 board supports, four ribs', cutnote.ACRYLIC,
+                        ('Cut sizes allow for a %.3f mm kerf.' % KERF,))
     open(OUT, 'w').write(svg)
     print('wrote', OUT)
 

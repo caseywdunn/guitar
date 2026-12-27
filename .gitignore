@@ -10,3 +10,4 @@ tmp/
 tools/.suppliers.json
 .~lock.*#
 kicad/gen/.route/
+order/

@@ -401,7 +401,8 @@ Optional additions:
 ## Mechanical Construction
 
 - Approximately 14 x 13 x 8-inch cabinet.
-- 1/2-inch Baltic birch plywood.
+- Plywood, 6.12 mm thick as measured (not 1/2 inch); the finger joints in
+  `cabinet.svg` are drawn 6.10 mm deep.
 - Partially open back.
 - Removable metal amplifier chassis.
 - Separate preamplifier, power amplifier, and optional effects boards.

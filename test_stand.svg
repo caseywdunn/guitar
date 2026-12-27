@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="356.8mm" height="385mm" viewBox="0 0 356.8 385">
+<svg xmlns="http://www.w3.org/2000/svg" width="356.8mm" height="417mm" viewBox="0 0 356.8 417" data-drawing-height="385">
 <style>path{fill:none;stroke:#ff0000;stroke-width:0.2}.ref{stroke:#0000ff;stroke-dasharray:2 1}.lbl{font-family:sans-serif;fill:#0000ff}</style>
 <path d="M7.937,146.064 L206.064,146.064 L206.064,127.936 L187.436,127.936 L187.436,136.936 L184.564,136.936 L184.564,127.936 L131.031,127.936 L80.064,60.979 L80.064,5.937 L55.937,5.937 L55.937,10.963 L60.563,10.963 L60.563,9.463 L63.837,9.463 L63.837,10.963 L68.936,10.963 L68.936,15.037 L63.837,15.037 L63.837,16.537 L60.563,16.537 L60.563,15.037 L55.937,15.037 L55.937,135.936 L52.813,135.936 L52.813,85.936 L40.716,85.936 L7.937,135.981 Z"/>
 <text x="86.0" y="96.0" class="lbl" style="font-size:4px">test stand foot 1 of 2</text>
@@ -12,6 +12,13 @@
 <text x="118.4" y="317.0" class="lbl" style="font-size:4px">cross rail: slots down, into the slots in the feet</text>
 <path d="M7.936,331.937 L16.064,331.937 L16.064,346.937 L340.736,346.937 L340.736,331.937 L348.864,331.937 L348.864,367.063 L334.837,367.063 L334.837,357.063 L331.964,357.063 L331.964,367.063 L24.837,367.063 L24.837,357.063 L21.964,357.063 L21.964,367.063 L7.936,367.063 Z"/>
 <text x="68.4" y="356.0" class="lbl" style="font-size:4px">sill: slots down, into the grooves in the feet; the panel rests on it between the ears</text>
-<text x="8" y="375.0" class="lbl" style="font-size:3.5px">3 mm sheet. Free standing: drop the sill and the rail into the feet, then set the panel in the grooves.</text>
+<text x="8" y="375.0" class="lbl" style="font-size:3.5px">3 mm acrylic. Free standing: drop the sill and the rail into the feet, then set the panel in the grooves.</text>
 <text x="8" y="380.0" class="lbl" style="font-size:3.5px">Optional: an M4 x 12 screw and nut through each upper corner hole of the panel. The panel sits 20 mm above the bench.</text>
+<g id="cut-note" style="font:4px sans-serif;fill:#0000ff;stroke:none">
+<text x="6.0" y="392.6" style="font-weight:bold">test_stand.svg: Discrete 15 bench test stand</text>
+<text x="6.0" y="398.2" style="font-weight:bold">MATERIAL: 3 mm acrylic</text>
+<text x="6.0" y="403.8">Cut sizes allow for a 0.127 mm kerf.</text>
+<text x="6.0" y="409.4">Red lines: cut.</text>
+<text x="6.0" y="415.0">Blue (labels, dashed outlines, this note): do not cut.</text>
+</g>
 </svg>

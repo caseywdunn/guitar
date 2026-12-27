@@ -109,7 +109,7 @@ def main():
     el.append('<text x="%.1f" y="%.1f" class="lbl" style="font-size:4px">sill: slots down, into the grooves in the feet; the panel rests on it between the ears</text>'
               % (cx - 110, y + EAR + 9))
     y += LIFT + EAR + 8
-    for i, t in enumerate(('3 mm sheet. Free standing: drop the sill and the rail into the feet, then set the panel in the grooves.',
+    for i, t in enumerate(('3 mm acrylic. Free standing: drop the sill and the rail into the feet, then set the panel in the grooves.',
                            'Optional: an M4 x 12 screw and nut through each upper corner hole of the panel. The panel sits %d mm above the bench.' % LIFT)):
         el.append('<text x="8" y="%.1f" class="lbl" style="font-size:3.5px">%s</text>' % (y + 5 * i, t))
     h = y + 10
@@ -117,6 +117,9 @@ def main():
            '<style>path{fill:none;stroke:#ff0000;stroke-width:0.2}'
            '.ref{stroke:#0000ff;stroke-dasharray:2 1}'
            '.lbl{font-family:sans-serif;fill:#0000ff}</style>\n%s\n</svg>\n') % (w, h, w, h, '\n'.join(el))
+    import cutnote
+    svg = cutnote.stamp(svg, 'test_stand.svg: Discrete 15 bench test stand', cutnote.ACRYLIC,
+                        ('Cut sizes allow for a %.3f mm kerf.' % KERF,))
     open(OUT, 'w').write(svg)
     print('wrote', OUT)
 
