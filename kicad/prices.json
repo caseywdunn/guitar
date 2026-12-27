@@ -2486,6 +2486,85 @@
    "Stock": "9209"
   }
  },
+ "FG28C0G1H101JNT00": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.22
+    ],
+    [
+     10,
+     0.125
+    ],
+    [
+     50,
+     0.0898
+    ],
+    [
+     100,
+     0.0788
+    ],
+    [
+     500,
+     0.06046
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 100PF 50V C0G RADIAL",
+   "DigiKey": "445-FG28C0G1H101JNT00-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H101JNT00",
+   "Manufacturer": "TDK",
+   "Price1": "$0.22",
+   "Price10": "$0.12",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.27
+    ],
+    [
+     10,
+     0.108
+    ],
+    [
+     100,
+     0.079
+    ],
+    [
+     500,
+     0.06
+    ],
+    [
+     5000,
+     0.059
+    ],
+    [
+     10000,
+     0.058
+    ],
+    [
+     25000,
+     0.057
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H101JNT00",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H101JNT0",
+   "Price1": "$0.27",
+   "Price10": "$0.108",
+   "Status": "",
+   "Stock": "4871"
+  }
+ },
  "FG28C0G1H101JNT06": {
   "digikey": {
    "Breaks": [
@@ -2559,6 +2638,93 @@
    "Price10": "$0.097",
    "Status": "",
    "Stock": "2547"
+  }
+ },
+ "FG28C0G1H221JNT00": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.23
+    ],
+    [
+     10,
+     0.132
+    ],
+    [
+     50,
+     0.0948
+    ],
+    [
+     100,
+     0.0834
+    ],
+    [
+     500,
+     0.0642
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 220PF 50V C0G RADIAL",
+   "DigiKey": "445-FG28C0G1H221JNT00-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H221JNT00",
+   "Manufacturer": "TDK",
+   "Price1": "$0.23",
+   "Price10": "$0.13",
+   "Status": "Active",
+   "Stock": "1121"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.23
+    ],
+    [
+     10,
+     0.095
+    ],
+    [
+     100,
+     0.084
+    ],
+    [
+     500,
+     0.064
+    ],
+    [
+     1000,
+     0.059
+    ],
+    [
+     2500,
+     0.058
+    ],
+    [
+     5000,
+     0.057
+    ],
+    [
+     10000,
+     0.055
+    ],
+    [
+     25000,
+     0.054
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H221JNT00",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H221JNT0",
+   "Price1": "$0.23",
+   "Price10": "$0.095",
+   "Status": "",
+   "Stock": "4600"
   }
  },
  "FG28C0G1H221JNT06": {
@@ -2648,6 +2814,89 @@
    "Stock": "5451"
   }
  },
+ "FG28C0G1H471JNT00": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.25
+    ],
+    [
+     10,
+     0.143
+    ],
+    [
+     50,
+     0.103
+    ],
+    [
+     100,
+     0.0906
+    ],
+    [
+     500,
+     0.0698
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 470PF 50V C0G RADIAL",
+   "DigiKey": "445-181757-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H471JNT00",
+   "Manufacturer": "TDK",
+   "Price1": "$0.25",
+   "Price10": "$0.14",
+   "Status": "Active",
+   "Stock": "6301"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.25
+    ],
+    [
+     10,
+     0.103
+    ],
+    [
+     100,
+     0.091
+    ],
+    [
+     500,
+     0.069
+    ],
+    [
+     1000,
+     0.061
+    ],
+    [
+     2500,
+     0.06
+    ],
+    [
+     10000,
+     0.057
+    ],
+    [
+     25000,
+     0.055
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H471JNT00",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H471JNT0",
+   "Price1": "$0.25",
+   "Price10": "$0.103",
+   "Status": "",
+   "Stock": "4345"
+  }
+ },
  "FG28C0G1H471JNT06": {
   "digikey": {
    "Breaks": [
@@ -2725,6 +2974,93 @@
    "Price10": "$0.105",
    "Status": "",
    "Stock": "12171"
+  }
+ },
+ "FG28C0G1H561JNT00": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.15
+    ],
+    [
+     50,
+     0.1084
+    ],
+    [
+     100,
+     0.0954
+    ],
+    [
+     500,
+     0.0737
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 560PF 50V C0G RADIAL",
+   "DigiKey": "445-180205-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H561JNT00",
+   "Manufacturer": "TDK",
+   "Price1": "$0.26",
+   "Price10": "$0.15",
+   "Status": "Not For New Designs",
+   "Stock": "4302"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.109
+    ],
+    [
+     100,
+     0.096
+    ],
+    [
+     500,
+     0.073
+    ],
+    [
+     1000,
+     0.065
+    ],
+    [
+     2500,
+     0.064
+    ],
+    [
+     5000,
+     0.056
+    ],
+    [
+     10000,
+     0.053
+    ],
+    [
+     25000,
+     0.052
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H561JNT00",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H561JNT0",
+   "Price1": "$0.26",
+   "Price10": "$0.109",
+   "Status": "NRND",
+   "Stock": "516"
   }
  },
  "FG28C0G1H561JNT06": {

@@ -800,10 +800,10 @@ def yageo_mfr25(value):
 
 # value -> (manufacturer, part number, note). Checked on Digi-Key, 26 December 2026
 CERAMIC = {
-    '100p': ('TDK', 'FG28C0G1H101JNT06', ''),
-    '220p': ('TDK', 'FG28C0G1H221JNT06', ''),
-    '470p': ('TDK', 'FG28C0G1H471JNT06', ''),
-    '560p': ('TDK', 'FG28C0G1H561JNT06', ''),
+    '100p': ('TDK', 'FG28C0G1H101JNT00', ''),
+    '220p': ('TDK', 'FG28C0G1H221JNT00', ''),
+    '470p': ('TDK', 'FG28C0G1H471JNT00', ''),
+    '560p': ('TDK', 'FG28C0G1H561JNT00', ''),
 }
 FILMS = {
     '22n': ('WIMA', 'MKS2C022201A00JSSD'),

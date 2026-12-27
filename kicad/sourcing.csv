@@ -1,14 +1,14 @@
 MPN,Qty per amp,Qty for 2 amps,Order qty,Mouser stock,Mouser price,Mouser total,Mouser status,Mouser part,DigiKey stock,DigiKey price,DigiKey total,DigiKey status,DigiKey part,Description
 MKS2C022201A00JSSD,3,6,6,6610,$0.63,$3.78,,505-MKS20.022/63/5,8514,$1.10,$6.60,Active,4499-MKS2C022201A00JSSD-ND,Film Capacitors 63V .022uF 5%
-FG28C0G1H221JNT06,1,2,10,5451,$0.11,$1.09,,810-FG28C0G1H221JNT6,13230,$0.15,$1.51,Active,445-173486-1-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm
+FG28C0G1H221JNT00,1,2,10,4600,$0.0950,$0.95,,810-FG28C0G1H221JNT0,1121,$0.13,$1.32,Active,445-FG28C0G1H221JNT00-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm
 R82DC4100AA60J,4,8,8,3710,$0.62,$4.96,,80-R82DC4100AA60J,3482,$0.62,$4.96,Active,399-5860-ND,Film Capacitors 63V 1 uF 105C 5% 2 Pin LS=5 mm AEC-Q200
-FG28C0G1H471JNT06,1,2,10,12171,$0.10,$1.05,,810-FG28C0G1H471JNT6,10295,$0.15,$1.46,Active,445-173500-1-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm
+FG28C0G1H471JNT00,1,2,10,4345,$0.10,$1.03,,810-FG28C0G1H471JNT0,6301,$0.14,$1.43,Active,445-181757-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm
 MKS2C031001A00JSSD,6,12,12,13391,$0.32,$3.85,,505-MKS20.1/63/5,6649,$0.40,$4.79,Active,1928-MKS2C031001A00JSSD-ND,Film Capacitors .1UF      63V   5%
 MKS2C024701A00JSSD,1,2,2,6965,$0.63,$1.26,,505-MKS20.047/63/5,5310,$0.93,$1.85,Active,4499-MKS2C024701A00JSSD-ND,Film Capacitors 63 VDC 0.047 uF 5%
 860160672009,4,8,10,22475,$0.14,$1.40,,710-860160672009,40321,$0.14,$1.40,Active,732-9587-1-ND,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 10uF 20% Radial
 860160672011,1,2,10,5052,$0.15,$1.50,,710-860160672011,4363,$0.15,$1.50,Active,732-9589-1-ND,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 22uF 20% Radial
 UPW1H101MPD,4,8,10,802,$0.26,$2.59,,647-UPW1H101MPD,12534,$0.32,$3.21,Not For New Designs,493-1899-ND,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 100uF AEC-Q200
-FG28C0G1H561JNT06,1,2,10,1830,$0.11,$1.11,NRND,810-FG28C0G1H561JNT6,2650,$0.15,$1.53,Not For New Designs,445-173504-1-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm
+FG28C0G1H561JNT00,1,2,10,516,$0.11,$1.09,NRND,810-FG28C0G1H561JNT0,4302,$0.15,$1.50,Not For New Designs,445-180205-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm
 NMJ4HCD2,1,2,2,3776,$2.23,$4.46,,550-12202,4118,$10.93,$21.86,Active,3937-NMJ4HCD2-ND,Phone Connectors 2C MONO 2-SPST NC
 2N3904BU,2,4,10,3798,$0.18,$1.79,,512-2N3904BU,247210,$0.19,$1.89,Active,2N3904FS-ND,Bipolar Transistors - BJT NPN Transistor General Purpose
 MMBFJ201,2,4,10,84940,$0.26,$2.57,,512-MMBFJ201,103059,$0.35,$3.54,Active,MMBFJ201CT-ND,JFETs N-Channel Transistor General Purpose
@@ -34,7 +34,7 @@ PTD901-2015K-A104,3,6,6,448,$1.93,$11.58,,652-PTD901-2015KA104,586,$1.93,$11.58,
 L78L24ACZ-AP,1,2,10,1509,$0.21,$2.14,,511-L78L24ACZ-AP,7760,$0.21,$2.14,Active,497-7283-1-ND,Linear Voltage Regulators Pos Vltg regulators
 L78L12ACZ-AP,1,2,10,3879,$0.25,$2.46,,511-L78L12ACZ-AP,139,$0.23,$2.32,Active,497-15784-1-ND,Linear Voltage Regulators 12V 0.1A Positive
 UHE1H221MPD,1,2,2,49158,$0.69,$1.38,,647-UHE1H221MPD,63098,$0.73,$1.46,Active,493-1609-ND,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 220uF 10x16 20% 5LS
-FG28C0G1H101JNT06,1,2,10,2547,$0.0970,$0.97,,810-FG28C0G1H101JNT6,13821,$0.14,$1.35,Active,445-173472-1-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
+FG28C0G1H101JNT00,1,2,10,4871,$0.11,$1.08,,810-FG28C0G1H101JNT0,0,$0.12,$1.25,Active,445-FG28C0G1H101JNT00-ND,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
 UHW1H222MHD,1,2,2,2261,$3.93,$7.86,,647-UHW1H222MHD,19299,$4.21,$8.42,Active,493-6944-ND,Aluminum Electrolytic Capacitors - Radial Leaded 2200uF 50 Volts 20%
 50PK4700MEFC18X40,1,2,2,892,$4.00,$8.00,,232-50PK4700MEFC18X4,6983,$4.00,$8.00,Active,1189-1397-ND,Aluminum Electrolytic Capacitors - Radial Leaded GENERAL PURPOSE ELECTROLYTIC CAPACITORS
 SB560-E3/54,1,2,2,976,$1.07,$2.14,,625-SB560-E3,72758,$1.26,$2.52,Active,SB560-E3/54GICT-ND,Schottky Diodes & Rectifiers 5.0 Amp 60 Volt 220A IFSM @ 8.3ms
@@ -70,4 +70,4 @@ LEDCR-174,1,2,2,1702,$0.89,$1.78,,144-LEDCR-174,3428,$0.89,$1.78,Active,RPC1751-
 60900213421,11,22,100,332177,$0.26,$26.30,,710-60900213421,92411,$0.25,$24.99,Active,732-2678-ND,Headers & Wire Housings WR-PHD 2.54mm Jumper with Test Point
 0001.2509,1,2,4,11796,$0.86,$3.44,,693-0001.2509,13711,$1.03,$4.12,Active,486-1773-ND,"Cartridge Fuses SPT 5x20 Fuse, Footprint/size: 5x20.mm, Rated current: 3.15A, Mounting:cartridge, Fuse characteristic: time lag, Version: 00"
 61304011121,1,2,2,31649,$1.53,$3.06,,710-61304011121,25197,$1.46,$2.92,Active,732-5334-ND,Headers & Wire Housings WR-PHD 2.54mm Hdr 40 P Single Str Gold
-TOTAL,182,364,976,,,$277.76,,,,,$268.57,,,"lines with no price: Mouser 0, Digi-Key 4; without rounding up: Mouser $229.23, Digi-Key $217.74"
+TOTAL,182,364,976,,,$277.69,,,,,$268.22,,,"lines with no price: Mouser 0, Digi-Key 4; without rounding up: Mouser $229.25, Digi-Key $217.66"

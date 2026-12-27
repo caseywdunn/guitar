@@ -7944,7 +7944,7 @@
 				)
 			)
 		)
-		(property "MPN" "FG28C0G1H221JNT06"
+		(property "MPN" "FG28C0G1H221JNT00"
 			(at 127 137.16 0)
 			(hide yes)
 			(effects
@@ -9215,7 +9215,7 @@
 				)
 			)
 		)
-		(property "MPN" "FG28C0G1H471JNT06"
+		(property "MPN" "FG28C0G1H471JNT00"
 			(at 226.06 132.08 0)
 			(hide yes)
 			(effects
@@ -17163,7 +17163,7 @@
 				)
 			)
 		)
-		(property "MPN" "FG28C0G1H561JNT06"
+		(property "MPN" "FG28C0G1H561JNT00"
 			(at 35.56 195.58 0)
 			(hide yes)
 			(effects

@@ -1,14 +1,14 @@
 Mouser Part Number,Quantity,Manufacturer Part Number,Description
 505-MKS20.022/63/5,6,MKS2C022201A00JSSD,Film Capacitors 63V .022uF 5%
-810-FG28C0G1H221JNT6,10,FG28C0G1H221JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm
+810-FG28C0G1H221JNT0,10,FG28C0G1H221JNT00,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm
 80-R82DC4100AA60J,8,R82DC4100AA60J,Film Capacitors 63V 1 uF 105C 5% 2 Pin LS=5 mm AEC-Q200
-810-FG28C0G1H471JNT6,10,FG28C0G1H471JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm
+810-FG28C0G1H471JNT0,10,FG28C0G1H471JNT00,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm
 505-MKS20.1/63/5,12,MKS2C031001A00JSSD,Film Capacitors .1UF      63V   5%
 505-MKS20.047/63/5,2,MKS2C024701A00JSSD,Film Capacitors 63 VDC 0.047 uF 5%
 710-860160672009,10,860160672009,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 10uF 20% Radial
 710-860160672011,10,860160672011,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 22uF 20% Radial
 647-UPW1H101MPD,10,UPW1H101MPD,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 100uF AEC-Q200
-810-FG28C0G1H561JNT6,10,FG28C0G1H561JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm
+810-FG28C0G1H561JNT0,10,FG28C0G1H561JNT00,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm
 550-12202,2,NMJ4HCD2,Phone Connectors 2C MONO 2-SPST NC
 512-2N3904BU,10,2N3904BU,Bipolar Transistors - BJT NPN Transistor General Purpose
 512-MMBFJ201,10,MMBFJ201,JFETs N-Channel Transistor General Purpose
@@ -34,7 +34,7 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 511-L78L24ACZ-AP,10,L78L24ACZ-AP,Linear Voltage Regulators Pos Vltg regulators
 511-L78L12ACZ-AP,10,L78L12ACZ-AP,Linear Voltage Regulators 12V 0.1A Positive
 647-UHE1H221MPD,2,UHE1H221MPD,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 220uF 10x16 20% 5LS
-810-FG28C0G1H101JNT6,10,FG28C0G1H101JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
+810-FG28C0G1H101JNT0,10,FG28C0G1H101JNT00,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
 647-UHW1H222MHD,2,UHW1H222MHD,Aluminum Electrolytic Capacitors - Radial Leaded 2200uF 50 Volts 20%
 232-50PK4700MEFC18X4,2,50PK4700MEFC18X40,Aluminum Electrolytic Capacitors - Radial Leaded GENERAL PURPOSE ELECTROLYTIC CAPACITORS
 625-SB560-E3,2,SB560-E3/54,Schottky Diodes & Rectifiers 5.0 Amp 60 Volt 220A IFSM @ 8.3ms
