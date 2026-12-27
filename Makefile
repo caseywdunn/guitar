@@ -1,6 +1,7 @@
 # Discrete 15: rebuild what is out of date, and collect the files to send out.
 #
-#   make            everything below that is out of date
+#   make            everything below that is out of date: schematics, boards, cut files,
+#                   parts lists, the pictures in kicad/render and the wiring diagram
 #   make order      the same, then copy the files to send out into order/
 #   make stale      list what is out of date, without building anything
 #   make check      netlists against the simulation, silkscreen collisions,
@@ -16,9 +17,16 @@ SCH  := kicad/preamp.kicad_sch kicad/poweramp.kicad_sch
 FAB  := kicad/fab/preamp.zip kicad/fab/poweramp.zip
 CUT  := amp_panel.svg brackets.svg test_stand.svg attenuator.svg
 BUY  := kicad/bom.csv kicad/sourcing.csv kicad/mouser_order.csv
+REN  := kicad/render
+RENDER   := --quality basic --background opaque
+PIC_ASM  := $(addprefix $(REN)/,assembly_front.png assembly_rear.png test_stand_3d.png test_stand_panel_rear.png test_stand_panel_front.png)
+PIC_CAB  := $(addprefix $(REN)/,cabinet_exploded.png cabinet_exploded_front.png cabinet_front.png cabinet_rear.png cabinet_rear_right.png cabinet_rear_straight.png)
+PIC_FLAT := $(addprefix $(REN)/,amp_panel.png brackets.png test_stand.png attenuator.png)
+PIC  := $(foreach b,preamp poweramp,$(REN)/$(b)_top.png $(REN)/$(b)_bottom.png $(REN)/$(b)_3d.png) \
+        $(REN)/preamp_3d_bottom.png $(PIC_ASM) $(PIC_CAB) $(PIC_FLAT)
 
 .PHONY: all order stale check prices
-all: $(SCH) $(FAB) $(CUT) $(BUY)
+all: $(SCH) $(FAB) $(CUT) $(BUY) $(PIC) docs/wiring.svg
 
 # schematics
 $(SCH) &: $(GEN)/build.py $(GEN)/schgen.py $(GEN)/sexpr.py
@@ -54,6 +62,28 @@ check: all
 	cd $(GEN) && $(PY) check.py
 	cd $(GEN) && $(PY) silk.py preamp && $(PY) silk.py poweramp
 	$(PY) tools/check_overdrive.py
+
+# pictures in kicad/render: the boards, the assembled panel and stand, the cabinet, the cut files
+$(REN)/%_top.png $(REN)/%_bottom.png $(REN)/%_3d.png &: kicad/fab/%.zip
+	kicad-cli pcb render --side top -w 1768 -h 1176 $(RENDER) -o $(REN)/$*_top.png kicad/$*.kicad_pcb
+	kicad-cli pcb render --side bottom -w 1768 -h 1176 $(RENDER) -o $(REN)/$*_bottom.png kicad/$*.kicad_pcb
+	kicad-cli pcb render --perspective --rotate "-45,0,25" --zoom 1.0 -w 1768 -h 1176 $(RENDER) -o $(REN)/$*_3d.png kicad/$*.kicad_pcb
+$(REN)/preamp_3d_bottom.png: kicad/fab/preamp.zip
+	kicad-cli pcb render --side bottom --perspective --rotate "35,0,20" --zoom 0.9 -w 1568 -h 784 $(RENDER) -o $@ kicad/preamp.kicad_pcb
+$(PIC_ASM) &: $(FAB) amp_panel.svg $(GEN)/assembly.py $(GEN)/layout.py $(GEN)/brackets.py $(GEN)/teststand.py
+	cd $(GEN) && $(PY) assembly.py
+$(PIC_CAB) &: $(FAB) cabinet.svg $(GEN)/cabinet.py $(GEN)/assembly.py $(GEN)/attenuator.py $(GEN)/layout.py
+	cd $(GEN) && $(PY) cabinet.py
+$(REN)/amp_panel.png: WIDTH := 1973
+$(REN)/brackets.png: WIDTH := 803
+$(REN)/test_stand.png: WIDTH := 2107
+$(REN)/attenuator.png: WIDTH := 1637
+$(PIC_FLAT): $(REN)/%.png: %.svg
+	inkscape --pipe --export-type=png --export-width=$(WIDTH) --export-background=white -o - < $< > $@
+
+# wiring diagram
+docs/wiring.svg: $(GEN)/wiring.py $(GEN)/layout.py
+	cd $(GEN) && $(PY) wiring.py
 
 stale:
 	@$(MAKE) -n all | grep -v "^make" || echo "nothing is out of date"
