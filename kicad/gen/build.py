@@ -624,7 +624,9 @@ s.text('Test points', (110, 60), 1.8)
 s.text('Input and half-rail bias', (12, 18), 1.8)
 s.text('Voltage amplifier and bias', (42, 18), 1.8)
 s.text('Drivers and outputs', (70, 26), 1.8)
-s.text('Q7 mounts on the output heatsink with Q10 and Q11.\n'
+s.text('Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\n'
+       'JP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.\n'
+       'Q7 mounts on the output heatsink with Q10 and Q11.\n'
        'Set RV6 to maximum resistance (lowest bias) before first power-up: fully clockwise,\n'
        'and check with a meter before soldering it in (pin 1 to pin 2 reads the full value).\n'
        'Then turn it anticlockwise for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA;\n'
@@ -634,7 +636,7 @@ s.text('Q7 mounts on the output heatsink with Q10 and Q11.\n'
        'Optional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n'
        '220 uF feedback capacitor moved from ground to the top of that resistor:\n'
        'fit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6.',
-       (12, 78))
+       (12, 80))      # the anchor is the bottom of the last line
 
 # power entry: panel jack, fuse and switch, then the board terminal
 PY = 29
@@ -702,9 +704,6 @@ for ref, y in (('J17', 60), ('J18', 65)):
     px, py = j.pin(1)
     s.wire((px, py), (px - 2, py), (px - 2, py + 2))
     s.power('GND', (px - 2, py + 2))
-s.text('Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\n'
-       'JP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.',
-       (12, 71.5))
 
 # power light: the resistor is on the board, the LED is on the panel on two wires
 s.power('+36V', (112, 80))
@@ -714,14 +713,14 @@ j = s.part('J11', 'Connector_Generic:Conn_01x02', 'Power light', 136, 82)
 j.ref_at, j.val_at = (0.4, -1.6, None), (0.4, 2.6, None)
 s.wire(b, j.pin(1))
 d2 = s.part('D2', 'Device:LED', 'Red 5 mm', 126, 84.5, rot=90)
-d2.ref_at, d2.val_at = (-1.1, -0.5, 'right'), (-1.1, 0.5, 'right')
+d2.ref_at, d2.val_at = (1.0, -0.5, 'right'), (1.0, 0.5, 'right')
 d2.on_board = False
 s.wire((126, 82), d2.pin(2))
 s.wire(d2.pin(1), (126, 88), (131, 88))
 s.wire(j.pin(2), (131, 83), (131, 88))
 s.power('GND', (129, 88))
 s.text('Power light', (110, 77), 1.8)
-s.text('D2 is on the panel, wired to J11. About 2 mA.', (110, 93))
+s.text('D2 is on the panel, wired to J11. About 2 mA.', (120, 77))     # beside the heading, clear of the title block
 
 # =====================================================================
 # Preamp bench fixtures. Added after the power amp so that the reference

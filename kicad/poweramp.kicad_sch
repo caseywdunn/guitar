@@ -6311,16 +6311,16 @@
 		)
 		(uuid "2ab489ce-2910-5dd6-9c7d-1b0546a4b52a")
 	)
-	(text "Q7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up: fully clockwise,\nand check with a meter before soldering it in (pin 1 to pin 2 reads the full value).\nThen turn it anticlockwise for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA;\na quarter turn is about 4 mA. Set RV5 for half rail at the output midpoint\n(clockwise lowers it). Simulation netlist: sim/poweramp/poweramp.cir.\nC20 (100 pF) goes in sockets so it can be changed if the amp rings.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
+	(text "Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\nJP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.\nQ7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up: fully clockwise,\nand check with a meter before soldering it in (pin 1 to pin 2 reads the full value).\nThen turn it anticlockwise for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA;\na quarter turn is about 4 mA. Set RV5 for half rail at the output midpoint\n(clockwise lowers it). Simulation netlist: sim/poweramp/poweramp.cir.\nC20 (100 pF) goes in sockets so it can be changed if the amp rings.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
 		(exclude_from_sim no)
-		(at 30.48 218.44 0)
+		(at 30.48 223.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "06988bcf-d284-5628-b2ff-c75828f34140")
+		(uuid "cb4f4d64-4221-5fcb-b218-aa411df8c33b")
 	)
 	(text "Power entry"
 		(exclude_from_sim no)
@@ -6355,17 +6355,6 @@
 		)
 		(uuid "1499c8b0-0ffa-5cb0-b1d6-998e0c1bcc63")
 	)
-	(text "Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\nJP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1."
-		(exclude_from_sim no)
-		(at 30.48 201.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "faae1956-11fe-5622-936c-1045846b110f")
-	)
 	(text "Power light"
 		(exclude_from_sim no)
 		(at 279.4 215.9 0)
@@ -6379,14 +6368,14 @@
 	)
 	(text "D2 is on the panel, wired to J11. About 2 mA."
 		(exclude_from_sim no)
-		(at 279.4 256.54 0)
+		(at 304.8 215.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ad506763-6c99-5427-aad2-3cd5f0dade0c")
+		(uuid "a6e525f0-4e90-5ae4-9cf8-4b08d667856c")
 	)
 	(label "SPK_RTN"
 		(at 96.52 139.7 180)
@@ -14811,7 +14800,7 @@
 		(dnp no)
 		(uuid "b8d647dd-1b98-5fcc-97d4-a1693d04a18b")
 		(property "Reference" "D2"
-			(at 317.246 233.68 90)
+			(at 322.58 233.68 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14820,7 +14809,7 @@
 			)
 		)
 		(property "Value" "Red 5 mm"
-			(at 317.246 236.22 90)
+			(at 322.58 236.22 90)
 			(effects
 				(font
 					(size 1.27 1.27)

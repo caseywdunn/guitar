@@ -38,6 +38,10 @@ LEGEND = {'J1': 'INPUT', 'RV1': 'GAIN', 'RV2': 'TREBLE', 'RV3': 'BASS', 'RV4': '
 # Board-to-board wire pads sit on the facing edges of the two boards at the
 # same distance from the panel, so the wires run straight across the gap.
 LINK_Y = {'signal': 13.0, 'power': 30.0}
+# the wire pads that join the two boards carry the same words on both: (name, pin 1, pin 2)
+LINK_NAMES = {'signal': ('SIGNAL', 'SIG', 'GND'), 'power': ('36V', '+36V', 'GND')}
+# a reference put by hand where the automatic placing would not: board coordinates of its centre
+REF_AT = {'JP2': (65.85, 73.75)}      # above the jumper, inside the SAG RESISTOR box
 
 
 def pre_x(ref):
@@ -52,6 +56,7 @@ PREAMP = {
     # and the first check box
     'marks': {'name': (14.0, PRE_D - 9.6), 'serial': (38.5, PRE_D - 9.6), 'checks': (87.0, PRE_D - 9.6)},
     'label_at': (75, PRE_D - 8.7),       # centre of the label, in free copper
+    'links': {'J4': LINK_NAMES['signal'], 'J5': LINK_NAMES['power']},
     'patch': [(16, 8, 81.0, 55.0)],       # behind stage 2
     'patch_rails': [{0: 'GND', 1: 'GND', 14: '+12V', 15: '+24V'}],   # column: net
     'size': (PRE_W, PRE_D),
@@ -130,6 +135,7 @@ POWERAMP = {
     'board': 'POWER AMP',
     'marks': {'name': (12.0, 1.4), 'serial': (37.0, 1.4), 'checks': (85.5, 1.4)},   # along the front edge
     'terminals': {'J2': 'SPK', 'J3': '36V'},   # label, with + at pin 1 and - at pin 2
+    'links': {'J6': LINK_NAMES['signal'], 'J8': LINK_NAMES['power']},
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
     'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks
@@ -150,7 +156,7 @@ POWERAMP = {
         ('R38', 22.7, 58.8, 270),        # speaker return link or current-sense resistor
         ('R37', 66, 66.5, 0),          # sag resistor
         ('C24', 7.3, 70.8, 0),         # 2200 uF output capacitor, behind C26
-        ('JP2', 64.6, 75.4, 90), ('TP27', 72.5, 75.4, 0),
+        ('JP2', 64.6, 76.1, 90), ('TP27', 72.5, 76.1, 0),
         ('TP21', 48.0, 63.1, 0), ('TP19', 52.4, 63.1, 0), ('TP20', 56.8, 63.1, 0),   # below the box title   # sag bypass and VCC, at the resistor's end
         ('JP5', 86.0, 50.6, 90), ('JP6', 93.0, 50.6, 90),
         # insert G in the feedback leg, and its ground pin
@@ -184,7 +190,7 @@ POWERAMP = {
         ('SUPPLY', ['D1', 'TP23', 'TP24', 'TP26', 'R39', 'J11', 'C26']),
         ('VOLTAGE AMP', ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6', 'Q6', 'C20', 'Q9',
                                         'TP18', 'R30', 'TP31', 'R25']),
-        ('INPUT AND FEEDBACK', ['R33', 'R24', 'D3', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
+        ('INPUT STAGE', ['R33', 'R24', 'D3', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', 'C17', 'C27', 'R40',
                                 'TP15', 'TP25', 'JP11', 'J18', 'JP5', 'JP6']),
         ('SPEAKER OUTPUT', ['C24', 'R38', 'R34', 'C23', 'TP22']),
         ('EMITTER RESISTORS', ['R32', 'TP21', 'R31', 'TP19', 'TP20']),
@@ -193,11 +199,13 @@ POWERAMP = {
     ],
     # signal path on the top silkscreen: (from, to, the line the arrow runs along)
     'arrows': [
-        ('J6', 'INPUT AND FEEDBACK', ('y', 15.3)),                  # insert F
-        ('INPUT AND FEEDBACK', 'VOLTAGE AMP', ('y', 19.8)),
+        ('J6', 'INPUT STAGE', ('y', 15.3)),                  # insert F
+        ('INPUT STAGE', 'VOLTAGE AMP', ('y', 19.8)),
         ('VOLTAGE AMP', 'OUTPUT STAGE', ('x', 60.3)),   # right of the emitter resistors, so the path does not cross itself
         ('OUTPUT STAGE', 'EMITTER RESISTORS', ('x', 46.0)),
         ('EMITTER RESISTORS', 'SPEAKER OUTPUT', ('y', 66.5)),
+        # down to the speaker terminal J2: right of the patch area, then across below it, ending above the SPK label
+        ('SPEAKER OUTPUT', ('@', 14.0, 106.3), ('x', 21.5), ('y', 102.0), ('x', 14.0)),
     ],
     'inserts': ['JP10'],
     'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],

@@ -26,6 +26,7 @@ import pcbnew
 import sexpr
 from sexpr import find
 from layout import PREAMP, POWERAMP, POWER
+import layout as L
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
@@ -190,6 +191,36 @@ def terminal_labels(board, spec):
             board.Add(t)
 
 
+def link_labels(board, spec):
+    """Top silkscreen at the wire pads that join the boards: each pin's name on the inboard
+    side of its pad and the link's name below the pair, the same words on both boards."""
+    edge = board.GetBoardEdgesBoundingBox()
+    mid = (edge.GetLeft() + edge.GetRight()) // 2
+
+    def text(s, x, y, size, thick, just):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(s)
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(thick))
+        t.SetHorizJustify(just)
+        t.SetPosition(pcbnew.VECTOR2I(x, y))
+        board.Add(t)
+
+    for fp in board.GetFootprints():
+        names = spec.get('links', {}).get(fp.GetReference())
+        if not names:
+            continue
+        pads = sorted(fp.Pads(), key=lambda p: int(p.GetNumber()))
+        left = pads[0].GetPosition().x < mid                     # on the left edge: names go to the right
+        just = pcbnew.GR_TEXT_H_ALIGN_LEFT if left else pcbnew.GR_TEXT_H_ALIGN_RIGHT
+        for pad, s in zip(pads, names[1:]):
+            c = pad.GetPosition()
+            text(s, c.x + (mm(1.9) if left else -mm(1.9)), c.y, 0.8, 0.13, just)
+        c = pads[-1].GetPosition()
+        text(names[0], c.x - (mm(2.3) if left else -mm(2.3)), c.y + mm(4.9), 1.0, 0.15, just)
+
+
 def tidy_silk(board):
     """Move each top-side reference or test point name to a clear spot beside its part:
     level, one size, and off pads, other parts, other text and the board edge."""
@@ -246,9 +277,19 @@ def tidy_silk(board):
             v.SetVisible(False)                   # silk.py sets it against the reference once that has settled
     numbers = []
     # references first, so a part number never takes a reference's place
-    for f, field, own, extra in sorted(todo, key=lambda q: (q[3], q[2][1], q[2][0])):
+    for f, field, own, extra in sorted(todo, key=lambda q: (q[0].GetReference() not in L.REF_AT, q[3], q[2][1], q[2][0])):
         size = t(field.GetTextSize().x)
         w, h = len(field.GetText()) * size * 0.95 + 0.3, size * 1.35
+        if f.GetReference() in L.REF_AT and not extra:              # put by hand
+            x, y = L.REF_AT[f.GetReference()]
+            x, y = x + OX, y + OY
+            field.SetTextAngleDegrees(0)
+            field.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+            field.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+            field.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+            placed.append((x - w / 2, y - h / 2, x + w / 2, y + h / 2))
+            moved += 1
+            continue
         cx, cy = (own[0] + own[2]) / 2, (own[1] + own[3]) / 2
         g = 0.35
         cands = [(cx, own[1] - g - h / 2), (cx, own[3] + g + h / 2),
@@ -644,6 +685,7 @@ def build(spec):
         board.Add(head)
 
     terminal_labels(board, spec)
+    link_labels(board, spec)
 
     # Ground pads of parts on the heavy-current nets (output transistor, reservoir
     # capacitors, power terminals) join the ground copper solidly: a spoke or two

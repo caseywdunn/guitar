@@ -1274,7 +1274,7 @@ and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
   part of the circuit sits in its own box on the top silkscreen, with its
   name, and arrows between the boxes show the signal path. Preamp: STAGE 1,
   STAGE 2, TONE STACK, FOLLOWER, GAIN STAGE, SUPPLY. Power amp: SUPPLY,
-  INPUT AND FEEDBACK, VOLTAGE AMP BIAS DRIVERS, OUTPUT STAGE, EMITTER
+  INPUT STAGE, VOLTAGE AMP BIAS DRIVERS, OUTPUT STAGE, EMITTER
   RESISTORS, SPEAKER OUTPUT, SAG RESISTOR. Inserts A to F and their ground
   pins stand in the gaps between boxes, beside the arrow they interrupt;
   insert G stays inside the input box because it is in the feedback leg,
