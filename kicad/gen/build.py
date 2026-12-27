@@ -306,7 +306,7 @@ s.label('Q3_E', (115, 49))
 s.label('Q4_C', (138, 45))
 s.label('Q4_E', q4.pin(1), rot=180, justify='right bottom')
 s.label('OUT', (152, 49))
-testpoints(s, 110, 76, [
+testpoints(s, 110, 71, [
     ('IN', '0 V', 'IN'), ('Q1 D', '8.3 V', 'Q1_D'), ('GAIN W', '0 V', 'GAIN_W'),
     ('Q2 D', '6.6 V', 'Q2_D'), ('TONE', '0 V', 'TONE'), ('Q3 E', '9.6 V', 'Q3_E'),
     ('Q4 C', '14.6 V', 'Q4_C'), ('OUT', '0 V', 'OUT'), ('+36V', '36 V', '+36V'),
@@ -316,12 +316,15 @@ testpoints(s, 110, 76, [
     # stage's current and the drain trimmer's value without lifting a part
     ('Q1 S', '0.28 V', 'Q1_S', 'TP28'), ('Q2 S', '0.28 V', 'Q2_S', 'TP29'),
     ('Q4 E', '2.1 V', 'Q4_E', 'TP30')])
-s.text('Test points', (108, 70), 1.8)
+s.text('Test points', (108, 65), 1.8)
 
-s.text('Stage 1: clean, 4.4x', (16, 36), 1.8)
-s.text('Stage 2: overdrive, 17x', (52, 36), 1.8)
-s.text('Tone stack (Fender two-knob)', (84, 36), 1.8)
-s.text('Recovery: follower and gain stage', (112, 28), 1.8)
+# section headings carry the names of the boxes on the board's top silkscreen (layout.py)
+s.text('STAGE 1  (clean, 4.4x)', (16, 36), 1.8)
+s.text('STAGE 2  (overdrive, 17x)', (52, 36), 1.8)
+s.text('TONE STACK  (Fender two-knob)', (84, 36), 1.8)
+s.text('FOLLOWER', (106, 28), 1.8)
+s.text('GAIN STAGE  (recovery)', (128, 34), 1.8)
+s.text('SUPPLY', (14, 84), 1.8)
 s.text('JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\n'
        'Simulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n'
        '8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\n'
@@ -412,7 +415,7 @@ s.text('Insert grounds: J14 is beside JP7 (insert A), J12 beside JP4 (B), J15 be
 # the JFETs that are fitted: surface-mount, on the bottom of the board and
 # joined to the through-hole positions by net labels. The through-hole
 # positions stay as the alternate: fit one or the other
-for alt, orig, x in (('Q12', q1, 92), ('Q13', q2, 108)):
+for alt, orig, x in (('Q12', q1, 91), ('Q13', q2, 101)):
     for n, tag in ((1, 'D'), (2, 'S'), (3, 'G')):
         s.label('%s_%s' % (orig.ref, tag), orig.pin(n))
     a = s.part(alt, JFET, 'MMBFJ201', x, PY)
@@ -424,7 +427,7 @@ for alt, orig, x in (('Q12', q1, 92), ('Q13', q2, 108)):
     s.label('%s_S' % orig.ref, (sp[0], sp[1] + 2))
     s.wire(g, (g[0] - 2, g[1]))
     s.label('%s_G' % orig.ref, (g[0] - 2, g[1]), rot=180, justify='right bottom')
-s.text('JFETs as fitted (SMD)', (84, 84), 1.8)
+s.text('STAGE 1 and STAGE 2: JFETs as fitted (SMD)', (84, 84), 1.8)
 s.text('Q12 and Q13 (SOT-23, bottom side) are fitted. They are wired in parallel with the\n'
        'TO-92 positions Q1 and Q2, which stay empty. Never fit both.', (84, 98))
 
@@ -621,9 +624,14 @@ testpoints(s, 112, 66, [
     ('Q6 B', '0.65 V', 'Q6_B', 'TP31')])
 s.text('Test points', (110, 60), 1.8)
 
-s.text('Input and half-rail bias', (12, 18), 1.8)
-s.text('Voltage amplifier and bias', (42, 18), 1.8)
-s.text('Drivers and outputs', (70, 26), 1.8)
+# section headings carry the names of the boxes on the board's top silkscreen (layout.py)
+s.text('INPUT STAGE  (with half-rail bias)', (12, 18), 1.8)
+s.text('VOLTAGE AMP  (with bias)', (42, 18), 1.8)
+s.text('OUTPUT STAGE  (drivers and outputs)', (70, 26), 1.8)
+s.text('On the board Q8 and Q9 are in VOLTAGE AMP,\nand Q7 is in OUTPUT STAGE (on the heatsink).', (70, 24))
+s.text('SPEAKER OUTPUT', (101.5, 46.7), 1.8)
+s.text('EMITTER\nRESISTORS', (94, 59.5), 1.8)
+s.text('SAG RESISTOR', (110, 6.7), 1.8)
 s.text('Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\n'
        'JP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.\n'
        'Q7 mounts on the output heatsink with Q10 and Q11.\n'
@@ -678,7 +686,7 @@ s.wire(j.pin(1), (152, 30), (152, 26))
 s.power('+36V', (152, 26))
 s.wire(j.pin(2), (152, 31), (152, 33))
 s.power('GND', (152, 33))
-s.text('Power entry', (110, 22), 1.8)
+s.text('SUPPLY  (power entry)', (110, 22), 1.8)
 
 # supply sag: series resistor and reservoir between +36V and the amplifier rail
 s.power('+36V', (112, 12))
@@ -693,7 +701,7 @@ s.power('GND', cb)
 _, ja, jb = jumper(s, 'JP2', 'Sag off', 118, 10)
 s.wire((114, 14), (114, 10), ja)
 s.wire(jb, (122, 10), (122, 14))
-s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.', (130, 13))
+s.text('Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.\nC26 is in the SUPPLY box on the board.', (130, 13))
 s.text('J7, F1, SW2 and H1 are on the panel and wired to J3.\n'
        'D1 is in series with the supply: it blocks a reversed supply and drops about 0.5 V.', (110, 40))
 
@@ -719,8 +727,8 @@ s.wire((126, 82), d2.pin(2))
 s.wire(d2.pin(1), (126, 88), (131, 88))
 s.wire(j.pin(2), (131, 83), (131, 88))
 s.power('GND', (129, 88))
-s.text('Power light', (110, 77), 1.8)
-s.text('D2 is on the panel, wired to J11. About 2 mA.', (120, 77))     # beside the heading, clear of the title block
+s.text('SUPPLY  (power light)', (110, 77), 1.8)
+s.text('D2 is on the panel, wired to J11. About 2 mA.', (116, 78.5))     # beside the heading, clear of the title block
 
 # =====================================================================
 # Preamp bench fixtures. Added after the power amp so that the reference

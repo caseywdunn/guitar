@@ -6278,7 +6278,7 @@
 		)
 		(uuid "d72bd11a-784f-51af-8219-8dce849314a6")
 	)
-	(text "Input and half-rail bias"
+	(text "INPUT STAGE  (with half-rail bias)"
 		(exclude_from_sim no)
 		(at 30.48 66.04 0)
 		(effects
@@ -6287,9 +6287,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7fd716d4-c05e-501e-968f-f7f343afc4a5")
+		(uuid "77e55dd6-4625-5e09-b553-f96517b247a1")
 	)
-	(text "Voltage amplifier and bias"
+	(text "VOLTAGE AMP  (with bias)"
 		(exclude_from_sim no)
 		(at 106.68 66.04 0)
 		(effects
@@ -6298,9 +6298,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2efa4a7e-3c24-5308-8040-51674b7b6a5a")
+		(uuid "289046d4-22a8-57e5-9e03-3e591126ea44")
 	)
-	(text "Drivers and outputs"
+	(text "OUTPUT STAGE  (drivers and outputs)"
 		(exclude_from_sim no)
 		(at 177.8 86.36 0)
 		(effects
@@ -6309,7 +6309,51 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2ab489ce-2910-5dd6-9c7d-1b0546a4b52a")
+		(uuid "bc4ea5c2-8b59-500f-b1bf-b0ff9930773a")
+	)
+	(text "On the board Q8 and Q9 are in VOLTAGE AMP,\nand Q7 is in OUTPUT STAGE (on the heatsink)."
+		(exclude_from_sim no)
+		(at 177.8 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "70ecb5b0-aa62-5b58-b500-881f284731c2")
+	)
+	(text "SPEAKER OUTPUT"
+		(exclude_from_sim no)
+		(at 257.81 138.938 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "1cbe771c-f94b-5fc3-b9a4-20bdd04d63b7")
+	)
+	(text "EMITTER\nRESISTORS"
+		(exclude_from_sim no)
+		(at 238.76 171.45 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "f8b94090-e6c6-51d3-8b32-a27c2b42f9f5")
+	)
+	(text "SAG RESISTOR"
+		(exclude_from_sim no)
+		(at 279.4 37.338 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd865fac-61aa-565f-8708-424fe3a00592")
 	)
 	(text "Insert points: shunt fitted for normal use. JP10 (insert F, ground J17) is the input.\nJP11 (insert G, ground J18) is in the feedback leg to ground: open, the gain falls to 1.\nQ7 mounts on the output heatsink with Q10 and Q11.\nSet RV6 to maximum resistance (lowest bias) before first power-up: fully clockwise,\nand check with a meter before soldering it in (pin 1 to pin 2 reads the full value).\nThen turn it anticlockwise for 8 to 10 mV across R (0.33 ohm), about 25 to 30 mA;\na quarter turn is about 4 mA. Set RV5 for half rail at the output midpoint\n(clockwise lowers it). Simulation netlist: sim/poweramp/poweramp.cir.\nC20 (100 pF) goes in sockets so it can be changed if the amp rings.\nOptional current feedback: 0.33 ohm in the speaker return, and the bottom of the\n220 uF feedback capacitor moved from ground to the top of that resistor:\nfit 0.33 ohm 2 W as R38 (a wire link otherwise) and move the shunt from JP5 to JP6."
 		(exclude_from_sim no)
@@ -6322,7 +6366,7 @@
 		)
 		(uuid "cb4f4d64-4221-5fcb-b218-aa411df8c33b")
 	)
-	(text "Power entry"
+	(text "SUPPLY  (power entry)"
 		(exclude_from_sim no)
 		(at 279.4 76.2 0)
 		(effects
@@ -6331,9 +6375,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1eb86ad4-1870-5657-a83e-af2bfdaa09cb")
+		(uuid "7e0da29d-9f32-58df-989e-2fdf29421768")
 	)
-	(text "Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board."
+	(text "Supply sag: remove the shunt on JP2 for sag,\nfit it for a stiff supply. R37 runs hot;\nstand it off the board.\nC26 is in the SUPPLY box on the board."
 		(exclude_from_sim no)
 		(at 330.2 53.34 0)
 		(effects
@@ -6342,7 +6386,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "764483ad-470e-5e8f-8a11-3fb12214c1d0")
+		(uuid "18beec7e-9d80-535f-9d4e-9d286cfe64ef")
 	)
 	(text "J7, F1, SW2 and H1 are on the panel and wired to J3.\nD1 is in series with the supply: it blocks a reversed supply and drops about 0.5 V."
 		(exclude_from_sim no)
@@ -6355,7 +6399,7 @@
 		)
 		(uuid "1499c8b0-0ffa-5cb0-b1d6-998e0c1bcc63")
 	)
-	(text "Power light"
+	(text "SUPPLY  (power light)"
 		(exclude_from_sim no)
 		(at 279.4 215.9 0)
 		(effects
@@ -6364,18 +6408,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d3d54ceb-5160-5eeb-8311-a0b5a4523a18")
+		(uuid "90fcd44a-4935-5597-9fee-49977c57297c")
 	)
 	(text "D2 is on the panel, wired to J11. About 2 mA."
 		(exclude_from_sim no)
-		(at 304.8 215.9 0)
+		(at 294.64 219.71 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a6e525f0-4e90-5ae4-9cf8-4b08d667856c")
+		(uuid "0fab9e9b-3363-5a23-9c42-2a251fff955e")
 	)
 	(label "SPK_RTN"
 		(at 96.52 139.7 180)

@@ -5129,311 +5129,311 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 223.52)
-			(xy 279.4 226.06)
+			(xy 279.4 210.82)
+			(xy 279.4 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6ef6e05a-ea05-5277-ab93-6ef8143ccb98")
+		(uuid "8bd34181-f315-535d-89ee-4bb45726cff0")
 	)
 	(wire
 		(pts
-			(xy 279.4 226.06)
-			(xy 280.67 226.06)
+			(xy 279.4 213.36)
+			(xy 280.67 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d72b9e41-5882-5e99-acb8-81eda8622e1d")
+		(uuid "20ae2e3e-1bba-521e-8b85-26f5e216e4d6")
 	)
 	(wire
 		(pts
-			(xy 294.64 223.52)
-			(xy 294.64 226.06)
+			(xy 294.64 210.82)
+			(xy 294.64 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2aa6be48-868d-5e45-960a-3338a343fd53")
+		(uuid "e0e88622-8ec7-57f1-8cd2-6105278d0683")
 	)
 	(wire
 		(pts
-			(xy 294.64 226.06)
-			(xy 295.91 226.06)
+			(xy 294.64 213.36)
+			(xy 295.91 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f2546ac2-df80-5979-a1d6-fecc98d9ba4f")
+		(uuid "37d31d4e-e10f-5f86-8986-e20ed2383a69")
 	)
 	(wire
 		(pts
-			(xy 309.88 223.52)
-			(xy 309.88 226.06)
+			(xy 309.88 210.82)
+			(xy 309.88 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "303b4c3d-fc84-5e99-840c-d51d16131feb")
+		(uuid "a553e122-6530-57d8-a511-425b48d9679e")
 	)
 	(wire
 		(pts
-			(xy 309.88 226.06)
-			(xy 311.15 226.06)
+			(xy 309.88 213.36)
+			(xy 311.15 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b091143a-9dca-5651-9716-0a1fe0506568")
+		(uuid "6de01113-5bb6-5298-a0e3-eee1e4bf7147")
 	)
 	(wire
 		(pts
-			(xy 325.12 223.52)
-			(xy 325.12 226.06)
+			(xy 325.12 210.82)
+			(xy 325.12 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "31164f8b-742c-5557-b4e6-a41420c3e7ea")
+		(uuid "bbd5eeae-ded2-5ee7-a191-9afbd0d31d3d")
 	)
 	(wire
 		(pts
-			(xy 325.12 226.06)
-			(xy 326.39 226.06)
+			(xy 325.12 213.36)
+			(xy 326.39 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "00f86693-fbc6-51c9-826a-9e5ef6e9499d")
+		(uuid "7bb89e3b-46a2-5c98-b086-5e617ac1fb30")
 	)
 	(wire
 		(pts
-			(xy 340.36 223.52)
-			(xy 340.36 226.06)
+			(xy 340.36 210.82)
+			(xy 340.36 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "011c06d3-9907-5830-a883-5da37db94e9c")
+		(uuid "b80e960f-887b-524d-945a-2f4a0f33df6e")
 	)
 	(wire
 		(pts
-			(xy 340.36 226.06)
-			(xy 341.63 226.06)
+			(xy 340.36 213.36)
+			(xy 341.63 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c14155f0-e2fd-5e9f-a875-4885f3b39db3")
+		(uuid "a518389e-ec33-5c8c-8d36-dc8cf8961fa8")
 	)
 	(wire
 		(pts
-			(xy 355.6 223.52)
-			(xy 355.6 226.06)
+			(xy 355.6 210.82)
+			(xy 355.6 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cc6f5bf6-ce1c-59e7-8617-acd22903b328")
+		(uuid "5cc5fd6e-44af-5791-8f6e-d7439b376e40")
 	)
 	(wire
 		(pts
-			(xy 355.6 226.06)
-			(xy 356.87 226.06)
+			(xy 355.6 213.36)
+			(xy 356.87 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d63e76b9-aab9-5b74-bf1f-74110c0eeefc")
+		(uuid "aab4a14b-3d3f-57fe-a953-be219661790a")
 	)
 	(wire
 		(pts
-			(xy 370.84 223.52)
-			(xy 370.84 226.06)
+			(xy 370.84 210.82)
+			(xy 370.84 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55f4b599-c58e-59f9-b0d8-1c5d27bf8692")
+		(uuid "bae5b7dc-adf4-5244-a4ab-9c940eac277d")
 	)
 	(wire
 		(pts
-			(xy 370.84 226.06)
-			(xy 372.11 226.06)
+			(xy 370.84 213.36)
+			(xy 372.11 213.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b0a218df-7ae5-5950-9e54-42e808bb9ae9")
+		(uuid "1213c34b-d7f8-5242-a57f-905364ed7098")
 	)
 	(wire
 		(pts
-			(xy 279.4 241.3)
-			(xy 279.4 243.84)
+			(xy 279.4 228.6)
+			(xy 279.4 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2ecaf73c-9c8a-5b63-87c5-4f7f37fd57cc")
+		(uuid "366cfe16-e204-5df6-86a7-114763ede751")
 	)
 	(wire
 		(pts
-			(xy 279.4 243.84)
-			(xy 280.67 243.84)
+			(xy 279.4 231.14)
+			(xy 280.67 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "32071691-c2d4-58e0-bbc2-48965cd30f8a")
+		(uuid "ad01f82b-e197-5f35-b3a9-55ba497fb518")
 	)
 	(wire
 		(pts
-			(xy 294.64 241.3)
-			(xy 294.64 243.84)
+			(xy 294.64 228.6)
+			(xy 294.64 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "60d89a98-8548-51d8-84dd-557d14df443c")
+		(uuid "3049cba4-2059-566b-b456-89de984ea67e")
 	)
 	(wire
 		(pts
-			(xy 309.88 241.3)
-			(xy 309.88 243.84)
+			(xy 309.88 228.6)
+			(xy 309.88 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "84b94d77-d9c0-57fb-811d-2f6772a35c72")
+		(uuid "3d096035-c633-50b2-b654-bfb343d8b6c3")
 	)
 	(wire
 		(pts
-			(xy 325.12 241.3)
-			(xy 325.12 243.84)
+			(xy 325.12 228.6)
+			(xy 325.12 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "85395429-1ce2-52c0-a1f4-66e27f5f5785")
+		(uuid "906b199e-2d5e-59f4-ad07-2885e09fd07d")
 	)
 	(wire
 		(pts
-			(xy 340.36 241.3)
-			(xy 340.36 243.84)
+			(xy 340.36 228.6)
+			(xy 340.36 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "59e223e3-9922-543c-b6d5-f5618d993aa3")
+		(uuid "d767bbd1-8946-5220-948f-f2ecb4b0e8e2")
 	)
 	(wire
 		(pts
-			(xy 355.6 241.3)
-			(xy 355.6 243.84)
+			(xy 355.6 228.6)
+			(xy 355.6 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "25e40254-fd50-5a4f-a21d-33e224627d99")
+		(uuid "d22ad994-e7c5-5f93-a7c7-089dc978c09a")
 	)
 	(wire
 		(pts
-			(xy 370.84 241.3)
-			(xy 370.84 243.84)
+			(xy 370.84 228.6)
+			(xy 370.84 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ca7197bf-ac80-5b8a-9c68-8965e182633b")
+		(uuid "f3007c5e-d6a7-5201-8dc5-6b87ec4273b5")
 	)
 	(wire
 		(pts
-			(xy 279.4 259.08)
-			(xy 279.4 261.62)
+			(xy 279.4 246.38)
+			(xy 279.4 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f100a051-6503-5bef-bc5e-a0a771c8cfe9")
+		(uuid "2485a6c5-6ff4-5eb9-8915-1028dec24222")
 	)
 	(wire
 		(pts
-			(xy 279.4 261.62)
-			(xy 280.67 261.62)
+			(xy 279.4 248.92)
+			(xy 280.67 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "62e062f6-75d4-5583-bd1b-aaf1f563adf9")
+		(uuid "a9e6bd98-e1d8-56db-9261-0ac619e82f1f")
 	)
 	(wire
 		(pts
-			(xy 294.64 259.08)
-			(xy 294.64 261.62)
+			(xy 294.64 246.38)
+			(xy 294.64 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2b887e58-33d2-5417-aead-5eb0882c9696")
+		(uuid "b29448af-b6be-5c10-8b71-d2af0e055f48")
 	)
 	(wire
 		(pts
-			(xy 294.64 261.62)
-			(xy 295.91 261.62)
+			(xy 294.64 248.92)
+			(xy 295.91 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6b25feca-6210-5a21-a482-5b908ce5afac")
+		(uuid "25d5212e-ba48-5c72-b559-be7ff7b50651")
 	)
 	(wire
 		(pts
-			(xy 309.88 259.08)
-			(xy 309.88 261.62)
+			(xy 309.88 246.38)
+			(xy 309.88 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b2e1c510-823f-5440-ac65-adff470a2116")
+		(uuid "8f834669-c9ad-5ca0-b78a-9f2901d5c6e2")
 	)
 	(wire
 		(pts
-			(xy 309.88 261.62)
-			(xy 311.15 261.62)
+			(xy 309.88 248.92)
+			(xy 311.15 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "876e8c27-3d34-5398-a80f-577cadeb50be")
+		(uuid "5c108766-7e71-5149-8223-2e79fb81669c")
 	)
 	(wire
 		(pts
@@ -5877,69 +5877,69 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 254)
-			(xy 236.22 248.92)
+			(xy 233.68 254)
+			(xy 233.68 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2a760924-5a31-5bf5-9964-e0f667ae23a0")
+		(uuid "291d1d5d-e920-555e-94e8-c946cf7d6747")
 	)
 	(wire
 		(pts
-			(xy 236.22 264.16)
-			(xy 236.22 269.24)
+			(xy 233.68 264.16)
+			(xy 233.68 269.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ee66a39b-e7f9-5ef1-95aa-d977e0f6a048")
+		(uuid "a5b39e7e-1395-5218-ab67-61cecfefc415")
 	)
 	(wire
 		(pts
-			(xy 228.6 259.08)
-			(xy 223.52 259.08)
+			(xy 226.06 259.08)
+			(xy 220.98 259.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c19cd917-5d4b-570a-8269-e4ba6b599197")
+		(uuid "99fa3b20-32ae-545e-8426-61b48753a474")
 	)
 	(wire
 		(pts
-			(xy 276.86 254)
-			(xy 276.86 248.92)
+			(xy 259.08 254)
+			(xy 259.08 248.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "60da62f3-13a2-56cd-b371-2eb7e8d51349")
+		(uuid "b2f597ff-38ba-5738-a8ab-07327adc5440")
 	)
 	(wire
 		(pts
-			(xy 276.86 264.16)
-			(xy 276.86 269.24)
+			(xy 259.08 264.16)
+			(xy 259.08 269.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f83fe569-7793-5389-8545-a8fbe2ea47b5")
+		(uuid "c90c6d1e-a3a9-582f-b9ec-70b0695688c3")
 	)
 	(wire
 		(pts
-			(xy 269.24 259.08)
-			(xy 264.16 259.08)
+			(xy 251.46 259.08)
+			(xy 246.38 259.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "21f79faf-9af4-5b42-a8e4-b799784e1222")
+		(uuid "9858bc52-aa1f-5eb3-9aba-cd640835c5af")
 	)
 	(wire
 		(pts
@@ -6075,137 +6075,137 @@
 	)
 	(text "0 V"
 		(exclude_from_sim no)
-		(at 280.67 228.346 0)
+		(at 280.67 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "679258be-1a15-5ad3-b724-ff4a8d863f34")
+		(uuid "2c76a656-09d7-55f9-bcc8-c1032f1b9480")
 	)
 	(text "8.3 V"
 		(exclude_from_sim no)
-		(at 295.91 228.346 0)
+		(at 295.91 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "73e1a1ec-828a-5114-8e63-8de99ac9e8e0")
+		(uuid "042155b5-2dcb-515c-9d25-8a4db8c07329")
 	)
 	(text "0 V"
 		(exclude_from_sim no)
-		(at 311.15 228.346 0)
+		(at 311.15 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "0a33cfaa-8490-5553-878d-45ef1f73451f")
+		(uuid "f82c369b-f493-5093-a84a-b5a832cd1c0e")
 	)
 	(text "6.6 V"
 		(exclude_from_sim no)
-		(at 326.39 228.346 0)
+		(at 326.39 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ee93d6bf-9842-5976-a46f-aad7c2159544")
+		(uuid "305f813b-300b-5502-8d6c-998f04ddf33e")
 	)
 	(text "0 V"
 		(exclude_from_sim no)
-		(at 341.63 228.346 0)
+		(at 341.63 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9059d69f-25fd-51ea-9a05-5429c4df02ea")
+		(uuid "f9c8dd4c-9050-58f4-bd5c-75e8f428dd52")
 	)
 	(text "9.6 V"
 		(exclude_from_sim no)
-		(at 356.87 228.346 0)
+		(at 356.87 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "04b2eb9d-a771-5b65-8450-521effe911ac")
+		(uuid "adb882e6-a039-59a4-8f53-592cd84bd67f")
 	)
 	(text "14.6 V"
 		(exclude_from_sim no)
-		(at 372.11 228.346 0)
+		(at 372.11 215.646 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3ba050ac-b59a-5327-8c9d-9dce2382efdb")
+		(uuid "5ffbca10-80ce-57cd-8c6e-0d4668392059")
 	)
 	(text "0 V"
 		(exclude_from_sim no)
-		(at 280.67 246.126 0)
+		(at 280.67 233.426 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "1eb28d0c-0eba-5953-bda8-e957ca718e07")
+		(uuid "3eda00fe-4421-535c-98d5-76b2e3620aea")
 	)
 	(text "0.28 V"
 		(exclude_from_sim no)
-		(at 280.67 263.906 0)
+		(at 280.67 251.206 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a072fad3-17b9-5e7f-9cc7-370baa614eee")
+		(uuid "1a80841e-8856-5b66-9429-3fd4428e7807")
 	)
 	(text "0.28 V"
 		(exclude_from_sim no)
-		(at 295.91 263.906 0)
+		(at 295.91 251.206 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "eb52f68d-1ffa-5f39-a2c5-3f098fa334f8")
+		(uuid "7908938b-9d17-5359-b635-e655d9b19591")
 	)
 	(text "2.1 V"
 		(exclude_from_sim no)
-		(at 311.15 263.906 0)
+		(at 311.15 251.206 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "6c6915c4-f83e-5c30-b790-00cf84f24c21")
+		(uuid "2dd69ac3-40b6-5e97-94f9-342d119745fe")
 	)
 	(text "Test points"
 		(exclude_from_sim no)
-		(at 274.32 208.28 0)
+		(at 274.32 195.58 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left bottom)
 		)
-		(uuid "27c10038-cc77-5f4e-868c-1680599ccae2")
+		(uuid "5d200959-b694-5d0b-aaba-48cffc2895a1")
 	)
-	(text "Stage 1: clean, 4.4x"
+	(text "STAGE 1  (clean, 4.4x)"
 		(exclude_from_sim no)
 		(at 40.64 121.92 0)
 		(effects
@@ -6214,9 +6214,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1803a389-b071-5aef-8c17-e6d7568924d5")
+		(uuid "f8e7d3cc-fd4f-5fda-9bb3-93e685d2783e")
 	)
-	(text "Stage 2: overdrive, 17x"
+	(text "STAGE 2  (overdrive, 17x)"
 		(exclude_from_sim no)
 		(at 132.08 121.92 0)
 		(effects
@@ -6225,9 +6225,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c385523d-f3c3-5bf2-a5ca-52b8dae5647d")
+		(uuid "ed55a41f-3694-5f5e-a019-311efb5cb6fc")
 	)
-	(text "Tone stack (Fender two-knob)"
+	(text "TONE STACK  (Fender two-knob)"
 		(exclude_from_sim no)
 		(at 213.36 121.92 0)
 		(effects
@@ -6236,18 +6236,40 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "169ebcdb-9f0b-5767-9f72-40f60d517f7d")
+		(uuid "21112899-079d-5935-8212-c50bc2285458")
 	)
-	(text "Recovery: follower and gain stage"
+	(text "FOLLOWER"
 		(exclude_from_sim no)
-		(at 284.48 101.6 0)
+		(at 269.24 101.6 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left bottom)
 		)
-		(uuid "3d4d1341-a06f-513a-b730-6163503a1604")
+		(uuid "c20cc362-2f74-5791-99bb-ae22a8db77c9")
+	)
+	(text "GAIN STAGE  (recovery)"
+		(exclude_from_sim no)
+		(at 325.12 116.84 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "6590961e-f65f-5782-a842-e1fc88924277")
+	)
+	(text "SUPPLY"
+		(exclude_from_sim no)
+		(at 35.56 243.84 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "96b31dc0-0bc7-571f-a20c-0730438660f5")
 	)
 	(text "JFET stages on +12 V, recovery stage on +24 V. Values and bias targets: PLAN.md.\nSimulation netlist: sim/preamp/preamp.cir (15 k and 22 k drain loads). Set RV7 for\n8.3 V at TP2 and RV8 for 6.6 V at TP4 (clockwise raises the voltage); each drain\nload adjusts from 10 k to 60 k. Stage current = source voltage (TP28, TP29) / 2.2 k.\nRV1 to RV4 and J1 are right-angle board-mount parts along the panel edge; the\nboard hangs from the panel by their nuts. SW1 is on the panel, on two wires.\nJP1 connects a 56k load in place of the power amp input: fit its shunt only when\nthe power amp is not connected.\nJP7, JP4, JP8, JP9 and JP3 are insert points A to E: shunt fitted for normal use, or removed\nwith an add-on circuit wired across the two pins. JP9 carries 9.6 V DC. J10 powers add-ons (10 mA at most\nfrom the 24 V and 12 V pins together). Its 12 V pin is the regulator output, ahead of R20, so that an\nadd-on does not pull down the filtered +12 V rail of the JFET stages."
 		(exclude_from_sim no)
@@ -6282,7 +6304,7 @@
 		)
 		(uuid "462bfb33-72ad-538a-963f-94b1ef330594")
 	)
-	(text "JFETs as fitted (SMD)"
+	(text "STAGE 1 and STAGE 2: JFETs as fitted (SMD)"
 		(exclude_from_sim no)
 		(at 213.36 243.84 0)
 		(effects
@@ -6291,7 +6313,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "69e916fa-7804-548d-bde3-773b1aad6862")
+		(uuid "8c7ab8c0-35ad-5c5a-90fe-f45f6f2c8c1d")
 	)
 	(text "Q12 and Q13 (SOT-23, bottom side) are fitted. They are wired in parallel with the\nTO-92 positions Q1 and Q2, which stay empty. Never fit both."
 		(exclude_from_sim no)
@@ -6386,114 +6408,114 @@
 		(uuid "8c120ab4-3827-56cf-8fd7-f0ca864e8f98")
 	)
 	(label "IN"
-		(at 280.67 226.06 0)
+		(at 280.67 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "73b96fe5-89fa-5c13-87c3-9c16ddefd4ed")
+		(uuid "01dfa9b9-454d-58e0-8386-35ce11302501")
 	)
 	(label "Q1_D"
-		(at 295.91 226.06 0)
+		(at 295.91 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "174e9ab4-d88d-53e4-ba34-251e0d069e80")
+		(uuid "ab434b5e-54cb-595c-a7e7-3be45163a9e4")
 	)
 	(label "GAIN_W"
-		(at 311.15 226.06 0)
+		(at 311.15 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "8023db8e-d9d0-5f33-9004-7956df3cde41")
+		(uuid "af611537-f4a0-56e5-aec8-6065fc7ffcd2")
 	)
 	(label "Q2_D"
-		(at 326.39 226.06 0)
+		(at 326.39 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "74fc5ddc-99dc-5086-a2a0-59f8d1ae81ed")
+		(uuid "d664d23b-6de0-540e-9283-3b4997fea7be")
 	)
 	(label "TONE"
-		(at 341.63 226.06 0)
+		(at 341.63 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b04b33b2-6be2-5921-8584-8ea345af98d2")
+		(uuid "d4abf132-3a68-556c-ba5e-1c7e80c8f9f6")
 	)
 	(label "Q3_E"
-		(at 356.87 226.06 0)
+		(at 356.87 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "5293a450-c1a5-5085-ac44-a7469222ac52")
+		(uuid "81a57594-4325-505a-93c0-aa6c9a16b551")
 	)
 	(label "Q4_C"
-		(at 372.11 226.06 0)
+		(at 372.11 213.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "7437cccb-d306-5990-83fb-f61e5ff8947c")
+		(uuid "7e322295-704f-54d9-a36d-d67a234e8f9a")
 	)
 	(label "OUT"
-		(at 280.67 243.84 0)
+		(at 280.67 231.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "60367ef4-15ec-517e-8b4c-b28a83d72b8b")
+		(uuid "8952fba0-513c-5e88-823e-28de6eeecef9")
 	)
 	(label "Q1_S"
-		(at 280.67 261.62 0)
+		(at 280.67 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "0972cc27-8bac-5bf4-962e-618bbc8421f5")
+		(uuid "4c087d25-71dd-5ef0-b870-3d9423070e5b")
 	)
 	(label "Q2_S"
-		(at 295.91 261.62 0)
+		(at 295.91 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "0880ecf1-d1be-5b6b-b31e-153abf03fdb7")
+		(uuid "41bdc1ab-8244-53a0-97fb-acef276d0038")
 	)
 	(label "Q4_E"
-		(at 311.15 261.62 0)
+		(at 311.15 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "19b57f1b-eb1c-568a-9ea4-72436b8d1884")
+		(uuid "daf0408f-e509-50d1-a163-33823d3a5e1d")
 	)
 	(label "U1_IN"
 		(at 66.04 259.08 0)
@@ -6576,34 +6598,34 @@
 		(uuid "44b19489-7540-5f42-95f5-13a6d6a8bc0b")
 	)
 	(label "Q1_D"
-		(at 236.22 248.92 0)
+		(at 233.68 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "b0618978-e151-56bb-be28-2c2cb69037cb")
+		(uuid "103e262a-2b7e-5e7e-90bc-76071f3476c3")
 	)
 	(label "Q1_S"
-		(at 236.22 269.24 0)
+		(at 233.68 269.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f337638c-27e4-59be-b102-d8ec87c7a07e")
+		(uuid "51bf7874-fd70-5ec3-b3fb-1acd29cd4cf9")
 	)
 	(label "Q1_G"
-		(at 223.52 259.08 180)
+		(at 220.98 259.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "5f59094d-41e3-5cb3-9353-ef3035f51eac")
+		(uuid "3aa560eb-c9c2-5bc8-ab1f-292a6dd29db9")
 	)
 	(label "Q2_D"
 		(at 182.88 152.4 0)
@@ -6636,34 +6658,34 @@
 		(uuid "6cccda3e-c883-52f7-a430-59035aa3dc0c")
 	)
 	(label "Q2_D"
-		(at 276.86 248.92 0)
+		(at 259.08 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "e8913f1f-0ea3-5e92-8fee-e1facc6d05d4")
+		(uuid "17787aee-36b3-5eda-80a3-e3600b6a4076")
 	)
 	(label "Q2_S"
-		(at 276.86 269.24 0)
+		(at 259.08 269.24 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "65c3df59-016d-547b-9f70-849913358717")
+		(uuid "27992820-831d-5906-b966-6eadc5253ff7")
 	)
 	(label "Q2_G"
-		(at 264.16 259.08 180)
+		(at 246.38 259.08 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "a164ef80-cfae-53a8-8a45-905153e7cf98")
+		(uuid "450866f9-8d14-5c40-b5e8-94e1231b00fb")
 	)
 	(symbol
 		(lib_id "Connector_Audio:AudioJack2_SwitchT")
@@ -12412,7 +12434,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 279.4 223.52 0)
+		(at 279.4 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12420,7 +12442,7 @@
 		(dnp no)
 		(uuid "df8f6c6c-5033-5c14-8036-4c45a2b519d6")
 		(property "Reference" "TP1"
-			(at 280.924 218.694 0)
+			(at 280.924 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12429,7 +12451,7 @@
 			)
 		)
 		(property "Value" "IN"
-			(at 280.924 220.98 0)
+			(at 280.924 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12438,7 +12460,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 279.4 223.52 0)
+			(at 279.4 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12447,7 +12469,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 223.52 0)
+			(at 279.4 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12456,7 +12478,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
-			(at 279.4 223.52 0)
+			(at 279.4 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12465,7 +12487,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 279.4 223.52 0)
+			(at 279.4 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12474,7 +12496,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 279.4 223.52 0)
+			(at 279.4 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12496,7 +12518,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 294.64 223.52 0)
+		(at 294.64 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12504,7 +12526,7 @@
 		(dnp no)
 		(uuid "cf97e216-eb7a-5244-9b8e-6f00771d46fa")
 		(property "Reference" "TP2"
-			(at 296.164 218.694 0)
+			(at 296.164 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12513,7 +12535,7 @@
 			)
 		)
 		(property "Value" "Q1 D"
-			(at 296.164 220.98 0)
+			(at 296.164 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12522,7 +12544,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 294.64 223.52 0)
+			(at 294.64 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12531,7 +12553,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 223.52 0)
+			(at 294.64 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12540,7 +12562,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 8.3 V. A loop of component lead also works"
-			(at 294.64 223.52 0)
+			(at 294.64 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12549,7 +12571,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 294.64 223.52 0)
+			(at 294.64 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12558,7 +12580,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 294.64 223.52 0)
+			(at 294.64 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12580,7 +12602,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 309.88 223.52 0)
+		(at 309.88 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12588,7 +12610,7 @@
 		(dnp no)
 		(uuid "1d9477dd-ea8d-5457-9c2b-06f012be1b5a")
 		(property "Reference" "TP3"
-			(at 311.404 218.694 0)
+			(at 311.404 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12597,7 +12619,7 @@
 			)
 		)
 		(property "Value" "GAIN W"
-			(at 311.404 220.98 0)
+			(at 311.404 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12606,7 +12628,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 309.88 223.52 0)
+			(at 309.88 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12615,7 +12637,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 223.52 0)
+			(at 309.88 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12624,7 +12646,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
-			(at 309.88 223.52 0)
+			(at 309.88 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12633,7 +12655,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 309.88 223.52 0)
+			(at 309.88 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12642,7 +12664,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 309.88 223.52 0)
+			(at 309.88 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12664,7 +12686,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 325.12 223.52 0)
+		(at 325.12 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12672,7 +12694,7 @@
 		(dnp no)
 		(uuid "83c50a15-7258-5a72-844c-213f2f607dc0")
 		(property "Reference" "TP4"
-			(at 326.644 218.694 0)
+			(at 326.644 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12681,7 +12703,7 @@
 			)
 		)
 		(property "Value" "Q2 D"
-			(at 326.644 220.98 0)
+			(at 326.644 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12690,7 +12712,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 325.12 223.52 0)
+			(at 325.12 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12699,7 +12721,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 223.52 0)
+			(at 325.12 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12708,7 +12730,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 6.6 V. A loop of component lead also works"
-			(at 325.12 223.52 0)
+			(at 325.12 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12717,7 +12739,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 325.12 223.52 0)
+			(at 325.12 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12726,7 +12748,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 325.12 223.52 0)
+			(at 325.12 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12748,7 +12770,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 340.36 223.52 0)
+		(at 340.36 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12756,7 +12778,7 @@
 		(dnp no)
 		(uuid "ad386fda-32bf-50c3-a8f8-dbc511ad61b5")
 		(property "Reference" "TP5"
-			(at 341.884 218.694 0)
+			(at 341.884 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12765,7 +12787,7 @@
 			)
 		)
 		(property "Value" "TONE"
-			(at 341.884 220.98 0)
+			(at 341.884 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12774,7 +12796,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 340.36 223.52 0)
+			(at 340.36 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12783,7 +12805,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 223.52 0)
+			(at 340.36 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12792,7 +12814,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
-			(at 340.36 223.52 0)
+			(at 340.36 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12801,7 +12823,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 340.36 223.52 0)
+			(at 340.36 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12810,7 +12832,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 340.36 223.52 0)
+			(at 340.36 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12832,7 +12854,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 355.6 223.52 0)
+		(at 355.6 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12840,7 +12862,7 @@
 		(dnp no)
 		(uuid "0cb8a13d-def7-50b8-8336-b6dd3a2d9cb6")
 		(property "Reference" "TP6"
-			(at 357.124 218.694 0)
+			(at 357.124 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12849,7 +12871,7 @@
 			)
 		)
 		(property "Value" "Q3 E"
-			(at 357.124 220.98 0)
+			(at 357.124 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12858,7 +12880,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 355.6 223.52 0)
+			(at 355.6 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12867,7 +12889,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 355.6 223.52 0)
+			(at 355.6 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12876,7 +12898,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 9.6 V. A loop of component lead also works"
-			(at 355.6 223.52 0)
+			(at 355.6 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12885,7 +12907,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 355.6 223.52 0)
+			(at 355.6 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12894,7 +12916,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 355.6 223.52 0)
+			(at 355.6 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12916,7 +12938,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 370.84 223.52 0)
+		(at 370.84 210.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12924,7 +12946,7 @@
 		(dnp no)
 		(uuid "6151f14e-aef2-5fdf-a9a2-53243ec963b7")
 		(property "Reference" "TP7"
-			(at 372.364 218.694 0)
+			(at 372.364 205.994 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12933,7 +12955,7 @@
 			)
 		)
 		(property "Value" "Q4 C"
-			(at 372.364 220.98 0)
+			(at 372.364 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12942,7 +12964,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 370.84 223.52 0)
+			(at 370.84 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12951,7 +12973,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 223.52 0)
+			(at 370.84 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12960,7 +12982,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 14.6 V. A loop of component lead also works"
-			(at 370.84 223.52 0)
+			(at 370.84 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12969,7 +12991,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 370.84 223.52 0)
+			(at 370.84 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -12978,7 +13000,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 370.84 223.52 0)
+			(at 370.84 210.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -13000,7 +13022,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 279.4 241.3 0)
+		(at 279.4 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13008,7 +13030,7 @@
 		(dnp no)
 		(uuid "f1ca65d2-746a-5d4d-bc2c-793fb1d5260d")
 		(property "Reference" "TP8"
-			(at 280.924 236.474 0)
+			(at 280.924 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13017,7 +13039,7 @@
 			)
 		)
 		(property "Value" "OUT"
-			(at 280.924 238.76 0)
+			(at 280.924 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13026,7 +13048,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 279.4 241.3 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13035,7 +13057,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 241.3 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13044,7 +13066,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0 V. A loop of component lead also works"
-			(at 279.4 241.3 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13053,7 +13075,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 279.4 241.3 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13062,7 +13084,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 279.4 241.3 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13084,7 +13106,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 294.64 241.3 0)
+		(at 294.64 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13092,7 +13114,7 @@
 		(dnp no)
 		(uuid "61d4edb7-4625-5be2-9858-33c4953d2d62")
 		(property "Reference" "TP9"
-			(at 296.164 236.474 0)
+			(at 296.164 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13101,7 +13123,7 @@
 			)
 		)
 		(property "Value" "+36V"
-			(at 296.164 238.76 0)
+			(at 296.164 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13110,7 +13132,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 294.64 241.3 0)
+			(at 294.64 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13119,7 +13141,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 241.3 0)
+			(at 294.64 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13128,7 +13150,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 36 V. A loop of component lead also works"
-			(at 294.64 241.3 0)
+			(at 294.64 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13137,7 +13159,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 294.64 241.3 0)
+			(at 294.64 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13146,7 +13168,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 294.64 241.3 0)
+			(at 294.64 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13168,7 +13190,7 @@
 	)
 	(symbol
 		(lib_id "power:+36V")
-		(at 294.64 243.84 180)
+		(at 294.64 231.14 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13176,7 +13198,7 @@
 		(dnp no)
 		(uuid "dada6d97-449c-5b7f-a475-f9542de27586")
 		(property "Reference" "#PWRPR20"
-			(at 294.64 243.84 0)
+			(at 294.64 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13185,7 +13207,7 @@
 			)
 		)
 		(property "Value" "+36V"
-			(at 294.64 247.396 0)
+			(at 294.64 234.696 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13193,7 +13215,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 294.64 243.84 0)
+			(at 294.64 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13202,7 +13224,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 243.84 0)
+			(at 294.64 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13224,7 +13246,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 309.88 241.3 0)
+		(at 309.88 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13232,7 +13254,7 @@
 		(dnp no)
 		(uuid "89b569fc-c612-599c-87c3-d1eb54b086d4")
 		(property "Reference" "TP10"
-			(at 311.404 236.474 0)
+			(at 311.404 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13241,7 +13263,7 @@
 			)
 		)
 		(property "Value" "+24V"
-			(at 311.404 238.76 0)
+			(at 311.404 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13250,7 +13272,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 309.88 241.3 0)
+			(at 309.88 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13259,7 +13281,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 241.3 0)
+			(at 309.88 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13268,7 +13290,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 24 V. A loop of component lead also works"
-			(at 309.88 241.3 0)
+			(at 309.88 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13277,7 +13299,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 309.88 241.3 0)
+			(at 309.88 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13286,7 +13308,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 309.88 241.3 0)
+			(at 309.88 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13308,7 +13330,7 @@
 	)
 	(symbol
 		(lib_id "power:+24V")
-		(at 309.88 243.84 180)
+		(at 309.88 231.14 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13316,7 +13338,7 @@
 		(dnp no)
 		(uuid "0e4967b1-0916-515a-8528-5e221db0426f")
 		(property "Reference" "#PWRPR21"
-			(at 309.88 243.84 0)
+			(at 309.88 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13325,7 +13347,7 @@
 			)
 		)
 		(property "Value" "+24V"
-			(at 309.88 247.396 0)
+			(at 309.88 234.696 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13333,7 +13355,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 309.88 243.84 0)
+			(at 309.88 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13342,7 +13364,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 243.84 0)
+			(at 309.88 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13364,7 +13386,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 325.12 241.3 0)
+		(at 325.12 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13372,7 +13394,7 @@
 		(dnp no)
 		(uuid "e76516d3-5353-5c8a-b934-22b7c89847e5")
 		(property "Reference" "TP11"
-			(at 326.644 236.474 0)
+			(at 326.644 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13381,7 +13403,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 326.644 238.76 0)
+			(at 326.644 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13390,7 +13412,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 325.12 241.3 0)
+			(at 325.12 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13399,7 +13421,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 241.3 0)
+			(at 325.12 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13408,7 +13430,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 12 V. A loop of component lead also works"
-			(at 325.12 241.3 0)
+			(at 325.12 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13417,7 +13439,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 325.12 241.3 0)
+			(at 325.12 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13426,7 +13448,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 325.12 241.3 0)
+			(at 325.12 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13448,7 +13470,7 @@
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 325.12 243.84 180)
+		(at 325.12 231.14 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13456,7 +13478,7 @@
 		(dnp no)
 		(uuid "57096ec8-8f83-5482-ad95-b35a70cd2540")
 		(property "Reference" "#PWRPR22"
-			(at 325.12 243.84 0)
+			(at 325.12 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13465,7 +13487,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 325.12 247.396 0)
+			(at 325.12 234.696 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13473,7 +13495,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 325.12 243.84 0)
+			(at 325.12 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13482,7 +13504,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 243.84 0)
+			(at 325.12 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13504,7 +13526,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 340.36 241.3 0)
+		(at 340.36 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13512,7 +13534,7 @@
 		(dnp no)
 		(uuid "cbe286f2-868c-5ddf-a694-3b9707c259e3")
 		(property "Reference" "TP12"
-			(at 341.884 236.474 0)
+			(at 341.884 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13521,7 +13543,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 341.884 238.76 0)
+			(at 341.884 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13530,7 +13552,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 340.36 241.3 0)
+			(at 340.36 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13539,7 +13561,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 241.3 0)
+			(at 340.36 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13548,7 +13570,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
-			(at 340.36 241.3 0)
+			(at 340.36 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13557,7 +13579,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 340.36 241.3 0)
+			(at 340.36 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13566,7 +13588,7 @@
 			)
 		)
 		(property "MPN" "5001"
-			(at 340.36 241.3 0)
+			(at 340.36 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13588,7 +13610,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 340.36 243.84 0)
+		(at 340.36 231.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13596,7 +13618,7 @@
 		(dnp no)
 		(uuid "f2b3b7e2-ead1-53a4-954b-f971bc85b661")
 		(property "Reference" "#PWRPR23"
-			(at 340.36 243.84 0)
+			(at 340.36 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13605,7 +13627,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 340.36 247.65 0)
+			(at 340.36 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13613,7 +13635,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 340.36 243.84 0)
+			(at 340.36 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13622,7 +13644,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 340.36 243.84 0)
+			(at 340.36 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13644,7 +13666,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 355.6 241.3 0)
+		(at 355.6 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13652,7 +13674,7 @@
 		(dnp no)
 		(uuid "1e204499-bb9f-5a67-9e5e-eebcb58da644")
 		(property "Reference" "TP13"
-			(at 357.124 236.474 0)
+			(at 357.124 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13661,7 +13683,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 357.124 238.76 0)
+			(at 357.124 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13670,7 +13692,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 355.6 241.3 0)
+			(at 355.6 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13679,7 +13701,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 355.6 241.3 0)
+			(at 355.6 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13688,7 +13710,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
-			(at 355.6 241.3 0)
+			(at 355.6 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13697,7 +13719,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 355.6 241.3 0)
+			(at 355.6 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13706,7 +13728,7 @@
 			)
 		)
 		(property "MPN" "5001"
-			(at 355.6 241.3 0)
+			(at 355.6 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13728,7 +13750,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 355.6 243.84 0)
+		(at 355.6 231.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13736,7 +13758,7 @@
 		(dnp no)
 		(uuid "e28dc5fc-2782-5fee-aeaa-d88b38ec7230")
 		(property "Reference" "#PWRPR24"
-			(at 355.6 243.84 0)
+			(at 355.6 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13745,7 +13767,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 355.6 247.65 0)
+			(at 355.6 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13753,7 +13775,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 355.6 243.84 0)
+			(at 355.6 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13762,7 +13784,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 355.6 243.84 0)
+			(at 355.6 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13784,7 +13806,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 370.84 241.3 0)
+		(at 370.84 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13792,7 +13814,7 @@
 		(dnp no)
 		(uuid "085cd5c8-b709-5cbe-9062-0d5c06caf930")
 		(property "Reference" "TP14"
-			(at 372.364 236.474 0)
+			(at 372.364 223.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13801,7 +13823,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 372.364 238.76 0)
+			(at 372.364 226.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13810,7 +13832,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 370.84 241.3 0)
+			(at 370.84 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13819,7 +13841,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 241.3 0)
+			(at 370.84 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13828,7 +13850,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, black; expected DC level 0 V. A loop of component lead also works"
-			(at 370.84 241.3 0)
+			(at 370.84 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13837,7 +13859,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 370.84 241.3 0)
+			(at 370.84 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13846,7 +13868,7 @@
 			)
 		)
 		(property "MPN" "5001"
-			(at 370.84 241.3 0)
+			(at 370.84 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -13868,7 +13890,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 370.84 243.84 0)
+		(at 370.84 231.14 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13876,7 +13898,7 @@
 		(dnp no)
 		(uuid "adb4dc7b-7a2b-5a30-83f8-f3be16aeb0e2")
 		(property "Reference" "#PWRPR25"
-			(at 370.84 243.84 0)
+			(at 370.84 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13885,7 +13907,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 370.84 247.65 0)
+			(at 370.84 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13893,7 +13915,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 370.84 243.84 0)
+			(at 370.84 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13902,7 +13924,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 370.84 243.84 0)
+			(at 370.84 231.14 0)
 			(hide yes)
 			(effects
 				(font
@@ -13924,7 +13946,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 279.4 259.08 0)
+		(at 279.4 246.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13932,7 +13954,7 @@
 		(dnp no)
 		(uuid "6d24ffd5-629c-5948-bf0c-f33a26023077")
 		(property "Reference" "TP28"
-			(at 280.924 254.254 0)
+			(at 280.924 241.554 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13941,7 +13963,7 @@
 			)
 		)
 		(property "Value" "Q1 S"
-			(at 280.924 256.54 0)
+			(at 280.924 243.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13950,7 +13972,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 279.4 259.08 0)
+			(at 279.4 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -13959,7 +13981,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 279.4 259.08 0)
+			(at 279.4 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -13968,7 +13990,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
-			(at 279.4 259.08 0)
+			(at 279.4 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -13977,7 +13999,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 279.4 259.08 0)
+			(at 279.4 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -13986,7 +14008,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 279.4 259.08 0)
+			(at 279.4 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14008,7 +14030,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 294.64 259.08 0)
+		(at 294.64 246.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14016,7 +14038,7 @@
 		(dnp no)
 		(uuid "ff21afac-9f2e-53a2-b08d-b0c5186ac26c")
 		(property "Reference" "TP29"
-			(at 296.164 254.254 0)
+			(at 296.164 241.554 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14025,7 +14047,7 @@
 			)
 		)
 		(property "Value" "Q2 S"
-			(at 296.164 256.54 0)
+			(at 296.164 243.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14034,7 +14056,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 294.64 259.08 0)
+			(at 294.64 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14043,7 +14065,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 259.08 0)
+			(at 294.64 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14052,7 +14074,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 0.28 V. A loop of component lead also works"
-			(at 294.64 259.08 0)
+			(at 294.64 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14061,7 +14083,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 294.64 259.08 0)
+			(at 294.64 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14070,7 +14092,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 294.64 259.08 0)
+			(at 294.64 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14092,7 +14114,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 309.88 259.08 0)
+		(at 309.88 246.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14100,7 +14122,7 @@
 		(dnp no)
 		(uuid "e81a8891-329f-5a1c-8d0d-cfd2c611d761")
 		(property "Reference" "TP30"
-			(at 311.404 254.254 0)
+			(at 311.404 241.554 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14109,7 +14131,7 @@
 			)
 		)
 		(property "Value" "Q4 E"
-			(at 311.404 256.54 0)
+			(at 311.404 243.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14118,7 +14140,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-			(at 309.88 259.08 0)
+			(at 309.88 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14127,7 +14149,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 259.08 0)
+			(at 309.88 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14136,7 +14158,7 @@
 			)
 		)
 		(property "Spec" "Test point loop, 1.05 mm hole, red; expected DC level 2.1 V. A loop of component lead also works"
-			(at 309.88 259.08 0)
+			(at 309.88 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14145,7 +14167,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 309.88 259.08 0)
+			(at 309.88 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -14154,7 +14176,7 @@
 			)
 		)
 		(property "MPN" "5000"
-			(at 309.88 259.08 0)
+			(at 309.88 246.38 0)
 			(hide yes)
 			(effects
 				(font
@@ -16837,7 +16859,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_NJFET_DSG")
-		(at 233.68 259.08 0)
+		(at 231.14 259.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16845,7 +16867,7 @@
 		(dnp no)
 		(uuid "ca5dc999-1ceb-51fc-ad52-7f34f9d059ab")
 		(property "Reference" "Q12"
-			(at 238.98 257.81 0)
+			(at 236.44 257.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16854,7 +16876,7 @@
 			)
 		)
 		(property "Value" "MMBFJ201"
-			(at 238.98 260.35 0)
+			(at 236.44 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16863,7 +16885,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
-			(at 233.68 259.08 0)
+			(at 231.14 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16872,7 +16894,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 259.08 0)
+			(at 231.14 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16881,7 +16903,7 @@
 			)
 		)
 		(property "Spec" "N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; fitted on the bottom of the board in place of Q1 and Q2; buy spares"
-			(at 233.68 259.08 0)
+			(at 231.14 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16890,7 +16912,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 233.68 259.08 0)
+			(at 231.14 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16899,7 +16921,7 @@
 			)
 		)
 		(property "MPN" "MMBFJ201"
-			(at 233.68 259.08 0)
+			(at 231.14 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16927,7 +16949,7 @@
 	)
 	(symbol
 		(lib_id "Device:Q_NJFET_DSG")
-		(at 274.32 259.08 0)
+		(at 256.54 259.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16935,7 +16957,7 @@
 		(dnp no)
 		(uuid "ded90a0e-7d91-5ace-92eb-b45d7f05be9b")
 		(property "Reference" "Q13"
-			(at 279.62 257.81 0)
+			(at 261.84 257.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16944,7 +16966,7 @@
 			)
 		)
 		(property "Value" "MMBFJ201"
-			(at 279.62 260.35 0)
+			(at 261.84 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16953,7 +16975,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
-			(at 274.32 259.08 0)
+			(at 256.54 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16962,7 +16984,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 274.32 259.08 0)
+			(at 256.54 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16971,7 +16993,7 @@
 			)
 		)
 		(property "Spec" "N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; fitted on the bottom of the board in place of Q1 and Q2; buy spares"
-			(at 274.32 259.08 0)
+			(at 256.54 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16980,7 +17002,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 274.32 259.08 0)
+			(at 256.54 259.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -16989,7 +17011,7 @@
 			)
 		)
 		(property "MPN" "MMBFJ201"
-			(at 274.32 259.08 0)
+			(at 256.54 259.08 0)
 			(hide yes)
 			(effects
 				(font
