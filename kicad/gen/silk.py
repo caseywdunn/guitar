@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, '..'))
 T = pcbnew.ToMM
 GAP = 0.12                     # least space between a label and anything else, mm
-PAIR_REACH = 6.0               # a reference moves at most this far to take its part number with it
+LEAD_REACH, LEAD_LINE = 14.0, 0.15   # how far a value may sit from its part on a lead line; the line's width
 REACH = 9.0                    # a label moves at most this far; one under a heatsink goes to its edge
 SIDES = {pcbnew.F_SilkS: 'top', pcbnew.B_SilkS: 'bottom'}
 
@@ -215,8 +215,17 @@ class Side:
 def attach_numbers(side):
     """Print each transistor's and regulator's part number, and each value that did not fit
     inside its part's outline (electrolytics), against the part's reference where there is
-    room: right of it, left, below or above. Returns the parts left without."""
-    without = []
+    room: right of it, left, below or above; failing that, in the nearest clear place in
+    the same block, with a lead line to the part. Returns the parts left without."""
+    without, led = [], []
+    # a value printed inside its outline that reaches the part's own pads (small ceramic
+    # capacitors) comes out, and is placed against the reference like the others
+    for l in list(side.labels):
+        if not l.movable and l.item.GetClass() == 'PCB_FIELD' and l.item.GetText() != l.owner \
+                and any(w.startswith('pad %s.' % l.owner) for w in side.trouble(l)):
+            l.item.SetVisible(False)
+            l.item.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
+            side.labels.remove(l)
     for f in side.board.GetFootprints():
         ref = f.GetReference()
         if f.IsFlipped() or not (ref[0] in 'QURCD' and ref[1:].isdigit()):
@@ -248,32 +257,61 @@ def attach_numbers(side):
                 side.labels.append(lab)
                 break
         else:
-            # No room against the reference where it stands: move the reference and the
-            # number together, side by side, to the nearest spot that takes both.
-            rl = mine[0]
-            rw, rh = rb[2] - rb[0], rb[3] - rb[1]
-            spot, rad = None, 0.3
-            while spot is None and rad <= PAIR_REACH:
-                n = max(8, int(rad * 10))
+            # No room against the reference or the part: print it in the nearest clear
+            # place in the same block and draw a lead line from it to the part.
+            round_can = str(f.GetFPID().GetLibItemName()).startswith('CP_')
+            spot, rad = None, 1.0
+            while spot is None and rad <= LEAD_REACH:
+                n = max(12, int(rad * 8))
                 for k in range(n):
                     a = 2 * math.pi * k / n
-                    x0, yc = rb[0] + rad * math.sin(a), cy - rad * math.cos(a)
-                    nr = (x0, yc - rh / 2, x0 + rw, yc + rh / 2)
-                    nv = (x0 + rw + g, yc - h / 2, x0 + rw + g + w, yc + h / 2)
-                    if not side.trouble(rl, nr) and not side.trouble(lab, nv):
-                        spot = (x0 - rb[0], yc - cy, (nv[0] + nv[2]) / 2, yc)
+                    x, y = ox + rad * math.sin(a), oy - rad * math.cos(a)
+                    nv = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+                    if hit(nv, ob) or side.trouble(lab, nv):
+                        continue
+                    if any(sh.owner is None and sh.hits((min(x, ox), min(y, oy), max(x, ox), max(y, oy)))
+                           for sh in side.shapes):
+                        continue                  # a box line or an arrow lies between: another block
+                    # the lead: from the text's edge to the part's edge, each a little short
+                    p = (min(max(ox, nv[0] - 0.3), nv[2] + 0.3), min(max(oy, nv[1] - 0.3), nv[3] + 0.3))
+                    q = (min(max(p[0], ob[0] - 0.25), ob[2] + 0.25), min(max(p[1], ob[1] - 0.25), ob[3] + 0.25))
+                    if round_can:                 # to the can's circle, not the square around it
+                        d = math.hypot(p[0] - ox, p[1] - oy) or 1.0
+                        rr = (ob[2] - ob[0]) / 2 - 0.1
+                        q = (ox + (p[0] - ox) * rr / d, oy + (p[1] - oy) * rr / d) if d > rr else p
+                    ln = math.hypot(q[0] - p[0], q[1] - p[1])
+                    steps = max(2, int(ln / 0.3))
+                    clear = True
+                    for t in range(steps + 1):
+                        mx, my = p[0] + (q[0] - p[0]) * t / steps, p[1] + (q[1] - p[1]) * t / steps
+                        why = [z for z in side.trouble(lab, (mx - 0.1, my - 0.1, mx + 0.1, my + 0.1))
+                               if z != 'a line of %s' % ref]
+                        if why:
+                            clear = False
+                            break
+                    if clear:
+                        spot = (x, y, p, q, ln)
                         break
-                rad += 0.3
+                rad += 0.5
             if spot:
-                q = r.GetPosition()
-                r.SetPosition(pcbnew.VECTOR2I(q.x + pcbnew.FromMM(spot[0]), q.y + pcbnew.FromMM(spot[1])))
-                rl.box = rl.start = rl.measure()
-                v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(spot[2]), pcbnew.FromMM(spot[3])))
+                v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(spot[0]), pcbnew.FromMM(spot[1])))
                 lab.box = lab.start = lab.measure()
                 side.labels.append(lab)
+                if spot[4] > 0.4:
+                    lead = pcbnew.PCB_SHAPE(side.board)
+                    lead.SetShape(pcbnew.SHAPE_T_SEGMENT)
+                    lead.SetLayer(side.layer)
+                    lead.SetWidth(pcbnew.FromMM(LEAD_LINE))
+                    lead.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(spot[2][0]), pcbnew.FromMM(spot[2][1])))
+                    lead.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(spot[3][0]), pcbnew.FromMM(spot[3][1])))
+                    side.board.Add(lead)
+                    side.shapes.append(Shape(lead, ref))
+                    led.append(ref)
             else:
                 v.SetVisible(False)
                 without.append(ref)
+    if led:
+        print('lead lines to the part for %s' % ' '.join(sorted(led)))
     return without
 
 

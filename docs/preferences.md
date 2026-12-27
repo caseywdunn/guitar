@@ -38,6 +38,11 @@ never set in the bold face.
 - Transistors and regulators carry their part number (J201, 2N3904, 78L12)
   in the same small text against the reference, wherever there is room. A
   diode's part number goes inside its outline, like a value.
+- Where there is no room beside the part, the value goes in the nearest
+  clear place in the same block with a lead line to the part. It never
+  goes into another block, and it is left off sooner than placed where it
+  could be read as another part's.
+- The smallest text is 0.8 mm tall with a 0.13 mm stroke.
 - Every value and part number is also on the bottom silkscreen and the
   printed legend, so one dropped for lack of room is not lost.
 - The silkscreen should not be cluttered. If references and values do not

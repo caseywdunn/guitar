@@ -32,7 +32,7 @@ OUT = os.path.abspath(os.path.join(HERE, '..'))
 SYSLIB = '/usr/share/kicad/footprints/'
 BLOCK_MARGIN, BLOCK_TEXT = 0.5, 1.5     # functional block boxes: gap round the parts, name height
 BLOCK_HEAD = 2.4                        # band inside the top of a box for its name
-VALUE_TEXT = 0.7                  # part values printed inside their outlines
+VALUE_TEXT, VALUE_LINE = 0.8, 0.13   # part values and part numbers: the smallest text, at the board's limits
 BLOCK_LINE, BLOCK_R = 0.3, 1.2          # box line width and corner radius
 CONTROL_TEXT, CONTROL_Y = 1.25, 7.7     # control names: height, and distance from the board's front edge
 ARROW_LINE, ARROW_HEAD = 0.5, (1.8, 1.8)    # signal arrows: shaft width; head length and width
@@ -229,7 +229,7 @@ def tidy_silk(board):
             v.SetLayer(pcbnew.F_SilkS)
             v.SetVisible(True)
             v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
-            v.SetTextThickness(mm(0.11))
+            v.SetTextThickness(mm(VALUE_LINE))
             v.SetVisible(False)                   # silk.py sets it against the reference once that has settled
     numbers = []
     # references first, so a part number never takes a reference's place
@@ -298,7 +298,7 @@ def inside_values(board):
             # its value against its reference instead, where there is room
             v.SetLayer(pcbnew.F_SilkS)
             v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
-            v.SetTextThickness(mm(0.11))
+            v.SetTextThickness(mm(VALUE_LINE))
             v.SetVisible(False)
             continue
         f.BuildCourtyardCaches()
@@ -307,7 +307,7 @@ def inside_values(board):
         v.SetLayer(pcbnew.F_SilkS)
         v.SetVisible(True)
         v.SetTextSize(pcbnew.VECTOR2I(mm(VALUE_TEXT), mm(VALUE_TEXT)))
-        v.SetTextThickness(mm(0.11))
+        v.SetTextThickness(mm(VALUE_LINE))
         v.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
         v.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
         v.SetTextAngleDegrees(90 if tall else 0)
