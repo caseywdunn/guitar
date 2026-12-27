@@ -7843,7 +7843,7 @@
 				)
 			)
 		)
-		(property "Spec" "PNP 40 V 200 mA, TO-92, pins E-B-C"
+		(property "Spec" "PNP 40 V 200 mA, TO-92, pins E-B-C; straight leads at 1.27 mm, spread the outer two to the 2.54 mm pads"
 			(at 81.28 147.32 0)
 			(hide yes)
 			(effects

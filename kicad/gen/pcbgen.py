@@ -50,9 +50,12 @@ RING = 0.5                   # least annular ring on two-lead parts, for rework
 # Plated hole sizes, where the library footprint's hole is at or under the largest lead the
 # data sheets allow (the diagonal of a rectangular lead at both maximum dimensions):
 # TO-126 0.90 x 0.63 mm = 1.10; TO-220 narrow section 0.96 x 0.61 mm = 1.14; Keystone asks
-# for 1.02 mm. OSH Park's drill tolerance is +/- 0.064 mm.
+# for 1.02 mm; TO-92 0.56 x 0.52 mm = 0.76; the Phoenix terminal's 0.9 mm square pin = 1.27.
+# OSH Park's drill tolerance is +/- 0.064 mm.
 DRILL = {'TO-126-3_Vertical': 1.2, 'TO-220-3_Vertical': 1.3,
-         'TestPoint_Keystone_5000-5004_Miniature': 1.05}
+         'TestPoint_Keystone_5000-5004_Miniature': 1.05,
+         'TO-92_Inline_Wide': 0.9,
+         'TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal': 1.4}
 MODELS = {'Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm': 'sk129.wrl',
           'Potentiometer_Bourns_PTD901_Horizontal': 'ptd901.wrl',
           'Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal': 'nmj4hcd2.wrl'}

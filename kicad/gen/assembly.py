@@ -79,8 +79,8 @@ def part_models():
     os.makedirs(M3D, exist_ok=True)
     m = Mesh()                                 # PTD901, origin on pin 2
     m.box((-4.75, -2.05, 0.3), (4.75, 5.0, 11.5), GREY)
-    m.cyl('y', (0, 5.0, L.POT_AXIS), 7.0, 7.0, STEEL)
-    m.cyl('y', (0, 12.0, L.POT_AXIS), 13.0, 6.0, STEEL)
+    m.cyl('y', (0, 5.0, L.POT_AXIS), 5.0, 7.0, STEEL)       # bushing, 5 mm (15 mm shaft parts)
+    m.cyl('y', (0, 10.0, L.POT_AXIS), 10.0, 6.0, STEEL)     # shaft, to 15 mm from the mounting face
     for x in (-2.5, 0, 2.5):
         m.box((x - 0.35, -0.15, -3.5), (x + 0.35, 0.15, 0.3), STEEL)
     m.write(os.path.join(M3D, 'ptd901.wrl'))

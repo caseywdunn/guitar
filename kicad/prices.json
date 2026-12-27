@@ -2104,6 +2104,89 @@
    "Stock": "22475"
   }
  },
+ "860160672011": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.15
+    ],
+    [
+     50,
+     0.13
+    ],
+    [
+     100,
+     0.113
+    ],
+    [
+     250,
+     0.1
+    ],
+    [
+     500,
+     0.088
+    ],
+    [
+     1000,
+     0.083
+    ]
+   ],
+   "Datasheet": "https://www.we-online.com/components/products/datasheet/860160672011.pdf",
+   "Description": "CAP ALUM 22UF 20% 50V RADIAL TH",
+   "DigiKey": "732-9589-1-ND",
+   "Lead": "29 weeks",
+   "MPN": "860160672011",
+   "Manufacturer": "W\u00fcrth Elektronik",
+   "Price1": "$0.15",
+   "Price10": "$0.15",
+   "Status": "Active",
+   "Stock": "4363"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.15
+    ],
+    [
+     50,
+     0.13
+    ],
+    [
+     100,
+     0.113
+    ],
+    [
+     250,
+     0.1
+    ],
+    [
+     500,
+     0.088
+    ],
+    [
+     1000,
+     0.083
+    ],
+    [
+     2000,
+     0.079
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 22uF 20% Radial",
+   "Lead": "364 Days",
+   "MPN": "860160672011",
+   "Manufacturer": "Wurth Elektronik",
+   "Mouser": "710-860160672011",
+   "Price1": "$0.15",
+   "Price10": "$0.15",
+   "Status": "",
+   "Stock": "5052"
+  }
+ },
  "BD13916STU": {
   "digikey": {
    "Breaks": [
@@ -2292,6 +2375,40 @@
    "Price10": "$0.716",
    "Status": "",
    "Stock": "16629"
+  }
+ },
+ "EST226M050AC3AA": {
+  "digikey": {
+   "Breaks": [
+    [
+     40000,
+     0.03168
+    ]
+   ],
+   "Datasheet": "https://content.kemet.com/datasheets/KEM_A4010_EST.pdf",
+   "Description": "CAP ALUM RAD 105C",
+   "DigiKey": "399-EST226M050AC3AA-ND",
+   "Lead": "24 weeks",
+   "MPN": "EST226M050AC3AA",
+   "Manufacturer": "KEMET",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/KEM_A4010_EST.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded 22 UF DCV",
+   "Lead": "0 Days",
+   "MPN": "EST226M050AC3AA",
+   "Manufacturer": "KEMET",
+   "Mouser": "N/A",
+   "Price1": "",
+   "Price10": "",
+   "Status": "",
+   "Stock": "0"
   }
  },
  "EST226M050AC3JA": {
@@ -2798,6 +2915,93 @@
    "Price10": "$0.196",
    "Status": "",
    "Stock": "10596"
+  }
+ },
+ "L78L12ACZ-AP": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.34
+    ],
+    [
+     10,
+     0.232
+    ],
+    [
+     25,
+     0.206
+    ],
+    [
+     100,
+     0.1774
+    ],
+    [
+     250,
+     0.16372
+    ],
+    [
+     500,
+     0.1555
+    ],
+    [
+     1000,
+     0.14873
+    ]
+   ],
+   "Datasheet": "https://www.st.com/resource/en/datasheet/l78l.pdf",
+   "Description": "IC REG LINEAR 12V 100MA TO92-3",
+   "DigiKey": "497-15784-1-ND",
+   "Lead": "30 weeks",
+   "MPN": "L78L12ACZ-AP",
+   "Manufacturer": "STMicroelectronics",
+   "Price1": "$0.34",
+   "Price10": "$0.23",
+   "Status": "Active",
+   "Stock": "139"
+  },
+  "fetched": "2026-12-27",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.36
+    ],
+    [
+     10,
+     0.246
+    ],
+    [
+     25,
+     0.217
+    ],
+    [
+     100,
+     0.185
+    ],
+    [
+     250,
+     0.17
+    ],
+    [
+     500,
+     0.161
+    ],
+    [
+     2000,
+     0.136
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Linear Voltage Regulators 12V 0.1A Positive",
+   "Lead": "210 Days",
+   "MPN": "L78L12ACZ-AP",
+   "Manufacturer": "STMicroelectronics",
+   "Mouser": "511-L78L12ACZ-AP",
+   "Price1": "$0.36",
+   "Price10": "$0.246",
+   "Status": "",
+   "Stock": "3879"
   }
  },
  "L78L24ACZ-AP": {

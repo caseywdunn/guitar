@@ -8011,7 +8011,7 @@
 				)
 			)
 		)
-		(property "Spec" "SPDT miniature toggle, on-on, 5 A, panel mount, 1/4-40 bushing, 6.35 mm hole; wired to pads"
+		(property "Spec" "SPDT miniature toggle, on-on, 5 A, panel mount, 1/4-40 bushing, 6.35 mm hole (the panel cuts 6.5 mm); wired to pads"
 			(at 142.24 137.16 0)
 			(hide yes)
 			(effects
@@ -10107,7 +10107,7 @@
 				)
 			)
 		)
-		(property "Spec" "NPN 40 V 200 mA, TO-92, pins E-B-C"
+		(property "Spec" "NPN 40 V 200 mA, TO-92, pins E-B-C; straight leads at 1.27 mm, spread the outer two to the 2.54 mm pads"
 			(at 287.02 144.78 0)
 			(hide yes)
 			(effects
@@ -11089,7 +11089,7 @@
 				)
 			)
 		)
-		(property "Spec" "NPN 40 V 200 mA, TO-92, pins E-B-C"
+		(property "Spec" "NPN 40 V 200 mA, TO-92, pins E-B-C; straight leads at 1.27 mm, spread the outer two to the 2.54 mm pads"
 			(at 345.44 154.94 0)
 			(hide yes)
 			(effects
@@ -11845,7 +11845,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Wurth"
 			(at 360.68 185.42 0)
 			(hide yes)
 			(effects
@@ -11854,7 +11854,7 @@
 				)
 			)
 		)
-		(property "MPN" "EST226M050AC3JA"
+		(property "MPN" "860160672011"
 			(at 360.68 185.42 0)
 			(hide yes)
 			(effects
@@ -14985,7 +14985,7 @@
 				)
 			)
 		)
-		(property "Spec" "12 V 100 mA regulator, TO-92"
+		(property "Spec" "12 V 100 mA regulator, TO-92 (the -AP suffix is the formed-lead version, which drops into the 2.54 mm pads like U1)"
 			(at 127 259.08 0)
 			(hide yes)
 			(effects
@@ -15003,7 +15003,7 @@
 				)
 			)
 		)
-		(property "MPN" "L78L12ACZ"
+		(property "MPN" "L78L12ACZ-AP"
 			(at 127 259.08 0)
 			(hide yes)
 			(effects

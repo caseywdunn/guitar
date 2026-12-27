@@ -767,8 +767,10 @@ SEMIS = {
                  'N-channel JFET, SOT-23, pins 1 D, 2 S, 3 G; fitted on the bottom of the board '
                  'in place of Q1 and Q2; buy spares', 'onsemi', 'MMBFJ201'),
     'J201': (TO92, 'Not fitted: TO-92 alternate position for Q12 and Q13 (J201, pins D-S-G, discontinued)', '', ''),
-    '2N3904': (TO92, 'NPN 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3904BU'),
-    '2N3906': (TO92, 'PNP 40 V 200 mA, TO-92, pins E-B-C', 'onsemi', '2N3906BU'),
+    '2N3904': (TO92, 'NPN 40 V 200 mA, TO-92, pins E-B-C; straight leads at 1.27 mm, spread the outer '
+               'two to the 2.54 mm pads', 'onsemi', '2N3904BU'),
+    '2N3906': (TO92, 'PNP 40 V 200 mA, TO-92, pins E-B-C; straight leads at 1.27 mm, spread the outer '
+               'two to the 2.54 mm pads', 'onsemi', '2N3906BU'),
     'BD139': (TO126, 'NPN 80 V 1.5 A, TO-126, -16 gain group', 'onsemi', 'BD13916STU'),
     'BD140': (TO126, 'PNP 80 V 1.5 A, TO-126 (ST calls the case SOT-32), -16 gain group; the onsemi '
               'BD14016STU is obsolete', 'STMicroelectronics', 'BD140-16'),
@@ -812,7 +814,8 @@ FILMS = {
 # Case sizes read from the suppliers' parameter data, 26 December 2026
 ELECTROLYTIC_MPN = {
     '10u': ('Wurth', '860160672009'),            # 5 x 11 mm, 2 mm pitch, 105 C
-    '22u': ('KEMET', 'EST226M050AC3JA'),         # 5 x 11 mm, 2 mm pitch, 105 C
+    '22u': ('Wurth', '860160672011'),             # WCAP-ATLL, 5 x 11 mm, 2 mm pitch, straight leads, 105 C
+                                                 # (the KEMET EST226M050AC3JA first listed has leads formed to 5 mm)
     '100u': ('Nichicon', 'UPW1H101MPD'),         # 8 x 11.5 mm, 3.5 mm pitch
     '220u': ('Nichicon', 'UHE1H221MPD'),         # 10 x 16 mm, 5 mm pitch
     '2200u 50V': ('Nichicon', 'UHW1H222MHD'),    # 16 x 33.5 mm, 7.5 mm pitch, 2.5 A ripple
@@ -829,7 +832,7 @@ OTHER = {
     'J1': ('Connector_Audio:Jack_6.35mm_Neutrik_NMJ4HCD2_Horizontal',
            '6.35 mm mono switched jack, horizontal PCB mount, nut included; panel hole 11.4 mm',
            'Neutrik', 'NMJ4HCD2'),
-    'SW1': (WIRE2, 'SPDT miniature toggle, on-on, 5 A, panel mount, 1/4-40 bushing, 6.35 mm hole; '
+    'SW1': (WIRE2, 'SPDT miniature toggle, on-on, 5 A, panel mount, 1/4-40 bushing, 6.35 mm hole (the panel cuts 6.5 mm); '
             'wired to pads', 'E-Switch', '100SP1T1B1M1QEH'),
     'J2': (TERM2, 'Screw terminal block, 2 way, 5.0 mm pitch, Phoenix MKDS 1,5/2 (speaker)',
            'Phoenix Contact', '1715022'),
@@ -916,7 +919,8 @@ OTHER = {
            'base-emitter clamp, cathode to the emitter', 'onsemi', '1N4148'),
     'U1': (TO92, '24 V 100 mA regulator, TO-92, 40 V maximum input (the -AP suffix is the '
            'taped, formed-lead version, the one Digi-Key stocks)', 'STMicroelectronics', 'L78L24ACZ-AP'),
-    'U2': (TO92, '12 V 100 mA regulator, TO-92', 'STMicroelectronics', 'L78L12ACZ'),
+    'U2': (TO92, '12 V 100 mA regulator, TO-92 (the -AP suffix is the formed-lead version, which '
+           'drops into the 2.54 mm pads like U1)', 'STMicroelectronics', 'L78L12ACZ-AP'),
 }
 
 

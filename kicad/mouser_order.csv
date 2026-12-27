@@ -6,7 +6,7 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 505-MKS20.1/63/5,12,MKS2C031001A00JSSD,Film Capacitors .1UF      63V   5%
 505-MKS20.047/63/5,2,MKS2C024701A00JSSD,Film Capacitors 63 VDC 0.047 uF 5%
 710-860160672009,10,860160672009,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 10uF 20% Radial
-80-EST226M050AC3JA,10,EST226M050AC3JA,Aluminum Electrolytic Capacitors - Radial Leaded 50V 22uF 105C 5k Hour Radial
+710-860160672011,10,860160672011,Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 22uF 20% Radial
 647-UPW1H101MPD,10,UPW1H101MPD,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 100uF AEC-Q200
 810-FG28C0G1H561JNT6,10,FG28C0G1H561JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm
 550-12202,2,NMJ4HCD2,Phone Connectors 2C MONO 2-SPST NC
@@ -32,7 +32,7 @@ Mouser Part Number,Quantity,Manufacturer Part Number,Description
 534-5000,50,5000,Test Plugs & Test Jacks TEST POINT RED
 534-5001,25,5001,Test Plugs & Test Jacks TEST POINT BLACK
 511-L78L24ACZ-AP,10,L78L24ACZ-AP,Linear Voltage Regulators Pos Vltg regulators
-511-L78L12ACZ,10,L78L12ACZ,Linear Voltage Regulators 12V 0.1A Positive
+511-L78L12ACZ-AP,10,L78L12ACZ-AP,Linear Voltage Regulators 12V 0.1A Positive
 647-UHE1H221MPD,2,UHE1H221MPD,Aluminum Electrolytic Capacitors - Radial Leaded 50volts 220uF 10x16 20% 5LS
 810-FG28C0G1H101JNT6,10,FG28C0G1H101JNT06,Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm
 647-UHW1H222MHD,2,UHW1H222MHD,Aluminum Electrolytic Capacitors - Radial Leaded 2200uF 50 Volts 20%
