@@ -1219,11 +1219,13 @@ then 110 mm to open up the spacing, and 123 mm on 26 December 2026 for the
 stage boxes described below). It cannot grow wider: the two boards
 and the 10 mm gap between them take 285 mm of the 296 mm cabinet opening.
 
-- Heatsink spacing: 15 mm from the emitter resistors R31 and R32, 12 mm
-  from the sag resistor R37, 5.9 mm between the two heatsinks, 4.5 mm from
-  J3, about 10 mm from the back patch area and 4.7 mm from the board edge.
+- Heatsink spacing: 12 mm from the emitter resistors R31 and R32, 11.5 mm
+  from the sag resistor R37, 5.9 mm between the two heatsinks, 1.1 mm from
+  the corner of J3, about 7 mm from the back patch area and 3.7 mm from the
+  board edge. The blocks were respaced on 26 December 2026 so the boxes
+  have even gaps, which moved the heatsinks 3.3 mm back and 1 mm right.
 - In the cabinet the heatsink tops are 39 mm below the underside of the
-  speaker magnet and the heatsinks start 5 mm behind its back (17 mm before
+  speaker magnet and the heatsinks start 2 mm behind its back (17 mm before
   the board grew to 123 mm). The board's front edge reaches 14 mm under the
   magnet, 77 mm below it. The preamp, 87 mm deep, stops 22 mm short of the
   magnet's back. From the cabinet model, not measured.

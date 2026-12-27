@@ -8,3 +8,4 @@ fp-info-cache
 tools/.instruments.json
 tmp/
 tools/.suppliers.json
+.~lock.*#

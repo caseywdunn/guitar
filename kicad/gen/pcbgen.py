@@ -509,6 +509,8 @@ def build(spec):
             if ob[0] < x1 and x0 < ob[2] and ob[1] < y1 and y0 < ob[3]:
                 print('%s: block %s overlaps block %s' % (name, title, ot))
         boxes.append((title, (x0, y0, x1, y1)))
+        if os.environ.get('BOXES'):                   # for laying out: where each box came out
+            print('box %-28s x %5.1f..%5.1f  y %5.1f..%5.1f' % (title, x0, x1, y0, y1))
         r, k = BLOCK_R, BLOCK_R * (1 - 0.5 ** 0.5)
         for a, b in (((x0 + r, y0), (x1 - r, y0)), ((x1, y0 + r), (x1, y1 - r)),
                      ((x1 - r, y1), (x0 + r, y1)), ((x0, y1 - r), (x0, y0 + r))):

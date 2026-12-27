@@ -1,0 +1,6066 @@
+{
+ "0031.1081": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     7.89
+    ],
+    [
+     5,
+     6.544
+    ],
+    [
+     10,
+     6.038
+    ],
+    [
+     50,
+     5.0076
+    ],
+    [
+     100,
+     4.6179
+    ],
+    [
+     300,
+     4.0582
+    ],
+    [
+     500,
+     3.81994
+    ],
+    [
+     1000,
+     3.51702
+    ]
+   ],
+   "Datasheet": "https://us.schurter.com/en/datasheet/typ_FEF.pdf",
+   "Description": "FUSE HLDR CART 250V 10A PNL MNT",
+   "DigiKey": "486-1746-ND",
+   "Lead": "11 weeks",
+   "MPN": "0031.1081",
+   "Manufacturer": "SCHURTER Inc.",
+   "Price1": "$7.89",
+   "Price10": "$6.04",
+   "Status": "Active",
+   "Stock": "5161"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     7.7
+    ],
+    [
+     5,
+     6.55
+    ],
+    [
+     10,
+     6.04
+    ],
+    [
+     50,
+     5.01
+    ],
+    [
+     100,
+     4.5
+    ],
+    [
+     300,
+     4.05
+    ],
+    [
+     500,
+     3.72
+    ],
+    [
+     1000,
+     3.43
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/catalog/specsheets/Schurter_02-24-2026_Fuseholders.pdf",
+   "Description": "Fuse Holder FEF SLOTTED IP40",
+   "Lead": "80 Days",
+   "MPN": "0031.1081",
+   "Manufacturer": "Schurter",
+   "Mouser": "693-0031.1081",
+   "Price1": "$7.70",
+   "Price10": "$6.04",
+   "Status": "",
+   "Stock": "661"
+  }
+ },
+ "100SP1T1B1M1QEH": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.91
+    ],
+    [
+     10,
+     2.512
+    ],
+    [
+     25,
+     2.3692
+    ],
+    [
+     96,
+     2.17365
+    ],
+    [
+     192,
+     2.07906
+    ],
+    [
+     288,
+     2.02556
+    ],
+    [
+     576,
+     1.93719
+    ],
+    [
+     1056,
+     1.86296
+    ]
+   ],
+   "Datasheet": "https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf",
+   "Description": "SWITCH TOGGLE SPDT 5A 120V",
+   "DigiKey": "EG2350-ND",
+   "Lead": "12 weeks",
+   "MPN": "100SP1T1B1M1QEH",
+   "Manufacturer": "E-Switch",
+   "Price1": "$2.91",
+   "Price10": "$2.51",
+   "Status": "Active",
+   "Stock": "15762"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     3.08
+    ],
+    [
+     10,
+     2.67
+    ],
+    [
+     25,
+     2.52
+    ],
+    [
+     50,
+     2.31
+    ],
+    [
+     96,
+     2.2
+    ],
+    [
+     288,
+     2.14
+    ],
+    [
+     576,
+     2.05
+    ],
+    [
+     1056,
+     1.97
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/315/1/100SP1T1B1M1QEH.pdf",
+   "Description": "Toggle Switches SPDT ON-ON Panel MNT",
+   "Lead": "84 Days",
+   "MPN": "100SP1T1B1M1QEH",
+   "Manufacturer": "E-Switch",
+   "Mouser": "612-100-A1111",
+   "Price1": "$3.08",
+   "Price10": "$2.67",
+   "Status": "",
+   "Stock": "2151"
+  }
+ },
+ "110-63": {
+  "digikey": null,
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     10.19
+    ],
+    [
+     10,
+     8.48
+    ],
+    [
+     25,
+     8.22
+    ],
+    [
+     100,
+     8.03
+    ],
+    [
+     250,
+     7.37
+    ],
+    [
+     500,
+     7.14
+    ],
+    [
+     1000,
+     6.95
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/384/1/110_SeriesTog_Details_COS.pdf",
+   "Description": "Toggle Switches 11063",
+   "Lead": "92 Days",
+   "MPN": "110-63",
+   "Manufacturer": "Carling Technologies",
+   "Mouser": "691-110-63",
+   "Price1": "$10.19",
+   "Price10": "$8.48",
+   "Status": "",
+   "Stock": "9"
+  }
+ },
+ "1106WA": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.3
+    ],
+    [
+     5,
+     1.098
+    ],
+    [
+     10,
+     1.024
+    ],
+    [
+     25,
+     0.9392
+    ],
+    [
+     50,
+     0.883
+    ],
+    [
+     100,
+     0.8329
+    ],
+    [
+     250,
+     0.77472
+    ],
+    [
+     500,
+     0.73606
+    ],
+    [
+     1000,
+     0.70147
+    ]
+   ],
+   "Datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6167/1106WA.pdf",
+   "Description": "KNOB TWO-SHOT 18.5MM DIA 18MM",
+   "DigiKey": "1722-1397-ND",
+   "Lead": "10 weeks",
+   "MPN": "1106WA",
+   "Manufacturer": "Davies Molding, LLC",
+   "Price1": "$1.30",
+   "Price10": "$1.02",
+   "Status": "Active",
+   "Stock": "925"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.34
+    ],
+    [
+     10,
+     1.06
+    ],
+    [
+     100,
+     0.868
+    ],
+    [
+     500,
+     0.822
+    ],
+    [
+     1000,
+     0.765
+    ],
+    [
+     2500,
+     0.754
+    ],
+    [
+     5000,
+     0.742
+    ],
+    [
+     10000,
+     0.72
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/catalog/specsheets/davies molding_10092018_1106WA.pdf",
+   "Description": "Knobs & Dials 6mm x 18 Teeth Molded Spline",
+   "Lead": "48 Days",
+   "MPN": "1106WA",
+   "Manufacturer": "Davies Molding",
+   "Mouser": "5164-1106WA",
+   "Price1": "$1.34",
+   "Price10": "$1.06",
+   "Status": "",
+   "Stock": "304"
+  }
+ },
+ "1715022": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.16
+    ],
+    [
+     10,
+     0.955
+    ]
+   ],
+   "Datasheet": "https://www.phoenixcontact.com/us/products/1715022/pdf",
+   "Description": "TERM BLK 2POS SIDE ENTRY 5MM PCB",
+   "DigiKey": "277-1258-ND",
+   "Lead": "6 weeks",
+   "MPN": "1715022",
+   "Manufacturer": "Phoenix Contact",
+   "Price1": "$1.16",
+   "Price10": "$0.95",
+   "Status": "Active",
+   "Stock": "5579"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.45
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/507/8/phoenix_contact_1715022_en.pdf",
+   "Description": "Fixed Terminal Blocks 2P 5mm 90DEG",
+   "Lead": "70 Days",
+   "MPN": "1715022",
+   "Manufacturer": "Phoenix Contact",
+   "Mouser": "651-1715022",
+   "Price1": "$1.45",
+   "Price10": "$1.45",
+   "Status": "",
+   "Stock": "7815"
+  }
+ },
+ "1N5404G": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.59
+    ],
+    [
+     10,
+     0.362
+    ],
+    [
+     50,
+     0.2626
+    ],
+    [
+     100,
+     0.2303
+    ],
+    [
+     500,
+     0.17334
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pdf/datasheet/1n5400-d.pdf",
+   "Description": "DIODE STANDARD 400V 3A AXIAL",
+   "DigiKey": "1N5404GOS-ND",
+   "Lead": "6 weeks",
+   "MPN": "1N5404G",
+   "Manufacturer": "onsemi",
+   "Price1": "$0.59",
+   "Price10": "$0.36",
+   "Status": "Active",
+   "Stock": "19953"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.59
+    ],
+    [
+     10,
+     0.263
+    ],
+    [
+     100,
+     0.231
+    ],
+    [
+     500,
+     0.173
+    ],
+    [
+     1000,
+     0.169
+    ],
+    [
+     2500,
+     0.154
+    ],
+    [
+     5000,
+     0.148
+    ],
+    [
+     7500,
+     0.134
+    ],
+    [
+     30000,
+     0.11
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Rectifiers 400V 3A Standard",
+   "Lead": "42 Days",
+   "MPN": "1N5404G",
+   "Manufacturer": "onsemi",
+   "Mouser": "863-1N5404G",
+   "Price1": "$0.59",
+   "Price10": "$0.263",
+   "Status": "",
+   "Stock": "17759"
+  }
+ },
+ "29314": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.54
+    ],
+    [
+     10,
+     0.405
+    ],
+    [
+     25,
+     0.362
+    ],
+    [
+     100,
+     0.307
+    ],
+    [
+     500,
+     0.25494
+    ],
+    [
+     1000,
+     0.23586
+    ],
+    [
+     2500,
+     0.21332
+    ],
+    [
+     5000,
+     0.1981
+    ]
+   ],
+   "Datasheet": "https://www.keyelco.com/userAssets/file/K75p87.pdf",
+   "Description": "MACH SCREW PAN HEAD SLOTTED M3",
+   "DigiKey": "36-29314-ND",
+   "Lead": "11 weeks",
+   "MPN": "29314",
+   "Manufacturer": "Keystone Electronics",
+   "Price1": "$0.54",
+   "Price10": "$0.41",
+   "Status": "Active",
+   "Stock": "1571"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.52
+    ],
+    [
+     10,
+     0.388
+    ],
+    [
+     25,
+     0.35
+    ],
+    [
+     50,
+     0.333
+    ],
+    [
+     100,
+     0.299
+    ],
+    [
+     250,
+     0.286
+    ],
+    [
+     500,
+     0.254
+    ],
+    [
+     1000,
+     0.235
+    ],
+    [
+     2500,
+     0.213
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/201/1/29314.pdf",
+   "Description": "Screws & Fasteners M3 12.0mm Screw Zinc Plated Steel",
+   "Lead": "27 Days",
+   "MPN": "29314",
+   "Manufacturer": "Keystone Electronics",
+   "Mouser": "534-29314",
+   "Price1": "$0.52",
+   "Price10": "$0.388",
+   "Status": "",
+   "Stock": "1391"
+  }
+ },
+ "2N3904BU": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.31
+    ],
+    [
+     10,
+     0.189
+    ],
+    [
+     100,
+     0.118
+    ],
+    [
+     500,
+     0.08682
+    ],
+    [
+     1000,
+     0.07672
+    ],
+    [
+     2000,
+     0.0682
+    ],
+    [
+     5000,
+     0.05896
+    ],
+    [
+     10000,
+     0.05323
+    ],
+    [
+     50000,
+     0.0432
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pub/Collateral/2N3904-D.pdf",
+   "Description": "TRANS NPN 40V 0.2A TO-92-3",
+   "DigiKey": "2N3904FS-ND",
+   "Lead": "39 weeks",
+   "MPN": "2N3904BU",
+   "Manufacturer": "onsemi",
+   "Price1": "$0.31",
+   "Price10": "$0.19",
+   "Status": "Active",
+   "Stock": "247210"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.29
+    ],
+    [
+     10,
+     0.179
+    ],
+    [
+     100,
+     0.112
+    ],
+    [
+     500,
+     0.082
+    ],
+    [
+     1000,
+     0.065
+    ],
+    [
+     5000,
+     0.056
+    ],
+    [
+     10000,
+     0.05
+    ],
+    [
+     30000,
+     0.04
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/101/1/2N3904_D.pdf",
+   "Description": "Bipolar Transistors - BJT NPN Transistor General Purpose",
+   "Lead": "273 Days",
+   "MPN": "2N3904BU",
+   "Manufacturer": "onsemi",
+   "Mouser": "512-2N3904BU",
+   "Price1": "$0.29",
+   "Price10": "$0.179",
+   "Status": "",
+   "Stock": "3798"
+  }
+ },
+ "2N3906BU": {
+  "digikey": {
+   "Breaks": [
+    [
+     5594,
+     0.05
+    ]
+   ],
+   "Datasheet": "https://rocelec.widen.net/view/pdf/nefs0ttwwo/FAIR-S-A0000088118-1.pdf?t.download=true&u=5oefqw",
+   "Description": "TRANS PNP 40V 0.2A TO-92-3",
+   "DigiKey": "2156-2N3906BU-ND",
+   "Lead": "1 weeks",
+   "MPN": "2N3906BU",
+   "Manufacturer": "Fairchild Semiconductor",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Obsolete",
+   "Stock": "643810"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.27
+    ],
+    [
+     10,
+     0.174
+    ],
+    [
+     100,
+     0.109
+    ],
+    [
+     500,
+     0.073
+    ],
+    [
+     1000,
+     0.063
+    ],
+    [
+     2500,
+     0.061
+    ],
+    [
+     5000,
+     0.052
+    ],
+    [
+     10000,
+     0.047
+    ],
+    [
+     30000,
+     0.037
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/101/1/2N3906_D.pdf",
+   "Description": "Bipolar Transistors - BJT PNP Transistor General Purpose",
+   "Lead": "196 Days",
+   "MPN": "2N3906BU",
+   "Manufacturer": "onsemi",
+   "Mouser": "512-2N3906BU",
+   "Price1": "$0.27",
+   "Price10": "$0.174",
+   "Status": "",
+   "Stock": "39746"
+  }
+ },
+ "3296W-1-501LF": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.39
+    ],
+    [
+     10,
+     1.989
+    ],
+    [
+     25,
+     1.848
+    ],
+    [
+     50,
+     1.7476
+    ],
+    [
+     100,
+     1.652
+    ],
+    [
+     250,
+     1.53316
+    ],
+    [
+     500,
+     1.44862
+    ],
+    [
+     1000,
+     1.36852
+    ],
+    [
+     5000,
+     1.33245
+    ]
+   ],
+   "Datasheet": "https://www.bourns.com/docs/product-datasheets/3296.pdf",
+   "Description": "TRIMMER 500 OHM 0.5W PC PIN TOP",
+   "DigiKey": "3296W-501LF-ND",
+   "Lead": "15 weeks",
+   "MPN": "3296W-1-501LF",
+   "Manufacturer": "Bourns Inc.",
+   "Price1": "$2.39",
+   "Price10": "$1.99",
+   "Status": "Active",
+   "Stock": "6838"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.39
+    ],
+    [
+     10,
+     1.99
+    ],
+    [
+     25,
+     1.75
+    ],
+    [
+     100,
+     1.59
+    ],
+    [
+     300,
+     1.45
+    ],
+    [
+     500,
+     1.38
+    ],
+    [
+     1000,
+     1.29
+    ],
+    [
+     2500,
+     1.26
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/40/1/3296.pdf",
+   "Description": "Trimmer Resistors - Through Hole 3/8IN 500 OHM Sealed Vertical Adjust",
+   "Lead": "49 Days",
+   "MPN": "3296W-1-501LF",
+   "Manufacturer": "Bourns",
+   "Mouser": "652-3296W-1-501LF",
+   "Price1": "$2.39",
+   "Price10": "$1.99",
+   "Status": "",
+   "Stock": "3753"
+  }
+ },
+ "3296W-1-503LF": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.2
+    ],
+    [
+     10,
+     1.832
+    ],
+    [
+     25,
+     1.702
+    ],
+    [
+     50,
+     1.6094
+    ],
+    [
+     100,
+     1.5216
+    ],
+    [
+     250,
+     1.41212
+    ],
+    [
+     500,
+     1.33432
+    ],
+    [
+     1000,
+     1.26056
+    ],
+    [
+     5000,
+     1.10411
+    ]
+   ],
+   "Datasheet": "https://www.bourns.com/docs/product-datasheets/3296.pdf",
+   "Description": "TRIMMER 50K OHM 0.5W PC PIN TOP",
+   "DigiKey": "3296W-503LF-ND",
+   "Lead": "15 weeks",
+   "MPN": "3296W-1-503LF",
+   "Manufacturer": "Bourns Inc.",
+   "Price1": "$2.20",
+   "Price10": "$1.83",
+   "Status": "Active",
+   "Stock": "6793"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.2
+    ],
+    [
+     10,
+     1.84
+    ],
+    [
+     25,
+     1.61
+    ],
+    [
+     100,
+     1.48
+    ],
+    [
+     300,
+     1.41
+    ],
+    [
+     500,
+     1.33
+    ],
+    [
+     1000,
+     1.26
+    ],
+    [
+     2500,
+     1.19
+    ],
+    [
+     5000,
+     1.11
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/40/1/3296.pdf",
+   "Description": "Trimmer Resistors - Through Hole 3/8\" 50Kohms Sealed Vertical Adjust",
+   "Lead": "49 Days",
+   "MPN": "3296W-1-503LF",
+   "Manufacturer": "Bourns",
+   "Mouser": "652-3296W-1-503LF",
+   "Price1": "$2.20",
+   "Price10": "$1.84",
+   "Status": "",
+   "Stock": "7947"
+  }
+ },
+ "4708": {
+  "digikey": null,
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.11
+    ],
+    [
+     10,
+     0.081
+    ],
+    [
+     25,
+     0.072
+    ],
+    [
+     100,
+     0.061
+    ],
+    [
+     500,
+     0.05
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/201/1/4708.pdf",
+   "Description": "Screws & Fasteners STEEL HEX NUT",
+   "Lead": "26 Days",
+   "MPN": "4708",
+   "Manufacturer": "Keystone Electronics",
+   "Mouser": "534-4708",
+   "Price1": "$0.11",
+   "Price10": "$0.081",
+   "Status": "",
+   "Stock": "8733"
+  }
+ },
+ "5000": {
+  "digikey": null,
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.203
+    ],
+    [
+     25,
+     0.19
+    ],
+    [
+     250,
+     0.189
+    ],
+    [
+     500,
+     0.161
+    ],
+    [
+     1000,
+     0.133
+    ],
+    [
+     2500,
+     0.121
+    ],
+    [
+     5000,
+     0.117
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/201/1/5000_5004.pdf",
+   "Description": "Test Plugs & Test Jacks TEST POINT RED",
+   "Lead": "23 Days",
+   "MPN": "5000",
+   "Manufacturer": "Keystone Electronics",
+   "Mouser": "534-5000",
+   "Price1": "$0.26",
+   "Price10": "$0.203",
+   "Status": "",
+   "Stock": "382329"
+  }
+ },
+ "5001": {
+  "digikey": null,
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.203
+    ],
+    [
+     25,
+     0.19
+    ],
+    [
+     100,
+     0.179
+    ],
+    [
+     250,
+     0.178
+    ],
+    [
+     500,
+     0.152
+    ],
+    [
+     1000,
+     0.125
+    ],
+    [
+     2500,
+     0.114
+    ],
+    [
+     5000,
+     0.111
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/201/1/5000_5004.PDF",
+   "Description": "Test Plugs & Test Jacks TEST POINT BLACK",
+   "Lead": "17 Days",
+   "MPN": "5001",
+   "Manufacturer": "Keystone Electronics",
+   "Mouser": "534-5001",
+   "Price1": "$0.26",
+   "Price10": "$0.203",
+   "Status": "",
+   "Stock": "747118"
+  }
+ },
+ "50M030050P010": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.14
+    ],
+    [
+     5,
+     0.118
+    ],
+    [
+     10,
+     0.109
+    ],
+    [
+     25,
+     0.0984
+    ],
+    [
+     50,
+     0.0912
+    ],
+    [
+     100,
+     0.0851
+    ],
+    [
+     250,
+     0.07788
+    ],
+    [
+     500,
+     0.07314
+    ],
+    [
+     1000,
+     0.0689
+    ]
+   ],
+   "Datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2150/Fasteners.pdf",
+   "Description": "MACH SCREW PAN PHILLIPS M3X0.5",
+   "DigiKey": "RPC7005-ND",
+   "Lead": "4 weeks",
+   "MPN": "50M030050P010",
+   "Manufacturer": "Essentra Components",
+   "Price1": "$0.14",
+   "Price10": "$0.11",
+   "Status": "Active",
+   "Stock": "1560"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.109
+    ],
+    [
+     25,
+     0.095
+    ],
+    [
+     50,
+     0.088
+    ],
+    [
+     100,
+     0.083
+    ],
+    [
+     250,
+     0.075
+    ],
+    [
+     500,
+     0.071
+    ],
+    [
+     1000,
+     0.066
+    ],
+    [
+     2000,
+     0.063
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Screws & Fasteners Pan Phillips Screw, M3 X .5 Thread, 10MM Lg",
+   "Lead": "28 Days",
+   "MPN": "50M030050P010",
+   "Manufacturer": "Essentra",
+   "Mouser": "144-50M030050P010",
+   "Price1": "$0.12",
+   "Price10": "$0.109",
+   "Status": "",
+   "Stock": "1103"
+  }
+ },
+ "50PK4700MEFC18X40": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     4.0
+    ],
+    [
+     10,
+     2.695
+    ],
+    [
+     50,
+     2.1542
+    ],
+    [
+     200,
+     1.84205
+    ],
+    [
+     600,
+     1.66488
+    ],
+    [
+     1000,
+     1.59866
+    ],
+    [
+     2600,
+     1.4967
+    ],
+    [
+     5000,
+     1.44058
+    ]
+   ],
+   "Datasheet": "https://www.rubycon.co.jp/wp-content/uploads/catalog-aluminum/PK.pdf",
+   "Description": "CAP ALUM 4700UF 20% 50V RADIAL",
+   "DigiKey": "1189-1397-ND",
+   "Lead": "30 weeks",
+   "MPN": "50PK4700MEFC18X40",
+   "Manufacturer": "Rubycon",
+   "Price1": "$4.00",
+   "Price10": "$2.69",
+   "Status": "Active",
+   "Stock": "6983"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     4.0
+    ],
+    [
+     10,
+     2.7
+    ],
+    [
+     50,
+     2.16
+    ],
+    [
+     100,
+     1.85
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/3655/1/PK.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded GENERAL PURPOSE ELECTROLYTIC CAPACITORS",
+   "Lead": "113 Days",
+   "MPN": "50PK4700MEFC18X40",
+   "Manufacturer": "Rubycon",
+   "Mouser": "232-50PK4700MEFC18X4",
+   "Price1": "$4.00",
+   "Price10": "$2.70",
+   "Status": "",
+   "Stock": "892"
+  }
+ },
+ "529802B02500G": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.33
+    ],
+    [
+     10,
+     2.066
+    ],
+    [
+     25,
+     1.9684
+    ],
+    [
+     50,
+     1.8972
+    ],
+    [
+     180,
+     1.77256
+    ],
+    [
+     360,
+     1.70844
+    ],
+    [
+     540,
+     1.67198
+    ],
+    [
+     1080,
+     1.61142
+    ],
+    [
+     5040,
+     1.48434
+    ]
+   ],
+   "Datasheet": "https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Heatsinks-Catalog.pdf",
+   "Description": "HEATSINK TO-220 W/PINS 1.5\"TALL",
+   "DigiKey": "HS350-ND",
+   "Lead": "14 weeks",
+   "MPN": "529802B02500G",
+   "Manufacturer": "Boyd Laconia, LLC",
+   "Price1": "$2.33",
+   "Price10": "$2.07",
+   "Status": "Active",
+   "Stock": "4501"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.33
+    ],
+    [
+     10,
+     2.07
+    ],
+    [
+     25,
+     1.97
+    ],
+    [
+     50,
+     1.9
+    ],
+    [
+     100,
+     1.78
+    ],
+    [
+     180,
+     1.71
+    ],
+    [
+     540,
+     1.68
+    ],
+    [
+     1080,
+     1.62
+    ],
+    [
+     2520,
+     1.49
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Heat Sinks Heat Sink, TO220, Vertical, 3.7 Degree C/W, 2.67mm Hole, 38.1x18.29x3.17mm",
+   "Lead": "42 Days",
+   "MPN": "529802B02500G",
+   "Manufacturer": "Aavid",
+   "Mouser": "532-529802B25G",
+   "Price1": "$2.33",
+   "Price10": "$2.07",
+   "Status": "",
+   "Stock": "8504"
+  }
+ },
+ "61304011121": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.46
+    ],
+    [
+     10,
+     1.237
+    ],
+    [
+     25,
+     1.0308
+    ],
+    [
+     50,
+     0.8588
+    ],
+    [
+     100,
+     0.7816
+    ]
+   ],
+   "Datasheet": "https://www.we-online.com/components/products/datasheet/61304011121.pdf",
+   "Description": "CONN HEADER VERT 40POS 2.54MM",
+   "DigiKey": "732-5334-ND",
+   "Lead": "16 weeks",
+   "MPN": "61304011121",
+   "Manufacturer": "W\u00fcrth Elektronik",
+   "Price1": "$1.46",
+   "Price10": "$1.24",
+   "Status": "Active",
+   "Stock": "25197"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.53
+    ],
+    [
+     10,
+     1.3
+    ],
+    [
+     25,
+     1.08
+    ],
+    [
+     50,
+     0.904
+    ],
+    [
+     100,
+     0.822
+    ],
+    [
+     600,
+     0.748
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Headers & Wire Housings WR-PHD 2.54mm Hdr 40 P Single Str Gold",
+   "Lead": "112 Days",
+   "MPN": "61304011121",
+   "Manufacturer": "Wurth Elektronik",
+   "Mouser": "710-61304011121",
+   "Price1": "$1.53",
+   "Price10": "$1.30",
+   "Status": "",
+   "Stock": "31649"
+  }
+ },
+ "712A": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     4.76
+    ],
+    [
+     10,
+     4.048
+    ],
+    [
+     25,
+     3.7944
+    ],
+    [
+     50,
+     3.613
+    ],
+    [
+     100,
+     3.4404
+    ],
+    [
+     300,
+     3.1838
+    ],
+    [
+     500,
+     3.1416
+    ]
+   ],
+   "Datasheet": "https://www.switchcraft.com/assets/1/24/712A%20722A%20732A_CD.PDF?5243",
+   "Description": "CONN PWR JACK 2.5X5.5MM SOLDER",
+   "DigiKey": "SC1048-ND",
+   "Lead": "12 weeks",
+   "MPN": "712A",
+   "Manufacturer": "Switchcraft Inc.",
+   "Price1": "$4.76",
+   "Price10": "$4.05",
+   "Status": "Active",
+   "Stock": "23890"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     4.76
+    ],
+    [
+     10,
+     4.05
+    ],
+    [
+     20,
+     3.8
+    ],
+    [
+     50,
+     3.62
+    ],
+    [
+     100,
+     3.44
+    ],
+    [
+     200,
+     3.19
+    ],
+    [
+     500,
+     3.15
+    ],
+    [
+     1000,
+     3.11
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/144/1/712.pdf",
+   "Description": "DC Power Connectors 2.5MM ROUND W/NUT",
+   "Lead": "76 Days",
+   "MPN": "712A",
+   "Manufacturer": "Switchcraft",
+   "Mouser": "502-712A",
+   "Price1": "$4.76",
+   "Price10": "$4.05",
+   "Status": "",
+   "Stock": "11940"
+  }
+ },
+ "7721-7PPSG": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.21
+    ],
+    [
+     5,
+     0.174
+    ],
+    [
+     10,
+     0.16
+    ],
+    [
+     25,
+     0.1448
+    ],
+    [
+     50,
+     0.135
+    ],
+    [
+     100,
+     0.126
+    ],
+    [
+     250,
+     0.11568
+    ],
+    [
+     500,
+     0.10882
+    ],
+    [
+     1000,
+     0.10271
+    ]
+   ],
+   "Datasheet": "https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Heatsinks-Catalog.pdf",
+   "Description": "WASHER SHOULDER #4 POLY SULFIDE",
+   "DigiKey": "HS418-ND",
+   "Lead": "17 weeks",
+   "MPN": "7721-7PPSG",
+   "Manufacturer": "Boyd Laconia, LLC",
+   "Price1": "$0.21",
+   "Price10": "$0.16",
+   "Status": "Active",
+   "Stock": "100623"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.13
+    ],
+    [
+     10,
+     0.123
+    ],
+    [
+     100,
+     0.119
+    ],
+    [
+     250,
+     0.113
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Heat Sinks Polyphenylene Sulfide PPS Shoulder Washers, Screw Size #4, 5.46x0.81mm",
+   "Lead": "224 Days",
+   "MPN": "7721-7PPSG",
+   "Manufacturer": "Aavid",
+   "Mouser": "532-7721-7PPS",
+   "Price1": "$0.13",
+   "Price10": "$0.123",
+   "Status": "",
+   "Stock": "12015"
+  }
+ },
+ "860160672009": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.14
+    ],
+    [
+     50,
+     0.118
+    ],
+    [
+     100,
+     0.103
+    ],
+    [
+     250,
+     0.092
+    ],
+    [
+     500,
+     0.08
+    ],
+    [
+     1000,
+     0.077
+    ]
+   ],
+   "Datasheet": "https://www.we-online.com/components/products/datasheet/860160672009.pdf",
+   "Description": "CAP ALUM 10UF 20% 50V RADIAL TH",
+   "DigiKey": "732-9587-1-ND",
+   "Lead": "29 weeks",
+   "MPN": "860160672009",
+   "Manufacturer": "W\u00fcrth Elektronik",
+   "Price1": "$0.14",
+   "Price10": "$0.14",
+   "Status": "Active",
+   "Stock": "40321"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.14
+    ],
+    [
+     50,
+     0.118
+    ],
+    [
+     100,
+     0.103
+    ],
+    [
+     250,
+     0.092
+    ],
+    [
+     500,
+     0.08
+    ],
+    [
+     1000,
+     0.077
+    ],
+    [
+     2000,
+     0.074
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded WCAP-ATLL 50V 10uF 20% Radial",
+   "Lead": "364 Days",
+   "MPN": "860160672009",
+   "Manufacturer": "Wurth Elektronik",
+   "Mouser": "710-860160672009",
+   "Price1": "$0.14",
+   "Price10": "$0.14",
+   "Status": "",
+   "Stock": "22475"
+  }
+ },
+ "BD13916STU": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.13
+    ],
+    [
+     60,
+     0.505
+    ],
+    [
+     120,
+     0.44792
+    ],
+    [
+     540,
+     0.35296
+    ],
+    [
+     1020,
+     0.3223
+    ],
+    [
+     2040,
+     0.29397
+    ],
+    [
+     5040,
+     0.26365
+    ],
+    [
+     10020,
+     0.2448
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pub/Collateral/BD139-D.PDF",
+   "Description": "TRANS NPN 80V 1.5A TO-126-3",
+   "DigiKey": "BD13916STU-ND",
+   "Lead": "78 weeks",
+   "MPN": "BD13916STU",
+   "Manufacturer": "onsemi",
+   "Price1": "$1.13",
+   "Price10": "$1.13",
+   "Status": "Active",
+   "Stock": "2070"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.12
+    ],
+    [
+     10,
+     0.505
+    ],
+    [
+     100,
+     0.448
+    ],
+    [
+     500,
+     0.353
+    ],
+    [
+     1000,
+     0.32
+    ],
+    [
+     1920,
+     0.263
+    ],
+    [
+     5760,
+     0.258
+    ],
+    [
+     11520,
+     0.251
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Bipolar Transistors - BJT NPN Epitaxial Sil",
+   "Lead": "364 Days",
+   "MPN": "BD13916STU",
+   "Manufacturer": "onsemi",
+   "Mouser": "512-BD13916STU",
+   "Price1": "$1.12",
+   "Price10": "$0.505",
+   "Status": "",
+   "Stock": "8300"
+  }
+ },
+ "BD140-16": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.7
+    ],
+    [
+     50,
+     0.8026
+    ],
+    [
+     100,
+     0.7146
+    ],
+    [
+     500,
+     0.56002
+    ],
+    [
+     1000,
+     0.51026
+    ],
+    [
+     2000,
+     0.4684
+    ],
+    [
+     5000,
+     0.4231
+    ],
+    [
+     10000,
+     0.39512
+    ]
+   ],
+   "Datasheet": "https://www.st.com/resource/en/datasheet/bd139.pdf",
+   "Description": "TRANS PNP 80V 1.5A SOT-32",
+   "DigiKey": "497-14760-5-ND",
+   "Lead": "20 weeks",
+   "MPN": "BD140-16",
+   "Manufacturer": "STMicroelectronics",
+   "Price1": "$1.70",
+   "Price10": "$1.70",
+   "Status": "Active",
+   "Stock": "7152"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.01
+    ],
+    [
+     10,
+     0.716
+    ],
+    [
+     100,
+     0.508
+    ],
+    [
+     500,
+     0.314
+    ],
+    [
+     1000,
+     0.232
+    ],
+    [
+     2000,
+     0.204
+    ],
+    [
+     4000,
+     0.189
+    ],
+    [
+     24000,
+     0.123
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Bipolar Transistors - BJT PNP Silicon Trnsistr",
+   "Lead": "140 Days",
+   "MPN": "BD140-16",
+   "Manufacturer": "STMicroelectronics",
+   "Mouser": "511-BD140-16",
+   "Price1": "$1.01",
+   "Price10": "$0.716",
+   "Status": "",
+   "Stock": "16629"
+  }
+ },
+ "EST226M050AC3JA": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.35
+    ],
+    [
+     10,
+     0.214
+    ],
+    [
+     50,
+     0.1564
+    ],
+    [
+     100,
+     0.1379
+    ],
+    [
+     500,
+     0.106
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/datasheet/asset/file/KEM_A4010_EST",
+   "Description": "CAP ALUM RAD 105C",
+   "DigiKey": "399-EST226M050AC3JACT-ND",
+   "Lead": "24 weeks",
+   "MPN": "EST226M050AC3JA",
+   "Manufacturer": "KEMET",
+   "Price1": "$0.35",
+   "Price10": "$0.21",
+   "Status": "Active",
+   "Stock": "17260"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.35
+    ],
+    [
+     10,
+     0.157
+    ],
+    [
+     100,
+     0.138
+    ],
+    [
+     500,
+     0.106
+    ],
+    [
+     1300,
+     0.093
+    ],
+    [
+     2600,
+     0.08
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/KEM_A4010_EST.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded 50V 22uF 105C 5k Hour Radial",
+   "Lead": "168 Days",
+   "MPN": "EST226M050AC3JA",
+   "Manufacturer": "KEMET",
+   "Mouser": "80-EST226M050AC3JA",
+   "Price1": "$0.35",
+   "Price10": "$0.157",
+   "Status": "",
+   "Stock": "9209"
+  }
+ },
+ "FG28C0G1H101JNT06": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.23
+    ],
+    [
+     10,
+     0.135
+    ],
+    [
+     50,
+     0.0968
+    ],
+    [
+     100,
+     0.085
+    ],
+    [
+     500,
+     0.0652
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 100PF 50V C0G RADIAL",
+   "DigiKey": "445-173472-1-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H101JNT06",
+   "Manufacturer": "TDK",
+   "Price1": "$0.23",
+   "Price10": "$0.14",
+   "Status": "Active",
+   "Stock": "13821"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.23
+    ],
+    [
+     10,
+     0.097
+    ],
+    [
+     100,
+     0.085
+    ],
+    [
+     500,
+     0.066
+    ],
+    [
+     2000,
+     0.05
+    ],
+    [
+     4000,
+     0.044
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 100pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H101JNT06",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H101JNT6",
+   "Price1": "$0.23",
+   "Price10": "$0.097",
+   "Status": "",
+   "Stock": "2547"
+  }
+ },
+ "FG28C0G1H221JNT06": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.151
+    ],
+    [
+     50,
+     0.1084
+    ],
+    [
+     100,
+     0.0954
+    ],
+    [
+     500,
+     0.07338
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 220PF 50V C0G RADIAL",
+   "DigiKey": "445-173486-1-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H221JNT06",
+   "Manufacturer": "TDK",
+   "Price1": "$0.26",
+   "Price10": "$0.15",
+   "Status": "Active",
+   "Stock": "13230"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.109
+    ],
+    [
+     100,
+     0.088
+    ],
+    [
+     500,
+     0.071
+    ],
+    [
+     1000,
+     0.066
+    ],
+    [
+     2000,
+     0.056
+    ],
+    [
+     4000,
+     0.05
+    ],
+    [
+     10000,
+     0.048
+    ],
+    [
+     24000,
+     0.047
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 220pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H221JNT06",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H221JNT6",
+   "Price1": "$0.26",
+   "Price10": "$0.109",
+   "Status": "",
+   "Stock": "5451"
+  }
+ },
+ "FG28C0G1H471JNT06": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.25
+    ],
+    [
+     10,
+     0.146
+    ],
+    [
+     50,
+     0.1048
+    ],
+    [
+     100,
+     0.0922
+    ],
+    [
+     500,
+     0.071
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 470PF 50V C0G RADIAL",
+   "DigiKey": "445-173500-1-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H471JNT06",
+   "Manufacturer": "TDK",
+   "Price1": "$0.25",
+   "Price10": "$0.15",
+   "Status": "Active",
+   "Stock": "10295"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.25
+    ],
+    [
+     10,
+     0.105
+    ],
+    [
+     100,
+     0.091
+    ],
+    [
+     500,
+     0.071
+    ],
+    [
+     1000,
+     0.062
+    ],
+    [
+     2000,
+     0.054
+    ],
+    [
+     4000,
+     0.048
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 470pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H471JNT06",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H471JNT6",
+   "Price1": "$0.25",
+   "Price10": "$0.105",
+   "Status": "",
+   "Stock": "12171"
+  }
+ },
+ "FG28C0G1H561JNT06": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.153
+    ],
+    [
+     50,
+     0.1102
+    ],
+    [
+     100,
+     0.0971
+    ],
+    [
+     500,
+     0.07498
+    ]
+   ],
+   "Datasheet": "https://product.tdk.com/en/system/files/dam/doc/product/capacitor/ceramic/lead-mlcc/catalog/leadmlcc_halogenfree_fg_en.pdf",
+   "Description": "CAP CER 560PF 50V C0G RADIAL",
+   "DigiKey": "445-173504-1-ND",
+   "Lead": "24 weeks",
+   "MPN": "FG28C0G1H561JNT06",
+   "Manufacturer": "TDK",
+   "Price1": "$0.26",
+   "Price10": "$0.15",
+   "Status": "Not For New Designs",
+   "Stock": "2650"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.111
+    ],
+    [
+     100,
+     0.085
+    ],
+    [
+     500,
+     0.068
+    ],
+    [
+     1000,
+     0.066
+    ],
+    [
+     2000,
+     0.058
+    ],
+    [
+     4000,
+     0.048
+    ],
+    [
+     10000,
+     0.047
+    ],
+    [
+     24000,
+     0.046
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Multilayer Ceramic Capacitors MLCC - Leaded RAD 50V 560pF C0G 5% LS:5mm",
+   "Lead": "168 Days",
+   "MPN": "FG28C0G1H561JNT06",
+   "Manufacturer": "TDK",
+   "Mouser": "810-FG28C0G1H561JNT6",
+   "Price1": "$0.26",
+   "Price10": "$0.111",
+   "Status": "NRND",
+   "Stock": "1830"
+  }
+ },
+ "L78L12ACZ": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.34
+    ],
+    [
+     10,
+     0.232
+    ],
+    [
+     25,
+     0.2056
+    ],
+    [
+     100,
+     0.1768
+    ],
+    [
+     250,
+     0.163
+    ],
+    [
+     500,
+     0.15464
+    ],
+    [
+     1000,
+     0.14779
+    ],
+    [
+     2500,
+     0.14054
+    ],
+    [
+     5000,
+     0.13618
+    ]
+   ],
+   "Datasheet": "https://www.st.com/resource/en/datasheet/l78l.pdf",
+   "Description": "IC REG LINEAR 12V 100MA TO92-3",
+   "DigiKey": "497-2955-ND",
+   "Lead": "30 weeks",
+   "MPN": "L78L12ACZ",
+   "Manufacturer": "STMicroelectronics",
+   "Price1": "$0.34",
+   "Price10": "$0.23",
+   "Status": "Active",
+   "Stock": "8122"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.3
+    ],
+    [
+     10,
+     0.196
+    ],
+    [
+     25,
+     0.179
+    ],
+    [
+     100,
+     0.149
+    ],
+    [
+     250,
+     0.139
+    ],
+    [
+     500,
+     0.132
+    ],
+    [
+     1000,
+     0.127
+    ],
+    [
+     2500,
+     0.12
+    ],
+    [
+     5000,
+     0.117
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Linear Voltage Regulators 12V 0.1A Positive",
+   "Lead": "210 Days",
+   "MPN": "L78L12ACZ",
+   "Manufacturer": "STMicroelectronics",
+   "Mouser": "511-L78L12ACZ",
+   "Price1": "$0.30",
+   "Price10": "$0.196",
+   "Status": "",
+   "Stock": "10596"
+  }
+ },
+ "L78L24ACZ-AP": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.31
+    ],
+    [
+     10,
+     0.214
+    ],
+    [
+     25,
+     0.1896
+    ],
+    [
+     100,
+     0.1632
+    ],
+    [
+     250,
+     0.15048
+    ],
+    [
+     500,
+     0.1428
+    ],
+    [
+     1000,
+     0.1365
+    ]
+   ],
+   "Datasheet": "https://www.st.com/resource/en/datasheet/l78l.pdf",
+   "Description": "IC REG LINEAR 24V 100MA TO92-3",
+   "DigiKey": "497-7283-1-ND",
+   "Lead": "30 weeks",
+   "MPN": "L78L24ACZ-AP",
+   "Manufacturer": "STMicroelectronics",
+   "Price1": "$0.31",
+   "Price10": "$0.21",
+   "Status": "Active",
+   "Stock": "7760"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.31
+    ],
+    [
+     10,
+     0.214
+    ],
+    [
+     25,
+     0.19
+    ],
+    [
+     100,
+     0.164
+    ],
+    [
+     250,
+     0.151
+    ],
+    [
+     500,
+     0.147
+    ],
+    [
+     1000,
+     0.141
+    ],
+    [
+     2000,
+     0.135
+    ],
+    [
+     4000,
+     0.132
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Linear Voltage Regulators Pos Vltg regulators",
+   "Lead": "210 Days",
+   "MPN": "L78L24ACZ-AP",
+   "Manufacturer": "STMicroelectronics",
+   "Mouser": "511-L78L24ACZ-AP",
+   "Price1": "$0.31",
+   "Price10": "$0.214",
+   "Status": "",
+   "Stock": "1509"
+  }
+ },
+ "LEDCR-174": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.89
+    ],
+    [
+     10,
+     0.616
+    ],
+    [
+     100,
+     0.4499
+    ],
+    [
+     500,
+     0.37548
+    ],
+    [
+     1000,
+     0.35105
+    ],
+    [
+     2000,
+     0.33031
+    ],
+    [
+     5000,
+     0.30764
+    ],
+    [
+     10000,
+     0.29351
+    ],
+    [
+     25000,
+     0.27809
+    ]
+   ],
+   "Datasheet": "//mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6025/LEDCR-174.pdf",
+   "Description": "LED CLIPS/RINGS 2PC .267 - .273\"",
+   "DigiKey": "RPC1751-ND",
+   "Lead": "17 weeks",
+   "MPN": "LEDCR-174",
+   "Manufacturer": "Essentra Components",
+   "Price1": "$0.89",
+   "Price10": "$0.62",
+   "Status": "Active",
+   "Stock": "3428"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.89
+    ],
+    [
+     10,
+     0.616
+    ],
+    [
+     100,
+     0.45
+    ],
+    [
+     500,
+     0.376
+    ],
+    [
+     1000,
+     0.351
+    ],
+    [
+     2000,
+     0.33
+    ],
+    [
+     5000,
+     0.307
+    ],
+    [
+     10000,
+     0.293
+    ],
+    [
+     25000,
+     0.278
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "LED Mounting Hardware LED Clip and Ring,Black,T-1-3/4 LED",
+   "Lead": "119 Days",
+   "MPN": "LEDCR-174",
+   "Manufacturer": "Essentra",
+   "Mouser": "144-LEDCR-174",
+   "Price1": "$0.89",
+   "Price10": "$0.616",
+   "Status": "",
+   "Stock": "1702"
+  }
+ },
+ "MFR-25FBF52-100K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 100K OHM 1% 1/4W AXIAL",
+   "DigiKey": "100KXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-100K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.027
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.019
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 100K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-100K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-100K",
+   "Price1": "$0.12",
+   "Price10": "$0.051",
+   "Status": "",
+   "Stock": "20921"
+  }
+ },
+ "MFR-25FBF52-10K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 10K OHM 1% 1/4W AXIAL",
+   "DigiKey": "10.0KXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-10K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "101146"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 10K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-10K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-10K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "51717"
+  }
+ },
+ "MFR-25FBF52-110K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 110K OHM 1% 1/4W AXIAL",
+   "DigiKey": "110KXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-110K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "9470"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 110K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-110K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-110K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "59057"
+  }
+ },
+ "MFR-25FBF52-15K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 15K OHM 1% 1/4W AXIAL",
+   "DigiKey": "15.0KXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-15K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "18866"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 15K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-15K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-15K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "10905"
+  }
+ },
+ "MFR-25FBF52-1K2": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 1.2K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-1K2-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-1K2",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.03
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.022
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 1.2K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-1K2",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-1K2",
+   "Price1": "$0.12",
+   "Price10": "$0.051",
+   "Status": "",
+   "Stock": "11506"
+  }
+ },
+ "MFR-25FBF52-1K5": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 1.5K OHM 1% 1/4W AXIAL",
+   "DigiKey": "1.50KXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-1K5",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "38205"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.03
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.022
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 1.5K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-1K5",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-1K5",
+   "Price1": "$0.12",
+   "Price10": "$0.051",
+   "Status": "",
+   "Stock": "8283"
+  }
+ },
+ "MFR-25FBF52-1M": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 1M OHM 1% 1/4W AXIAL",
+   "DigiKey": "1.00MXBK-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-1M",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "13587"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 1M OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-1M",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-1M",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "30408"
+  }
+ },
+ "MFR-25FBF52-220K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 220K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-220K-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-220K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "4560"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 220K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-220K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-220K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "1993"
+  }
+ },
+ "MFR-25FBF52-220R": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 220 OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-220R-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-220R",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "3727"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 220 OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-220R",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-220R",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "12058"
+  }
+ },
+ "MFR-25FBF52-2K2": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 2.2K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-2K2-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-2K2",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "4645"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 2.2K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-2K2",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-2K2",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "13735"
+  }
+ },
+ "MFR-25FBF52-30K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 30K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-30K-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-30K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "1010"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 30K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-30K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-30K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "69680"
+  }
+ },
+ "MFR-25FBF52-47K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 47K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-47K-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-47K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 47K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-47K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-47K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "4009"
+  }
+ },
+ "MFR-25FBF52-4K7": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 4.7K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-4K7-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-4K7",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.03
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.022
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 4.7K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-4K7",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-4K7",
+   "Price1": "$0.12",
+   "Price10": "$0.051",
+   "Status": "",
+   "Stock": "1502"
+  }
+ },
+ "MFR-25FBF52-56K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 56K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-56K-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-56K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "10110"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 56K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-56K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-56K",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "6600"
+  }
+ },
+ "MFR-25FBF52-620R": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 620 OHM 1% 1/4W AXIAL",
+   "DigiKey": "13-MFR-25FBF52-620R-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-620R",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "1083"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 620 OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-620R",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-620R",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "17135"
+  }
+ },
+ "MFR-25FBF52-680R": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 680 OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-680R-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-680R",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "3591"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.031
+    ],
+    [
+     100,
+     0.027
+    ],
+    [
+     250,
+     0.023
+    ],
+    [
+     500,
+     0.021
+    ],
+    [
+     1000,
+     0.018
+    ],
+    [
+     5000,
+     0.015
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 680 OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-680R",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-680R",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "825"
+  }
+ },
+ "MFR-25FBF52-68K": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 68K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-68K-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-68K",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "7857"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.12
+    ],
+    [
+     10,
+     0.051
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.03
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.022
+    ],
+    [
+     5000,
+     0.017
+    ],
+    [
+     10000,
+     0.014
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 68K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-68K",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-68K",
+   "Price1": "$0.12",
+   "Price10": "$0.051",
+   "Status": "",
+   "Stock": "3853"
+  }
+ },
+ "MFR-25FBF52-6K8": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.0348
+    ],
+    [
+     50,
+     0.0304
+    ],
+    [
+     100,
+     0.0268
+    ],
+    [
+     250,
+     0.02272
+    ],
+    [
+     500,
+     0.02016
+    ],
+    [
+     1000,
+     0.01799
+    ],
+    [
+     5000,
+     0.01412
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/Resource%20Library/Datasheet/YAGEO-MFR_DATASHEET.pdf",
+   "Description": "RES 6.8K OHM 1% 1/4W AXIAL",
+   "DigiKey": "MFR-25FBF52-6K8-ND",
+   "Lead": "18 weeks",
+   "MPN": "MFR-25FBF52-6K8",
+   "Manufacturer": "YAGEO",
+   "Price1": "$0.10",
+   "Price10": "$0.0420",
+   "Status": "Active",
+   "Stock": "6045"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.1
+    ],
+    [
+     10,
+     0.042
+    ],
+    [
+     25,
+     0.037
+    ],
+    [
+     100,
+     0.033
+    ],
+    [
+     250,
+     0.03
+    ],
+    [
+     500,
+     0.025
+    ],
+    [
+     1000,
+     0.022
+    ],
+    [
+     5000,
+     0.017
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/508/1/YAGEO_MFR_DATASHEET.pdf",
+   "Description": "Metal Film Resistors - Through Hole 6.8K OHM 1/4W 1%",
+   "Lead": "70 Days",
+   "MPN": "MFR-25FBF52-6K8",
+   "Manufacturer": "YAGEO",
+   "Mouser": "603-MFR-25FBF52-6K8",
+   "Price1": "$0.10",
+   "Price10": "$0.042",
+   "Status": "",
+   "Stock": "10357"
+  }
+ },
+ "MKS2C022201A00JSSD": {
+  "digikey": {
+   "Breaks": [
+    [
+     20,
+     1.1005
+    ],
+    [
+     100,
+     0.8566
+    ],
+    [
+     200,
+     0.65465
+    ],
+    [
+     500,
+     0.56642
+    ],
+    [
+     1000,
+     0.26393
+    ],
+    [
+     5000,
+     0.2501
+    ]
+   ],
+   "Datasheet": "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf",
+   "Description": "MKS 2 0.022 UF 63 VDC 2.5X6.5X7.",
+   "DigiKey": "4499-MKS2C022201A00JSSD-ND",
+   "Lead": "0 weeks",
+   "MPN": "MKS2C022201A00JSSD",
+   "Manufacturer": "WIMA",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Active",
+   "Stock": "8514"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.63
+    ],
+    [
+     10,
+     0.429
+    ],
+    [
+     500,
+     0.351
+    ],
+    [
+     1000,
+     0.27
+    ],
+    [
+     5000,
+     0.256
+    ],
+    [
+     10000,
+     0.184
+    ],
+    [
+     25000,
+     0.18
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/558/1/d_WIMA_MKS_2.pdf",
+   "Description": "Film Capacitors 63V .022uF 5%",
+   "Lead": "210 Days",
+   "MPN": "MKS2C022201A00JSSD",
+   "Manufacturer": "WIMA",
+   "Mouser": "505-MKS20.022/63/5",
+   "Price1": "$0.63",
+   "Price10": "$0.429",
+   "Status": "",
+   "Stock": "6610"
+  }
+ },
+ "MKS2C024701A00JSSD": {
+  "digikey": {
+   "Breaks": [
+    [
+     20,
+     0.926
+    ],
+    [
+     100,
+     0.8096
+    ],
+    [
+     200,
+     0.49955
+    ],
+    [
+     500,
+     0.46956
+    ],
+    [
+     1000,
+     0.21713
+    ],
+    [
+     5000,
+     0.14421
+    ]
+   ],
+   "Datasheet": "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf",
+   "Description": "MKS 2 0.047 UF 63 VDC 2.5X6.5X7.",
+   "DigiKey": "4499-MKS2C024701A00JSSD-ND",
+   "Lead": "0 weeks",
+   "MPN": "MKS2C024701A00JSSD",
+   "Manufacturer": "WIMA",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Active",
+   "Stock": "5310"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.63
+    ],
+    [
+     10,
+     0.42
+    ],
+    [
+     100,
+     0.288
+    ],
+    [
+     500,
+     0.28
+    ],
+    [
+     1000,
+     0.222
+    ],
+    [
+     5000,
+     0.195
+    ],
+    [
+     10000,
+     0.144
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/558/1/d_WIMA_MKS_2.pdf",
+   "Description": "Film Capacitors 63 VDC 0.047 uF 5%",
+   "Lead": "210 Days",
+   "MPN": "MKS2C024701A00JSSD",
+   "Manufacturer": "WIMA",
+   "Mouser": "505-MKS20.047/63/5",
+   "Price1": "$0.63",
+   "Price10": "$0.42",
+   "Status": "",
+   "Stock": "6965"
+  }
+ },
+ "MKS2C031001A00JSSD": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.64
+    ],
+    [
+     10,
+     0.399
+    ],
+    [
+     50,
+     0.3026
+    ],
+    [
+     100,
+     0.273
+    ],
+    [
+     500,
+     0.22304
+    ],
+    [
+     1000,
+     0.20758
+    ],
+    [
+     2500,
+     0.19127
+    ],
+    [
+     5000,
+     0.18144
+    ]
+   ],
+   "Datasheet": "https://www.wima.de/wp-content/uploads/media/e_WIMA_MKS_2.pdf",
+   "Description": "CAP FILM 0.1UF 5% 63VDC RADIAL",
+   "DigiKey": "1928-MKS2C031001A00JSSD-ND",
+   "Lead": "26 weeks",
+   "MPN": "MKS2C031001A00JSSD",
+   "Manufacturer": "WIMA",
+   "Price1": "$0.64",
+   "Price10": "$0.40",
+   "Status": "Active",
+   "Stock": "6649"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.68
+    ],
+    [
+     10,
+     0.321
+    ],
+    [
+     100,
+     0.288
+    ],
+    [
+     500,
+     0.232
+    ],
+    [
+     1000,
+     0.225
+    ],
+    [
+     2500,
+     0.207
+    ],
+    [
+     5000,
+     0.197
+    ],
+    [
+     25000,
+     0.166
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/558/1/d_WIMA_MKS_2.pdf",
+   "Description": "Film Capacitors .1UF      63V   5%",
+   "Lead": "226 Days",
+   "MPN": "MKS2C031001A00JSSD",
+   "Manufacturer": "WIMA",
+   "Mouser": "505-MKS20.1/63/5",
+   "Price1": "$0.68",
+   "Price10": "$0.321",
+   "Status": "",
+   "Stock": "13391"
+  }
+ },
+ "MMBFJ201": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.58
+    ],
+    [
+     10,
+     0.354
+    ],
+    [
+     50,
+     0.257
+    ],
+    [
+     100,
+     0.2254
+    ],
+    [
+     500,
+     0.1696
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pdf/datasheet/mmbfj202-d.pdf",
+   "Description": "JFET N-CH 40V SOT233",
+   "DigiKey": "MMBFJ201CT-ND",
+   "Lead": "62 weeks",
+   "MPN": "MMBFJ201",
+   "Manufacturer": "onsemi",
+   "Price1": "$0.58",
+   "Price10": "$0.35",
+   "Status": "Active",
+   "Stock": "103059"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.57
+    ],
+    [
+     10,
+     0.257
+    ],
+    [
+     100,
+     0.213
+    ],
+    [
+     500,
+     0.17
+    ],
+    [
+     1000,
+     0.169
+    ],
+    [
+     3000,
+     0.107
+    ],
+    [
+     6000,
+     0.099
+    ],
+    [
+     9000,
+     0.097
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/101/1/MMBFJ202_D.pdf",
+   "Description": "JFETs N-Channel Transistor General Purpose",
+   "Lead": "364 Days",
+   "MPN": "MMBFJ201",
+   "Manufacturer": "onsemi",
+   "Mouser": "512-MMBFJ201",
+   "Price1": "$0.57",
+   "Price10": "$0.257",
+   "Status": "",
+   "Stock": "84940"
+  }
+ },
+ "MOSX2CT52RR33J": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.28
+    ],
+    [
+     10,
+     0.181
+    ],
+    [
+     25,
+     0.1524
+    ],
+    [
+     50,
+     0.1348
+    ],
+    [
+     100,
+     0.1197
+    ],
+    [
+     250,
+     0.1032
+    ],
+    [
+     500,
+     0.09286
+    ],
+    [
+     1000,
+     0.08405
+    ]
+   ],
+   "Datasheet": "https://www.koaspeer.com/pdfs/MOS-MOSX.pdf",
+   "Description": "RES 0.33 OHM 5% 2W AXIAL",
+   "DigiKey": "2019-MOSX2CT52RR33JCT-ND",
+   "Lead": "17 weeks",
+   "MPN": "MOSX2CT52RR33J",
+   "Manufacturer": "KOA Speer Electronics, Inc.",
+   "Price1": "$0.28",
+   "Price10": "$0.18",
+   "Status": "Active",
+   "Stock": "8138"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.28
+    ],
+    [
+     10,
+     0.181
+    ],
+    [
+     25,
+     0.135
+    ],
+    [
+     100,
+     0.12
+    ],
+    [
+     250,
+     0.103
+    ],
+    [
+     500,
+     0.089
+    ],
+    [
+     1000,
+     0.078
+    ],
+    [
+     2000,
+     0.078
+    ],
+    [
+     4000,
+     0.067
+    ],
+    [
+     8000,
+     0.062
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Metal Oxide Resistors RSS2 .33 5%TR",
+   "Lead": "112 Days",
+   "MPN": "MOSX2CT52RR33J",
+   "Manufacturer": "KOA Speer",
+   "Mouser": "660-MOSX2CT52RR33J",
+   "Price1": "$0.28",
+   "Price10": "$0.181",
+   "Status": "",
+   "Stock": "2795"
+  }
+ },
+ "NMJ4HCD2": {
+  "digikey": {
+   "Breaks": [
+    [
+     20,
+     10.93
+    ],
+    [
+     40,
+     10.71
+    ],
+    [
+     100,
+     10.5
+    ],
+    [
+     500,
+     10.29
+    ],
+    [
+     1000,
+     10.08
+    ]
+   ],
+   "Datasheet": "https://resources.jrhelec.com/documents/datasheets/Neutrik-NUAG-S-A0000255840-1-JRH.pdf",
+   "Description": "NMJ D-SIZE PANEL JACK MODULE PNL",
+   "DigiKey": "3937-NMJ4HCD2-ND",
+   "Lead": "0 weeks",
+   "MPN": "NMJ4HCD2",
+   "Manufacturer": "Neutrik",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Active",
+   "Stock": "4118"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.23
+    ],
+    [
+     10,
+     2.11
+    ],
+    [
+     25,
+     2.02
+    ],
+    [
+     50,
+     1.92
+    ],
+    [
+     100,
+     1.72
+    ],
+    [
+     200,
+     1.65
+    ],
+    [
+     600,
+     1.6
+    ],
+    [
+     1000,
+     1.59
+    ],
+    [
+     2600,
+     1.48
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Phone Connectors 2C MONO 2-SPST NC",
+   "Lead": "23 Days",
+   "MPN": "NMJ4HCD2",
+   "Manufacturer": "Neutrik",
+   "Mouser": "550-12202",
+   "Price1": "$2.23",
+   "Price10": "$2.11",
+   "Status": "",
+   "Stock": "3776"
+  }
+ },
+ "PR01000101009JR500": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.28
+    ],
+    [
+     10,
+     0.18
+    ],
+    [
+     25,
+     0.152
+    ],
+    [
+     50,
+     0.1344
+    ],
+    [
+     100,
+     0.1193
+    ],
+    [
+     250,
+     0.10272
+    ],
+    [
+     500,
+     0.09236
+    ],
+    [
+     1000,
+     0.08353
+    ]
+   ],
+   "Datasheet": "https://www.vishay.com/docs/28729/pr010203.pdf",
+   "Description": "RES 10 OHM 5% 1W AXIAL",
+   "DigiKey": "56-PR01000101009JR500CT-ND",
+   "Lead": "16 weeks",
+   "MPN": "PR01000101009JR500",
+   "Manufacturer": "Vishay Beyschlag/Draloric/BC Components",
+   "Price1": "$0.28",
+   "Price10": "$0.18",
+   "Status": "Active",
+   "Stock": "16763"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.28
+    ],
+    [
+     10,
+     0.18
+    ],
+    [
+     25,
+     0.135
+    ],
+    [
+     100,
+     0.12
+    ],
+    [
+     250,
+     0.103
+    ],
+    [
+     500,
+     0.087
+    ],
+    [
+     1000,
+     0.072
+    ],
+    [
+     5000,
+     0.062
+    ],
+    [
+     10000,
+     0.058
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Metal Film Resistors - Through Hole 1watt 10ohms 5%",
+   "Lead": "91 Days",
+   "MPN": "PR01000101009JR500",
+   "Manufacturer": "Vishay / BC Components",
+   "Mouser": "594-5073NW10R00J",
+   "Price1": "$0.28",
+   "Price10": "$0.18",
+   "Status": "",
+   "Stock": "36598"
+  }
+ },
+ "PTD901-1015K-A504": {
+  "digikey": {
+   "Breaks": [
+    [
+     972,
+     1.10973
+    ]
+   ],
+   "Datasheet": "https://www.bourns.com/docs/Product-Datasheets/PTD90.pdf",
+   "Description": "POT 500K OHM 1/40W CARBON LOG",
+   "DigiKey": "PTD901-1015K-A504-ND",
+   "Lead": "20 weeks",
+   "MPN": "PTD901-1015K-A504",
+   "Manufacturer": "Bourns Inc.",
+   "Price1": "",
+   "Price10": "",
+   "Status": "Active",
+   "Stock": "0"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.4
+    ],
+    [
+     10,
+     1.93
+    ],
+    [
+     25,
+     1.77
+    ],
+    [
+     100,
+     1.55
+    ],
+    [
+     250,
+     1.41
+    ],
+    [
+     486,
+     1.1
+    ],
+    [
+     2592,
+     1.06
+    ],
+    [
+     5022,
+     1.05
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/40/1/ptd90.pdf",
+   "Description": "Potentiometers PANEL CONTROL - 9MM-ST-CARBON",
+   "Lead": "84 Days",
+   "MPN": "PTD901-1015K-A504",
+   "Manufacturer": "Bourns",
+   "Mouser": "652-PTD901-1015KA504",
+   "Price1": "$2.40",
+   "Price10": "$1.93",
+   "Status": "",
+   "Stock": "413"
+  }
+ },
+ "PTD901-2015K-A104": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.93
+    ],
+    [
+     10,
+     1.608
+    ],
+    [
+     25,
+     1.4944
+    ],
+    [
+     50,
+     1.4134
+    ],
+    [
+     162,
+     1.28481
+    ],
+    [
+     324,
+     1.21423
+    ],
+    [
+     648,
+     1.14727
+    ],
+    [
+     1134,
+     1.09578
+    ],
+    [
+     5022,
+     0.96945
+    ]
+   ],
+   "Datasheet": "https://www.bourns.com/docs/Product-Datasheets/PTD90.pdf",
+   "Description": "POT 100K OHM 1/40W CARBON LOG",
+   "DigiKey": "PTD901-2015K-A104-ND",
+   "Lead": "20 weeks",
+   "MPN": "PTD901-2015K-A104",
+   "Manufacturer": "Bourns Inc.",
+   "Price1": "$1.93",
+   "Price10": "$1.61",
+   "Status": "Active",
+   "Stock": "586"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.93
+    ],
+    [
+     10,
+     1.61
+    ],
+    [
+     25,
+     1.42
+    ],
+    [
+     100,
+     1.29
+    ],
+    [
+     250,
+     1.21
+    ],
+    [
+     486,
+     1.14
+    ],
+    [
+     1134,
+     1.09
+    ],
+    [
+     2592,
+     1.04
+    ],
+    [
+     5022,
+     1.0
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/40/1/ptd90.pdf",
+   "Description": "Potentiometers 100K AUDIO",
+   "Lead": "84 Days",
+   "MPN": "PTD901-2015K-A104",
+   "Manufacturer": "Bourns",
+   "Mouser": "652-PTD901-2015KA104",
+   "Price1": "$1.93",
+   "Price10": "$1.61",
+   "Status": "",
+   "Stock": "448"
+  }
+ },
+ "R82DC4100AA60J": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.62
+    ],
+    [
+     10,
+     0.385
+    ],
+    [
+     50,
+     0.2912
+    ],
+    [
+     100,
+     0.2625
+    ],
+    [
+     500,
+     0.21402
+    ],
+    [
+     1000,
+     0.19903
+    ],
+    [
+     3000,
+     0.18053
+    ],
+    [
+     5000,
+     0.17369
+    ]
+   ],
+   "Datasheet": "https://yageogroup.com/content/datasheet/asset/file/KEM_F3101_R82",
+   "Description": "CAP FILM 1UF 5% 63VDC RADIAL",
+   "DigiKey": "399-5860-ND",
+   "Lead": "26 weeks",
+   "MPN": "R82DC4100AA60J",
+   "Manufacturer": "KEMET",
+   "Price1": "$0.62",
+   "Price10": "$0.39",
+   "Status": "Active",
+   "Stock": "3482"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.62
+    ],
+    [
+     10,
+     0.415
+    ],
+    [
+     100,
+     0.283
+    ],
+    [
+     500,
+     0.231
+    ],
+    [
+     1000,
+     0.23
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/72/1/R82DC4100AA60J.pdf",
+   "Description": "Film Capacitors 63V 1 uF 105C 5% 2 Pin LS=5 mm AEC-Q200",
+   "Lead": "259 Days",
+   "MPN": "R82DC4100AA60J",
+   "Manufacturer": "KEMET",
+   "Mouser": "80-R82DC4100AA60J",
+   "Price1": "$0.62",
+   "Price10": "$0.415",
+   "Status": "",
+   "Stock": "3710"
+  }
+ },
+ "SP400-0.007-00-54": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.19
+    ],
+    [
+     10,
+     0.17
+    ],
+    [
+     25,
+     0.1616
+    ],
+    [
+     50,
+     0.156
+    ],
+    [
+     100,
+     0.1503
+    ],
+    [
+     300,
+     0.1418
+    ],
+    [
+     500,
+     0.13802
+    ],
+    [
+     1000,
+     0.13304
+    ],
+    [
+     5000,
+     0.12214
+    ]
+   ],
+   "Datasheet": "https://datasheets.tdx.henkel.com/BERGQUIST-SIL-PAD-TSP-900-en_GL.pdf",
+   "Description": "THERM PAD 19.05MMX12.7MM GRAY",
+   "DigiKey": "BER206-ND",
+   "Lead": "10 weeks",
+   "MPN": "SP400-0.007-00-54",
+   "Manufacturer": "Bergquist",
+   "Price1": "$0.19",
+   "Price10": "$0.17",
+   "Status": "Active",
+   "Stock": "28065"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.27
+    ],
+    [
+     10,
+     0.251
+    ],
+    [
+     25,
+     0.239
+    ],
+    [
+     50,
+     0.231
+    ],
+    [
+     100,
+     0.222
+    ],
+    [
+     250,
+     0.212
+    ],
+    [
+     500,
+     0.204
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/253/1/BERGQUIST_SIL_PAD_TSP_900_en_GL.pdf",
+   "Description": "Thermal Interface Products Sil-Pad, 0.007\" Thickness, 19.05x12.7mm, Sil-Pad TSP900/400, IDH 2191243",
+   "Lead": "58 Days",
+   "MPN": "SP400-0.007-00-54",
+   "Manufacturer": "Bergquist Company",
+   "Mouser": "951-SP400-007-00-54",
+   "Price1": "$0.27",
+   "Price10": "$0.251",
+   "Status": "",
+   "Stock": "46211"
+  }
+ },
+ "SQPW1010RJ": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     1.35
+    ],
+    [
+     10,
+     0.885
+    ],
+    [
+     25,
+     0.7588
+    ],
+    [
+     50,
+     0.6796
+    ],
+    [
+     240,
+     0.54175
+    ],
+    [
+     480,
+     0.49523
+    ],
+    [
+     720,
+     0.47132
+    ],
+    [
+     1200,
+     0.44428
+    ],
+    [
+     5040,
+     0.38358
+    ]
+   ],
+   "Datasheet": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1623795&DocType=Customer%20Drawing&DocLang=English&PartCntxt=1623795-2&DocFormat=pdf",
+   "Description": "RES 10 OHM 5% 10W AXIAL",
+   "DigiKey": "A137407-ND",
+   "Lead": "14 weeks",
+   "MPN": "SQPW1010RJ",
+   "Manufacturer": "TE Connectivity Passive Product",
+   "Price1": "$1.35",
+   "Price10": "$0.89",
+   "Status": "Active",
+   "Stock": "3109"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.35
+    ],
+    [
+     10,
+     0.885
+    ],
+    [
+     25,
+     0.68
+    ],
+    [
+     100,
+     0.519
+    ],
+    [
+     240,
+     0.475
+    ],
+    [
+     480,
+     0.452
+    ],
+    [
+     1200,
+     0.444
+    ],
+    [
+     5040,
+     0.388
+    ],
+    [
+     10080,
+     0.383
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Metal Film Resistors - Through Hole 10    OHM  5%      10W",
+   "Lead": "95 Days",
+   "MPN": "SQPW1010RJ",
+   "Manufacturer": "TE Connectivity / AMP",
+   "Mouser": "279-SQPW1010RJ",
+   "Price1": "$1.35",
+   "Price10": "$0.885",
+   "Status": "",
+   "Stock": "1029"
+  }
+ },
+ "SS-103-T-2": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.78
+    ],
+    [
+     10,
+     0.664
+    ]
+   ],
+   "Datasheet": "https://suddendocs.samtec.com/catalog_english/ss.pdf",
+   "Description": "CONN RCPT 3POS 0.1 GOLD PCB",
+   "DigiKey": "612-SS-103-T-2-ND",
+   "Lead": "4 weeks",
+   "MPN": "SS-103-T-2",
+   "Manufacturer": "Samtec Inc.",
+   "Price1": "$0.78",
+   "Price10": "$0.66",
+   "Status": "Active",
+   "Stock": "99"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.66
+    ],
+    [
+     100,
+     0.54
+    ],
+    [
+     1000,
+     0.469
+    ],
+    [
+     5000,
+     0.453
+    ],
+    [
+     10000,
+     0.43
+    ],
+    [
+     25000,
+     0.429
+    ]
+   ],
+   "Datasheet": "",
+   "Description": "Headers & Wire Housings .100 Single Row Screw Machine Socket Strip",
+   "Lead": "14 Days",
+   "MPN": "SS-103-T-2",
+   "Manufacturer": "Samtec",
+   "Mouser": "200-SS103T2",
+   "Price1": "$0.66",
+   "Price10": "$0.66",
+   "Status": "",
+   "Stock": "1102"
+  }
+ },
+ "TIP41CG": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.6
+    ],
+    [
+     50,
+     1.2736
+    ],
+    [
+     100,
+     1.1441
+    ],
+    [
+     500,
+     0.91712
+    ],
+    [
+     1000,
+     0.84413
+    ],
+    [
+     2000,
+     0.78276
+    ],
+    [
+     5000,
+     0.71639
+    ],
+    [
+     10000,
+     0.69673
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "Description": "TRANS NPN 100V 6A TO-220",
+   "DigiKey": "TIP41CGOS-ND",
+   "Lead": "14 weeks",
+   "MPN": "TIP41CG",
+   "Manufacturer": "onsemi",
+   "Price1": "$2.60",
+   "Price10": "$2.60",
+   "Status": "Active",
+   "Stock": "4322"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     2.02
+    ],
+    [
+     10,
+     1.03
+    ],
+    [
+     100,
+     0.785
+    ],
+    [
+     500,
+     0.717
+    ],
+    [
+     1000,
+     0.631
+    ],
+    [
+     2100,
+     0.623
+    ],
+    [
+     4200,
+     0.599
+    ],
+    [
+     10500,
+     0.595
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/101/1/TIP41A_D.pdf",
+   "Description": "Bipolar Transistors - BJT 6A 100V 65W NPN",
+   "Lead": "98 Days",
+   "MPN": "TIP41CG",
+   "Manufacturer": "onsemi",
+   "Mouser": "863-TIP41CG",
+   "Price1": "$2.02",
+   "Price10": "$1.03",
+   "Status": "",
+   "Stock": "4868"
+  }
+ },
+ "TIP42CG": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     2.07
+    ],
+    [
+     50,
+     0.9948
+    ],
+    [
+     100,
+     0.8901
+    ],
+    [
+     500,
+     0.7061
+    ],
+    [
+     1000,
+     0.64693
+    ],
+    [
+     2000,
+     0.59718
+    ],
+    [
+     5000,
+     0.54335
+    ],
+    [
+     10000,
+     0.5101
+    ]
+   ],
+   "Datasheet": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "Description": "TRANS PNP 100V 6A TO-220",
+   "DigiKey": "TIP42CGOS-ND",
+   "Lead": "18 weeks",
+   "MPN": "TIP42CG",
+   "Manufacturer": "onsemi",
+   "Price1": "$2.07",
+   "Price10": "$2.07",
+   "Status": "Active",
+   "Stock": "6839"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     1.57
+    ],
+    [
+     10,
+     0.741
+    ],
+    [
+     100,
+     0.636
+    ],
+    [
+     500,
+     0.472
+    ],
+    [
+     4100,
+     0.447
+    ],
+    [
+     10250,
+     0.415
+    ],
+    [
+     26650,
+     0.386
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/101/1/TIP41A_D.pdf",
+   "Description": "Bipolar Transistors - BJT 6A 100V 65W PNP",
+   "Lead": "126 Days",
+   "MPN": "TIP42CG",
+   "Manufacturer": "onsemi",
+   "Mouser": "863-TIP42CG",
+   "Price1": "$1.57",
+   "Price10": "$0.741",
+   "Status": "",
+   "Stock": "16087"
+  }
+ },
+ "UHE1H221MPD": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.73
+    ],
+    [
+     10,
+     0.46
+    ],
+    [
+     50,
+     0.3442
+    ],
+    [
+     200,
+     0.27685
+    ],
+    [
+     600,
+     0.23848
+    ],
+    [
+     1000,
+     0.22411
+    ],
+    [
+     2600,
+     0.20196
+    ],
+    [
+     5000,
+     0.18975
+    ]
+   ],
+   "Datasheet": "https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uhe.pdf",
+   "Description": "CAP ALUM 220UF 20% 50V RADIAL TH",
+   "DigiKey": "493-1609-ND",
+   "Lead": "28 weeks",
+   "MPN": "UHE1H221MPD",
+   "Manufacturer": "Nichicon",
+   "Price1": "$0.73",
+   "Price10": "$0.46",
+   "Status": "Active",
+   "Stock": "63098"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.69
+    ],
+    [
+     10,
+     0.345
+    ],
+    [
+     100,
+     0.277
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/497/1/e_uhe.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded 50volts 220uF 10x16 20% 5LS",
+   "Lead": "182 Days",
+   "MPN": "UHE1H221MPD",
+   "Manufacturer": "Nichicon",
+   "Mouser": "647-UHE1H221MPD",
+   "Price1": "$0.69",
+   "Price10": "$0.345",
+   "Status": "",
+   "Stock": "49158"
+  }
+ },
+ "UHW1H222MHD": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     4.21
+    ],
+    [
+     10,
+     2.849
+    ],
+    [
+     50,
+     2.2842
+    ],
+    [
+     100,
+     2.1062
+    ],
+    [
+     500,
+     1.80024
+    ],
+    [
+     1000,
+     1.70402
+    ],
+    [
+     2500,
+     1.60144
+    ],
+    [
+     5000,
+     1.53898
+    ]
+   ],
+   "Datasheet": "https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uhw.pdf",
+   "Description": "CAP ALUM 2200UF 20% 50V RADIAL",
+   "DigiKey": "493-6944-ND",
+   "Lead": "34 weeks",
+   "MPN": "UHW1H222MHD",
+   "Manufacturer": "Nichicon",
+   "Price1": "$4.21",
+   "Price10": "$2.85",
+   "Status": "Active",
+   "Stock": "19299"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     3.93
+    ],
+    [
+     10,
+     2.67
+    ],
+    [
+     50,
+     2.27
+    ],
+    [
+     100,
+     2.0
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/497/1/e_uhw.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded 2200uF 50 Volts 20%",
+   "Lead": "224 Days",
+   "MPN": "UHW1H222MHD",
+   "Manufacturer": "Nichicon",
+   "Mouser": "647-UHW1H222MHD",
+   "Price1": "$3.93",
+   "Price10": "$2.67",
+   "Status": "",
+   "Stock": "2261"
+  }
+ },
+ "UPW1H101MPD": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.52
+    ],
+    [
+     10,
+     0.321
+    ],
+    [
+     50,
+     0.2366
+    ],
+    [
+     200,
+     0.1876
+    ],
+    [
+     600,
+     0.15962
+    ],
+    [
+     1000,
+     0.14913
+    ],
+    [
+     2600,
+     0.13294
+    ],
+    [
+     5000,
+     0.12402
+    ]
+   ],
+   "Datasheet": "https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-upw.pdf",
+   "Description": "CAP ALUM 100UF 20% 50V RADIAL TH",
+   "DigiKey": "493-1899-ND",
+   "Lead": "34 weeks",
+   "MPN": "UPW1H101MPD",
+   "Manufacturer": "Nichicon",
+   "Price1": "$0.52",
+   "Price10": "$0.32",
+   "Status": "Not For New Designs",
+   "Stock": "12534"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.52
+    ],
+    [
+     10,
+     0.259
+    ],
+    [
+     100,
+     0.188
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/497/1/e_upw.pdf",
+   "Description": "Aluminum Electrolytic Capacitors - Radial Leaded 50volts 100uF AEC-Q200",
+   "Lead": "224 Days",
+   "MPN": "UPW1H101MPD",
+   "Manufacturer": "Nichicon",
+   "Mouser": "647-UPW1H101MPD",
+   "Price1": "$0.52",
+   "Price10": "$0.259",
+   "Status": "",
+   "Stock": "802"
+  }
+ },
+ "WP7113LSURDK": {
+  "digikey": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.18
+    ],
+    [
+     100,
+     0.1264
+    ],
+    [
+     500,
+     0.10186
+    ],
+    [
+     1000,
+     0.09373
+    ],
+    [
+     2000,
+     0.0868
+    ],
+    [
+     5000,
+     0.0792
+    ],
+    [
+     10000,
+     0.07445
+    ],
+    [
+     25000,
+     0.06925
+    ]
+   ],
+   "Datasheet": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LSURDK.pdf",
+   "Description": "LED RED DIFFUSED T-1 3/4 T/H",
+   "DigiKey": "754-WP7113LSURDK-ND",
+   "Lead": "6 weeks",
+   "MPN": "WP7113LSURDK",
+   "Manufacturer": "Kingbright",
+   "Price1": "$0.26",
+   "Price10": "$0.18",
+   "Status": "Active",
+   "Stock": "2570"
+  },
+  "fetched": "2026-12-26",
+  "mouser": {
+   "Breaks": [
+    [
+     1,
+     0.26
+    ],
+    [
+     10,
+     0.18
+    ],
+    [
+     100,
+     0.127
+    ],
+    [
+     500,
+     0.101
+    ],
+    [
+     1000,
+     0.086
+    ],
+    [
+     5000,
+     0.078
+    ],
+    [
+     10000,
+     0.071
+    ],
+    [
+     25000,
+     0.066
+    ]
+   ],
+   "Datasheet": "https://www.mouser.com/datasheet/3/308/1/WP7113LSURDK.pdf",
+   "Description": "Single Color LEDs 5MM LOW CURRENT RED LED LAMP",
+   "Lead": "56 Days",
+   "MPN": "WP7113LSURDK",
+   "Manufacturer": "Kingbright",
+   "Mouser": "604-WP7113LSURDK",
+   "Price1": "$0.26",
+   "Price10": "$0.18",
+   "Status": "",
+   "Stock": "3082"
+  }
+ }
+}

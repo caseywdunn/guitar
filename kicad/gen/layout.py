@@ -116,7 +116,7 @@ PA_PX0 = 142.0                # panel position of the board's x = 0 edge
 # Heatsinks: two Aavid (Boyd) 529802B02500G (41.9 x 25.4 mm, 38.1 mm tall, 3.7 K/W), one per
 # output transistor. The transistor bolts to the centre web; these are the web centres.
 HS = 'amp:Heatsink_Aavid_529802_42x25mm_2xDrill2.7mm'
-HS_A, HS_B, HS_Y = 50.5, 99.0, 91.0
+HS_A, HS_B, HS_Y = 51.5, 100.0, 94.3
 HS_WEB, HS_PAD = 0.785, 0.2                    # half web thickness (1.57 mm web); insulating pad
 TO220_Y = HS_Y - HS_WEB - HS_PAD - 3.15        # pin row, body in front of the web
 TO126_Y = HS_Y + HS_WEB + HS_PAD + 2.0         # pin row, body behind the web
@@ -130,7 +130,7 @@ POWERAMP = {
     'label_at': (62, 4.0),        # front strip, clear of parts
     # spare holes, reachable with the board on the panel: (columns, rows, x, y of the first hole)
     'patch': [(32, 3, 36.0, PA_D - 8.0),   # along the back edge, behind the heatsinks
-              (7, 5, 3.5, 80.5)],          # on the side, between the capacitors and the terminals
+              (7, 5, 3.5, 82.5)],          # on the side, between the capacitors and the terminals
     # column: net. Square holes tied to ground and the supply, labelled on both sides
     'patch_rails': [{0: 'GND', 1: 'GND', 30: '+36V', 31: 'VCC'}, {0: 'GND', 6: 'VCC'}],
     # board-only parts: (footprint, reference, x, y, rotation)
@@ -142,37 +142,37 @@ POWERAMP = {
         ('Q11', HS_A + 2.54, TO220_Y, 180), ('Q10', HS_B + 2.54, TO220_Y, 180),
         ('Q7', HS_B - 2.28, TO126_Y, 0),
         ('C26', 7.3, 23.6, 0),       # sag reservoir, just behind the light and earth stud
-        ('J2', 13, PA_D - 9, 0),           # speaker terminal, wire entry facing the back edge
-        ('J3', 24.5, PA_D - 9, 0),         # power terminal, beside J2, wire entry facing the back edge
-        ('R38', 22.7, 54.0, 270),        # speaker return link or current-sense resistor
-        ('R37', 66, 59.7, 0),          # sag resistor
-        ('C24', 7.3, 66.0, 0),         # 2200 uF output capacitor, behind C26
-        ('JP2', 64.6, 68.6, 90), ('TP27', 72.5, 68.6, 0),
-        ('TP21', 48.0, 52.5, 0), ('TP19', 52.4, 52.5, 0), ('TP20', 56.8, 52.5, 0),   # below the box title   # sag bypass and VCC, at the resistor's end
+        ('J2', 11.5, PA_D - 9, 0),           # speaker terminal, wire entry facing the back edge
+        ('J3', 23.0, PA_D - 9, 0),         # power terminal, beside J2, wire entry facing the back edge
+        ('R38', 22.7, 55.8, 270),        # speaker return link or current-sense resistor
+        ('R37', 66, 63.5, 0),          # sag resistor
+        ('C24', 7.3, 67.8, 0),         # 2200 uF output capacitor, behind C26
+        ('JP2', 64.6, 72.4, 90), ('TP27', 72.5, 72.4, 0),
+        ('TP21', 48.0, 60.1, 0), ('TP19', 52.4, 60.1, 0), ('TP20', 56.8, 60.1, 0),   # below the box title   # sag bypass and VCC, at the resistor's end
         ('JP5', 86.0, 47.8, 90), ('JP6', 93.0, 47.8, 90),
         # insert G in the feedback leg, and its ground pin
         ('JP11', 79.0, 47.8, 90), ('J18', 101.0, 47.8, 0),
         # insert F and its ground pin, between the link pads from the preamp and the input block
         ('JP10', 114.0, 21.0, 90), ('J17', 115.9, 25.9, 0),   # feedback return selector
-        ('C23', 4.0, 53.3, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
+        ('C23', 4.0, 55.1, 0),         # Zobel capacitor, beside its resistor and clear of the terminal
    # power light resistor and wire pads
         # wire pads to the preamp, on the edge that faces it
         ('J6', PA_W - 3.5, LINK_Y['signal'], 270), ('J8', PA_W - 3.5, LINK_Y['power'], 270),
-        ('R34', 27.8, 56.0, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
-        ('TP22', 14.5, 53.5, 0),      # speaker test point, behind the output capacitor
-        ('R25', 29, 35.8, 0),        # Q5 collector load, beside Q6
-        ('TP31', 35.0, 23.3, 0),     # Q6 base, just behind Q6
+        ('R34', 27.8, 57.8, 270),      # Zobel resistor, beside its capacitor and the speaker terminal
+        ('TP22', 14.5, 55.3, 0),      # speaker test point, behind the output capacitor
+        ('R25', 30.2, 35.8, 0),        # Q5 collector load, beside Q6
+        ('TP31', 36.2, 23.3, 0),     # Q6 base, just behind Q6
     ],
     'groups': [
         # power entry
         (1.5, 33.8, 21.5, [('D1', 0), ('R39', 0), 'TP23', 'TP24', 'J11', 'TP26']),
         # voltage amplifier, bias and drivers
-        (25, 14.3, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
+        (26.2, 14.3, 46, ['Q8', 'TP17', 'R28', 'R29', 'C22', 'C21', 'R26', 'R27', 'RV6',
                       'Q6', 'C20', 'Q9', 'TP18', 'R30']),
         # input and feedback
         (75.5, 14.3, 35, ['R33', 'R24', 'Q5', 'TP16', 'R23', 'C19', 'RV5', 'R22', 'R21', 'C18', ('C17', 90), 'C27', ('R40', 0), 'TP15', 'TP25']),
         # emitter resistors and Zobel, in front of the heatsink
-        (34, 44, 38, ['R32', ('R31', 0, False)]),
+        (34, 51.6, 38, ['R32', ('R31', 0, False)]),
     ],
     # one box per part of the circuit, named on the top silkscreen: (name, parts)
     'blocks': [
@@ -192,7 +192,7 @@ POWERAMP = {
         ('INPUT AND FEEDBACK', 'VOLTAGE AMP, BIAS, DRIVERS', ('y', 19.8)),
         ('VOLTAGE AMP, BIAS, DRIVERS', 'OUTPUT STAGE', ('x', 60.3)),   # right of the emitter resistors, so the path does not cross itself
         ('OUTPUT STAGE', 'EMITTER RESISTORS', ('x', 46.0)),
-        ('EMITTER RESISTORS', 'SPEAKER OUTPUT', ('y', 58.0)),
+        ('EMITTER RESISTORS', 'SPEAKER OUTPUT', ('y', 63.5)),
     ],
     'inserts': ['JP10'],
     'holes': [(4.5, 7.5), (PA_W - 4.5, 7.5), (4.5, PA_D - 4.5), (PA_W - 4.5, PA_D - 4.5)],

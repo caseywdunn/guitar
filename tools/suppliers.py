@@ -4,16 +4,25 @@
     python3 tools/suppliers.py part  MPN [MPN ...]   exact part numbers, both suppliers
     python3 tools/suppliers.py find  "keywords"      keyword search, both suppliers
     python3 tools/suppliers.py bom                   every part number in kicad/bom.csv
+    python3 tools/suppliers.py bom --refresh         the same, looking every part up again
+    python3 tools/suppliers.py bom --refresh MPN ...   look only these parts up again
 
 Keys are read from tools/.suppliers.json, which git ignores:
     mouser_api_key                              Mouser Search API
     digikey_client_id, digikey_client_secret    Digi-Key Product Information V4
 A supplier with no key is skipped. `bom` writes kicad/sourcing.csv with the
-quantity needed, and stock and price at each supplier.
+quantity needed, and stock, unit price and line total at each supplier, and
+a grand total. Three quantities are listed: per amp, for the build (AMPS
+amps), and the order. The order rounds inexpensive parts (under CHEAP each)
+up to the next ten, and to a larger price break when that costs no more than
+a dollar extra, so there are spares. Lookups are kept in kicad/prices.json with the date they were
+made, so `bom` only asks the suppliers about parts it has not seen; use
+--refresh when the prices or stock are stale.
 """
 import csv
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -24,7 +33,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KEYFILE = os.path.join(HERE, '.suppliers.json')
 BOM = os.path.join(HERE, '..', 'kicad', 'bom.csv')
 OUT = os.path.join(HERE, '..', 'kicad', 'sourcing.csv')
+CACHE = os.path.join(HERE, '..', 'kicad', 'prices.json')
 API = 'https://api.mouser.com/api/v1/search/%s?apiKey=%s'
+AMPS = 2             # amps to buy parts for
+CHEAP = 0.60         # parts under this unit price are rounded up for spares
 PAUSE = 2.2          # seconds between calls; the free key allows 30 a minute
 
 
@@ -84,12 +96,28 @@ def price(p, qty=1):
     return best
 
 
+def money(text):
+    """'$1,234.50' as a number; None when there is no price."""
+    t = ''.join(c for c in str(text) if c.isdigit() or c == '.')
+    return float(t) if t else None
+
+
+def unit_at(r, qty):
+    """Unit price at an order quantity, from a row's price breaks; None if unpriced."""
+    best = None
+    for q, v in r.get('Breaks') or []:
+        if v is not None and (q <= qty or best is None):
+            best = v
+    return best
+
+
 def row(p):
     return {'MPN': p.get('ManufacturerPartNumber', ''),
             'Manufacturer': p.get('Manufacturer', ''),
             'Mouser': p.get('MouserPartNumber', ''),
             'Stock': stock(p),
             'Price1': price(p, 1), 'Price10': price(p, 10),
+            'Breaks': [(int(b.get('Quantity', 0)), money(b.get('Price', ''))) for b in p.get('PriceBreaks') or []],
             'Status': p.get('LifecycleStatus') or '',
             'Lead': p.get('LeadTime', ''),
             'Description': p.get('Description', ''),
@@ -146,6 +174,7 @@ def dk_row(p):
             'DigiKey': one[0].get('DigiKeyProductNumber', '') if one else '',
             'Stock': str(p.get('QuantityAvailable', 0)),
             'Price1': at(1), 'Price10': at(10),
+            'Breaks': [(b['BreakQuantity'], b['UnitPrice']) for v in one[:1] for b in v.get('StandardPricing') or []],
             'Status': (p.get('ProductStatus') or {}).get('Status', ''),
             'Lead': '%s weeks' % p['ManufacturerLeadWeeks'] if p.get('ManufacturerLeadWeeks') else '',
             'Description': (p.get('Description') or {}).get('ProductDescription', ''),
@@ -200,22 +229,77 @@ def main(argv):
             show([dk_row(p) for p in dk_search(words)], 'Digi-Key  ')
     else:
         need = {}
+        pins = {}                             # headers cut from a 40-way strip: count pins, buy strips
         for r in csv.DictReader(open(BOM)):
-            if r['MPN']:
+            if not r['MPN']:
+                continue
+            cut = re.search(r'PinHeader_1x(\d+)_', r['Footprint']) if '40-way strip' in r['Spec'] else None
+            if cut:
+                pins[r['MPN']] = pins.get(r['MPN'], 0) + int(cut.group(1)) * int(r['Qty'])
+            else:
                 need[r['MPN']] = need.get(r['MPN'], 0) + int(r['Qty'])
-        cols = ['MPN', 'Qty', 'Mouser stock', 'Mouser price', 'Mouser status', 'Mouser part',
-                'DigiKey stock', 'DigiKey price', 'DigiKey status', 'DigiKey part', 'Description']
+        build = {m: q * AMPS for m, q in need.items()}
+        for m, n in pins.items():
+            need[m] = need.get(m, 0) + -(-n // 40)
+            build[m] = build.get(m, 0) + -(-n * AMPS // 40)
+            print('%s: %d pins to cut per amp, %d strip(s) of 40 for %d amps' % (m, n, -(-n * AMPS // 40), AMPS))
+
+        def order_qty(r, q):                  # round inexpensive parts up, for the price break and for spares
+            u1 = unit_at(r, 1) if r else None
+            if u1 is None or u1 >= CHEAP:
+                return q
+            n = max(10, -(-q // 10) * 10)
+            base = unit_at(r, n) * n
+            for bq, bp in r.get('Breaks') or []:
+                if bp is not None and bq > n and bq * bp <= base + 1.0:
+                    n = bq
+            return n
+        fresh = argv[2:] and argv[2] == '--refresh'
+        again = set(argv[3:]) if fresh else set()
+        known = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+        today = time.strftime('%Y-%m-%d')
+
+        def cached(m):                        # the saved lookup, or a new one
+            if m not in known or (fresh and (not again or m in again)):
+                mo, dk = lookup(m)
+                for r in (mo, dk):
+                    if r:
+                        r.pop('Params', None)
+                known[m] = {'fetched': today, 'mouser': mo, 'digikey': dk}
+                with open(CACHE, 'w') as f:   # saved as it goes, so a stopped run keeps its work
+                    json.dump(known, f, indent=1, sort_keys=True)
+            k = known[m]
+            return k['mouser'], k['digikey']
+
+        cols = ['MPN', 'Qty per amp', 'Qty for %d amps' % AMPS, 'Order qty', 'Mouser stock', 'Mouser price', 'Mouser total', 'Mouser status', 'Mouser part',
+                'DigiKey stock', 'DigiKey price', 'DigiKey total', 'DigiKey status', 'DigiKey part', 'Description']
+        total = {'Mouser': 0.0, 'DigiKey': 0.0}
+        exact = {'Mouser': 0.0, 'DigiKey': 0.0}       # with nothing rounded up
+        missing = {'Mouser': 0, 'DigiKey': 0}
+
+        def cost(who, r, q, b):               # unit price at the order quantity, and the line total
+            u = unit_at(r, q) if r else None
+            if u is None:
+                missing[who] += 1
+                return '', ''
+            total[who] += u * q
+            exact[who] += unit_at(r, b) * b
+            return ('$%.2f' % u if u >= 0.1 else '$%.4f' % u), '$%.2f' % (u * q)
         out = []
         print('%-24s %4s  %-28s %s' % ('part', 'qty', 'Mouser', 'Digi-Key'))
         for m, q in need.items():
-            mo, dk = lookup(m)
-            out.append({'MPN': m, 'Qty': q,
+            mo, dk = cached(m)
+            per, b = q, build[m]
+            q = order_qty(mo or dk, b)
+            mu, mt = cost('Mouser', mo, q, b)
+            du, dt = cost('DigiKey', dk, q, b)
+            out.append({'MPN': m, 'Qty per amp': per, cols[2]: b, 'Order qty': q,
                         'Mouser stock': mo['Stock'] if mo else 'not found',
-                        'Mouser price': mo['Price1'] if mo else '',
+                        'Mouser price': mu, 'Mouser total': mt,
                         'Mouser status': mo['Status'] if mo else '',
                         'Mouser part': mo['Mouser'] if mo else '',
                         'DigiKey stock': dk['Stock'] if dk else 'not found',
-                        'DigiKey price': dk['Price1'] if dk else '',
+                        'DigiKey price': du, 'DigiKey total': dt,
                         'DigiKey status': dk['Status'] if dk else '',
                         'DigiKey part': dk['DigiKey'] if dk else '',
                         'Description': (mo or dk or {}).get('Description', '')})
@@ -227,6 +311,16 @@ def main(argv):
             w = csv.DictWriter(f, cols)
             w.writeheader()
             w.writerows(out)
+            w.writerow({'MPN': 'TOTAL', 'Qty per amp': sum(need.values()), cols[2]: sum(build.values()),
+                        'Order qty': sum(o['Order qty'] for o in out),
+                        'Mouser total': '$%.2f' % total['Mouser'], 'DigiKey total': '$%.2f' % total['DigiKey'],
+                        'Description': 'lines with no price: Mouser %d, Digi-Key %d; without rounding up: Mouser $%.2f, Digi-Key $%.2f'
+                                       % (missing['Mouser'], missing['DigiKey'], exact['Mouser'], exact['DigiKey'])})
+        dates = sorted(known[m]['fetched'] for m in need)
+        print('prices looked up between %s and %s (kicad/prices.json; --refresh to look again)' % (dates[0], dates[-1]))
+        print('total  Mouser $%.2f (%d lines unpriced)   Digi-Key $%.2f (%d lines unpriced)' % (
+            total['Mouser'], missing['Mouser'], total['DigiKey'], missing['DigiKey']))
+        print('without rounding up: Mouser $%.2f   Digi-Key $%.2f' % (exact['Mouser'], exact['DigiKey']))
         print('wrote', os.path.relpath(OUT))
 
 
